@@ -1233,3 +1233,36 @@ window.abrirConsultaTicket = () => {
   bg.appendChild(box);
   setTimeout(() => inp.focus(), 50);
 };
+
+(function() {
+  const h1 = document.querySelector("h1");
+  if (!h1 || document.getElementById("hc-hero-gif")) return;
+  const pai = h1.parentElement;
+  if (!pai) return;
+  pai.style.display = "flex";
+  pai.style.alignItems = "center";
+  pai.style.justifyContent = "space-between";
+  pai.style.gap = "24px";
+  pai.style.flexWrap = "wrap";
+
+  const txtWrap = document.createElement("div");
+  txtWrap.style.cssText = "flex:1;min-width:280px;";
+  while (pai.firstChild) { txtWrap.appendChild(pai.firstChild); }
+
+  const gifBox = document.createElement("div");
+  gifBox.id = "hc-hero-gif";
+  gifBox.style.cssText = "flex-shrink:0;background:#fff;padding:6px;border-radius:16px;border:1px solid #cbe3d5;box-shadow:0 8px 22px rgba(20,122,67,.10);";
+
+  const isVideo = ".mp4" === ".mp4";
+  const media = document.createElement(isVideo ? "video" : "img");
+  media.src = "midia/real/limpeza-carpete.mp4";
+  media.style.cssText = "width:265px;height:150px;object-fit:cover;border-radius:12px;display:block;";
+  if (isVideo) { media.autoplay = true; media.loop = true; media.muted = true; media.playsInline = true; }
+
+  const leg = document.createElement("div");
+  leg.style.cssText = "font-size:.72rem;color:#147a43;font-weight:700;text-align:center;margin-top:4px;";
+  leg.textContent = "✨ Extração profunda na prática";
+
+  gifBox.append(media, leg);
+  pai.append(txtWrap, gifBox);
+})();
