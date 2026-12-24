@@ -10,21 +10,21 @@ const qtds = {};
 
 const CATS = ["Todos", "Sofás", "Colchões", "Cadeiras", "Poltronas", "Tapetes", "Bancos automotivos", "Impermeabilização"];
 const SERVICOS = [
-  { id: "cad", cat: "Cadeiras", nome: "Higienização de cadeira estofada", desc: "Assento e encosto de cadeiras de jantar ou escritório. Valor por unidade.", tempo: "20 min", preco: 35, img: "midia/cadeiras-e-poltronas-11-depois.jpg" },
-  { id: "tap5", cat: "Tapetes", nome: "Higienização de tapete até 5 m²", desc: "Limpeza profunda de tapetes de fibras naturais ou sintéticas.", tempo: "45 min", preco: 149, img: "midia/tapetes.jpg" },
-  { id: "col1", cat: "Colchões", nome: "Higienização de colchão de solteiro", desc: "Extração e sanitização dos dois lados, eliminando ácaros e manchas.", tempo: "45 min", preco: 149, img: "midia/colchoes.jpg" },
-  { id: "aut1", cat: "Bancos automotivos", nome: "Higienização de bancos de carro", desc: "Todos os bancos do veículo em tecido ou couro com hidratação.", tempo: "2h", preco: 249, img: "midia/automotivo.jpg" },
-  { id: "sof2", cat: "Sofás", nome: "Higienização de sofá 2 lugares", desc: "Limpeza profunda por extração em toda a estrutura, encosto e almofadas.", tempo: "1h", preco: 189, img: "midia/sofas.jpg" },
-  { id: "imp2", cat: "Impermeabilização", nome: "Impermeabilização de sofá até 2 lugares", desc: "Proteção contra líquidos e manchas sem alterar o toque do tecido.", tempo: "1h", preco: 349, img: "midia/impermeabilizacao.jpg" },
-  { id: "pol1", cat: "Poltronas", nome: "Higienização de poltrona", desc: "Poltronas fixas ou decorativas, valor por unidade.", tempo: "40 min", preco: 99, img: "midia/cadeiras-e-poltronas-01-depois.jpg" },
-  { id: "aut2", cat: "Bancos automotivos", nome: "Higienização interna completa de carro", desc: "Bancos, teto, carpetes e laterais das portas.", tempo: "3h 30min", preco: 399, img: "midia/interiores-de-carro-01-depois.jpg" },
-  { id: "col2", cat: "Colchões", nome: "Higienização de colchão de casal", desc: "Extração profunda dos dois lados do colchão.", tempo: "1h", preco: 189, img: "midia/antes-depois-colchao-depois.jpg" },
-  { id: "pol2", cat: "Poltronas", nome: "Higienização de poltrona reclinável", desc: "Poltronas do papai e reclináveis, valor por unidade.", tempo: "50 min", preco: 129, img: "midia/cadeiras-e-poltronas-04-depois.jpg" },
-  { id: "imp3", cat: "Impermeabilização", nome: "Impermeabilização de colchão de casal", desc: "Proteção hidrorepelente para colchões de casal.", tempo: "1h", preco: 249, img: "midia/impermeabilizacao-02-depois.jpg" },
-  { id: "tap8", cat: "Tapetes", nome: "Higienização de tapete até 8 m²", desc: "Limpeza técnica para tapetes grandes.", tempo: "1h 10min", preco: 249, img: "midia/tapetes-e-carpetes-01-depois.jpg" },
-  { id: "sof3", cat: "Sofás", nome: "Higienização de sofá 3 lugares", desc: "Limpeza profunda por extração para sofás maiores ou retráteis.", tempo: "1h 30min", preco: 239, img: "midia/antes-depois-sofa-depois.jpg" },
-  { id: "col3", cat: "Colchões", nome: "Higienização de colchão queen ou king", desc: "Para colchões queen e king size.", tempo: "1h 20min", preco: 249, img: "midia/colchoes-07-depois.jpg" },
-  { id: "sofc", cat: "Sofás", nome: "Higienização de sofá de canto", desc: "Para sofás em L ou de canto até 5 lugares.", tempo: "2h", preco: 319, img: "midia/sofa-01.jpg" }
+  { id: "cad", cat: "Cadeiras", nome: "Higienização de cadeira estofada", desc: "Assento e encosto de cadeiras de jantar ou escritório. Valor por unidade.", tempo: "20 min", preco: 35, img: "midia/card-cadeiras.jpg" },
+  { id: "tap5", cat: "Tapetes", nome: "Higienização de tapete até 5 m²", desc: "Limpeza profunda de tapetes de fibras naturais ou sintéticas.", tempo: "45 min", preco: 149, img: "midia/card-tapetes.jpg" },
+  { id: "col1", cat: "Colchões", nome: "Higienização de colchão de solteiro", desc: "Extração e sanitização dos dois lados, eliminando ácaros e manchas.", tempo: "45 min", preco: 149, img: "midia/card-colchoes.jpg" },
+  { id: "aut1", cat: "Bancos automotivos", nome: "Higienização de bancos de carro", desc: "Todos os bancos do veículo em tecido ou couro com hidratação.", tempo: "2h", preco: 249, img: "midia/card-automotivos.jpg" },
+  { id: "sof2", cat: "Sofás", nome: "Higienização de sofá 2 lugares", desc: "Limpeza profunda por extração em toda a estrutura, encosto e almofadas.", tempo: "1h", preco: 189, img: "midia/card-sofas.jpg" },
+  { id: "imp2", cat: "Impermeabilização", nome: "Impermeabilização de sofá até 2 lugares", desc: "Proteção contra líquidos e manchas sem alterar o toque do tecido.", tempo: "1h", preco: 349, img: "midia/card-impermeabilizacao.jpg" },
+  { id: "pol1", cat: "Poltronas", nome: "Higienização de poltrona", desc: "Poltronas fixas ou decorativas, valor por unidade.", tempo: "40 min", preco: 99, img: "midia/card-poltronas.jpg" },
+  { id: "aut2", cat: "Bancos automotivos", nome: "Higienização interna completa de carro", desc: "Bancos, teto, carpetes e laterais das portas.", tempo: "3h 30min", preco: 399, img: "midia/card-automotivos.jpg" },
+  { id: "col2", cat: "Colchões", nome: "Higienização de colchão de casal", desc: "Extração profunda dos dois lados do colchão.", tempo: "1h", preco: 189, img: "midia/card-colchoes.jpg" },
+  { id: "pol2", cat: "Poltronas", nome: "Higienização de poltrona reclinável", desc: "Poltronas do papai e reclináveis, valor por unidade.", tempo: "50 min", preco: 129, img: "midia/card-poltronas.jpg" },
+  { id: "imp3", cat: "Impermeabilização", nome: "Impermeabilização de colchão de casal", desc: "Proteção hidrorepelente para colchões de casal.", tempo: "1h", preco: 249, img: "midia/card-impermeabilizacao.jpg" },
+  { id: "tap8", cat: "Tapetes", nome: "Higienização de tapete até 8 m²", desc: "Limpeza técnica para tapetes grandes.", tempo: "1h 10min", preco: 249, img: "midia/card-tapetes.jpg" },
+  { id: "sof3", cat: "Sofás", nome: "Higienização de sofá 3 lugares", desc: "Limpeza profunda por extração para sofás maiores ou retráteis.", tempo: "1h 30min", preco: 239, img: "midia/card-sofas.jpg" },
+  { id: "col3", cat: "Colchões", nome: "Higienização de colchão queen ou king", desc: "Para colchões queen e king size.", tempo: "1h 20min", preco: 249, img: "midia/card-colchoes.jpg" },
+  { id: "sofc", cat: "Sofás", nome: "Higienização de sofá de canto", desc: "Para sofás em L ou de canto até 5 lugares.", tempo: "2h", preco: 319, img: "midia/card-sofas.jpg" }
 ];
 
 function brl(v) { return Math.round(v * FATORES[regiao]).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
