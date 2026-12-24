@@ -139,7 +139,13 @@ window.renderPedidos = () => {
       aWa.className = "btn btn-w";
       aWa.target = "_blank";
       aWa.textContent = "💬 WhatsApp";
-      aWa.href = ["https:/", "wa.me", "55" + telMatch[0] + "?text=" + encodeURIComponent("Olá " + p.cliente_nome + ", aqui é da Herbo Clean sobre seu agendamento " + cod)].join("/");
+      const tktAtual = p.ticket_numero ? ("#" + p.ticket_numero) : cod;
+      const dtFmtAdm = p.data_agendada ? p.data_agendada.split("-").reverse().join("/") : "";
+      const msgTkt = (p.status_pagamento === "PAGO" || p.status_pagamento === "CONFIRMED")
+        ? `✅ *Pagamento Confirmado — Herbo Clean!*\nOlá, *${p.cliente_nome}*!\n🎫 *Ticket:* ${tktAtual}\n📅 *Agendamento:* ${dtFmtAdm} às ${p.horario_agendado || ""}\nAcompanhe seu atendimento em https://herbocleansp.com.br clicando em *Consultar Ticket*.`
+        : `Olá *${p.cliente_nome}*, aqui é da Herbo Clean sobre seu agendamento ${cod} (${dtFmtAdm} às ${p.horario_agendado || ""}).`;
+      aWa.textContent = p.ticket_numero ? "🎫 Enviar Ticket (Whats)" : "💬 WhatsApp";
+      aWa.href = ["https:/", "wa.me", "55" + telMatch[0] + "?text=" + encodeURIComponent(msgTkt)].join("/");
       td7.appendChild(aWa);
     }
 
