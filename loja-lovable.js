@@ -219,10 +219,10 @@ function renderServicos() {
   });
 
   filtrados.forEach(s => {
-    const card = document.createElement("div"); card.className = "card"; card.style.cursor = "pointer";
+    const card = document.createElement("div"); card.className = "card"; card.style.cssText = "cursor:pointer;overflow:hidden;";
     card.onclick = () => abrirConfiguradorServico(s);
 
-    const img = document.createElement("img"); img.src = s.img; img.alt = s.tituloCard; img.style.cssText = "width:100%;height:220px;object-fit:contain;background:#0b0b0b;padding:8px;";
+    const img = document.createElement("img"); img.src = s.img; img.alt = s.tituloCard; img.style.cssText = s.id === "limp-cadeira" ? "width:100%;height:220px;object-fit:contain;background:#050505;padding:0;transform:scale(1.32);transform-origin:center 72%;" : "width:100%;height:220px;object-fit:contain;background:#050505;padding:4px;";
     const body = document.createElement("div"); body.className = "card-body";
     const tit = document.createElement("div"); tit.className = "card-title"; tit.textContent = s.tituloCard + " ⭐ 5";
     const desc = document.createElement("div"); desc.className = "card-desc"; desc.textContent = s.desc;
