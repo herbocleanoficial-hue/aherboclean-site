@@ -714,6 +714,7 @@ window.abrirCarrinho = async () => {
     const dtInp = document.createElement("input"); dtInp.type = "date"; dtInp.id = "ag-data"; dtInp.className = "cnpj-inp"; dtInp.style.cssText = "width:100%;margin-bottom:8px;"; dtInp.min = amanha; dtInp.value = amanha; dtInp.onchange = carregarHorariosLivres;
     const hrSel = document.createElement("select"); hrSel.id = "ag-hora"; hrSel.className = "cnpj-inp"; hrSel.style.cssText = "width:100%;margin-bottom:8px;";
     const nmInp = document.createElement("input"); nmInp.type = "text"; nmInp.id = "ag-nome"; nmInp.className = "cnpj-inp"; nmInp.style.cssText = "width:100%;margin-bottom:8px;"; nmInp.placeholder = "👤 Nome Completo do Responsável (Obrigatório)"; nmInp.required = true;
+    const cpfInp = document.createElement("input"); cpfInp.type = "text"; cpfInp.id = "ag-cpf"; cpfInp.className = "cnpj-inp"; cpfInp.style.cssText = "width:100%;margin-bottom:8px;"; cpfInp.placeholder = tipoConta === "Pessoa Física" ? "🪪 CPF para Nota e Pagamento (Obrigatório)" : "🏢 CNPJ: " + (empresa?.cnpj || ""); cpfInp.maxLength = 14; if (tipoConta === "Empresas" && empresa?.cnpj) { cpfInp.value = empresa.cnpj; cpfInp.readOnly = true; }
     nmInp.value = tipoConta === "Pessoa Física" ? (userLogado?.user_metadata?.full_name || "") : "";
     const cpInp = document.createElement("input"); cpInp.type = "text"; cpInp.id = "ag-comp"; cpInp.className = "cnpj-inp"; cpInp.style.cssText = "width:100%;margin-bottom:8px;"; cpInp.placeholder = "🏠 Número / Bloco / Apartamento";
     const waInp = document.createElement("input"); waInp.type = "tel"; waInp.id = "ag-whats"; waInp.className = "cnpj-inp"; waInp.style.width = "100%"; waInp.placeholder = "📱 WhatsApp com DDD (Obrigatório)"; waInp.maxLength = 15; waInp.required = true;
@@ -723,7 +724,7 @@ window.abrirCarrinho = async () => {
       else if (v.length > 2) e.target.value = "(" + v.slice(0,2) + ") " + v.slice(2);
       else e.target.value = v;
     };
-    agWrap.append(agTit, dtInp, hrSel, nmInp, cpInp, waInp);
+    agWrap.append(agTit, dtInp, hrSel, nmInp, cpfInp, cpInp, waInp);
     list.appendChild(agWrap);
   }
 
@@ -778,12 +779,12 @@ window.finalizarPedidoAsaas = async (total) => {
   const hr = document.getElementById("ag-hora")?.value;
   const nomeResp = (document.getElementById("ag-nome")?.value || "").trim();
   const comp = (document.getElementById("ag-comp")?.value || "").trim();
-  const whatsRaw = (document.getElementById("ag-whats")?.value || "").replace(/\D/g, "");
+  const cpfRaw = (document.getElementById("ag-cpf")?.value || "").replace(/\D/g, ""); const whatsRaw = (document.getElementById("ag-whats")?.value || "").replace(/\D/g, "");
   const whatsFmt = document.getElementById("ag-whats")?.value || "";
 
   if (!dt || !hr) return alert("Selecione a data e o horário desejado.");
   if (nomeResp.length < 3) { document.getElementById("ag-nome")?.focus(); return alert("Por favor, informe o seu Nome Completo antes de concluir."); }
-  if (whatsRaw.length < 10) { document.getElementById("ag-whats")?.focus(); return alert("Por favor, informe um número de WhatsApp válido com DDD antes de concluir."); }
+  if (cpfRaw.length !== 11 && cpfRaw.length !== 14) { document.getElementById("ag-cpf")?.focus(); return alert("Por favor, informe um CPF (11 dígitos) ou CNPJ válido para gerar a cobrança."); } if (whatsRaw.length < 10) { document.getElementById("ag-whats")?.focus(); return alert("Por favor, informe um número de WhatsApp válido com DDD antes de concluir."); }
 
   const endFinal = (tipoConta === "Pessoa Física" ? dadosCep.end : empresa.end) + (comp ? " • " + comp : "") + " | WhatsApp: " + whatsFmt;
   const nomeFinal = tipoConta === "Pessoa Física" ? nomeResp : empresa.razao + " (Resp: " + nomeResp + ")";
@@ -810,7 +811,7 @@ window.finalizarPedidoAsaas = async (total) => {
 
   try {
     const { data: fnData, error: fnErr } = await sb.functions.invoke("criar-cobranca-asaas", {
-      body: { pedido_id: pedido.id, nome: pedido.cliente_nome, email: pedido.cliente_email, valor: Math.round(total * 100) / 100, cpfCnpj: tipoConta === "Empresas" ? empresa?.cnpj : "" }
+      body: { pedido_id: pedido.id, nome: pedido.cliente_nome, email: pedido.cliente_email, valor: Math.round(total * 100) / 100, cpfCnpj: cpfRaw }
     });
     if (fnData?.invoiceUrl) {
       carrinho = new Array(); localStorage.setItem("herbo_carrinho", "");
@@ -854,12 +855,7 @@ window.abrirMeusPedidos = async () => {
   box.appendChild(body);
   bg.appendChild(box);
 
-  const { data: pedidos, error } = await sb
-    .from("pedidos")
-    .select("*")
-    .or(`user_id.eq.${userLogado.id},cliente_email.eq.${userLogado.email}`)
-    .neq("status_pagamento", "AGENDADO_CRM")
-    .order("created_at", { ascending: false });
+  const { data: pedidos, error } = await sb.rpc("buscar_meus_pedidos");
 
   body.textContent = "";
   if (error || !pedidos || pedidos.length === 0) {
