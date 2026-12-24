@@ -1,0 +1,43 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Painel Administrativo • HERBO CLEAN</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://jsdelivr.net"></script>
+<style>
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f4f8f5; color: #12261c; }
+  header { background: #ffffff; border-bottom: 1px solid #dce8e0; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+  .wrap { max-width: 1200px; margin: 28px auto; padding: 0 20px; }
+  .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+  .tab { padding: 10px 18px; border-radius: 10px; border: 1px solid #cde0d4; background: #fff; font-weight: 700; cursor: pointer; }
+  .tab.active { background: #147a43; color: #fff; border-color: #147a43; }
+  .card { background: #fff; border: 1px solid #dce8e0; border-radius: 14px; padding: 20px; box-shadow: 0 4px 14px rgba(0,0,0,0.03); overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem; }
+  th, td { padding: 12px; border-bottom: 1px solid #eef4f0; }
+  th { color: #566a5f; font-weight: 700; }
+  .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+  .ativo { background: #dcf3e4; color: #147a43; }
+  .bloq { background: #fde8e8; color: #c0392b; }
+  .btn { background: #147a43; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+</style>
+<script src="https://jsdelivr.net"></script>
+<script src="https://jsdelivr.net"></script>
+<script src="config.js"></script>
+</head>
+<body>
+<header>
+  <strong style="color:#147a43;font-size:1.15rem;">HERBO CLEAN • Painel Administrativo</strong>
+  <div id="admin-user">Verificando acesso...</div>
+</header>
+<div class="wrap" id="admin-body">
+  <div class="tabs">
+    <button class="tab active" onclick="mostrarAba('contas', this)">👥 Contas e Empresas</button>
+    <button class="tab" onclick="mostrarAba('pedidos', this)">📅 Pedidos e Agenda</button>
+  </div>
+  <div class="card" id="painel-conteudo">Carregando dados...</div>
+</div>
+<script src="admin.js"></script>
+</body>
+</html>
+
