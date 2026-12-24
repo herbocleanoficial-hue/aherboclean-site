@@ -873,7 +873,14 @@ window.finalizarPedidoAsaas = async (total) => {
 
 window.fecharCarrinho = () => document.getElementById("drawer-bg").classList.remove("open");
 
-document.getElementById("sel-regiao").style.display = "none"; const btnPj = document.getElementById("btn-pj"); if (btnPj && !document.getElementById("link-qs")) { const aQs = document.createElement("a"); aQs.id = "link-qs"; aQs.href = "quem-somos.html"; aQs.className = "btn-outline"; aQs.style.cssText = "text-decoration:none;margin-left:6px;"; aQs.textContent = "🌿 Quem Somos"; btnPj.parentNode.appendChild(aQs); }
+document.getElementById("sel-regiao").style.display = "none"; const btnPj = document.getElementById("btn-pj"); if (btnPj && !document.getElementById("link-qs")) { const aQs = document.createElement("a"); aQs.id = "link-qs"; aQs.href = "quem-somos.html"; aQs.className = "btn-outline"; aQs.style.cssText = "text-decoration:none;margin-left:6px;"; aQs.textContent = "🌿 Quem Somos"; btnPj.parentNode.appendChild(aQs);
+  const bTc = document.createElement("button");
+  bTc.id = "btn-trabalhe";
+  bTc.className = "btn-outline";
+  bTc.style.marginLeft = "6px";
+  bTc.textContent = "💼 Trabalhe Conosco";
+  bTc.onclick = () => abrirTrabalheConosco();
+  btnPj.parentNode.appendChild(bTc); }
 document.getElementById("cart-count").textContent = carrinho.reduce((a, b) => a + b.qtd, 0);
 const btnCartTop = document.getElementById("cart-count")?.closest("button");
 if (btnCartTop && !document.getElementById("btn-meus-ped")) {
@@ -993,4 +1000,106 @@ window.pagarPedidoExistente = async (p, btnEl) => {
   } else {
     alert("Asaas informou: " + (fnData?.error || fnErr?.message || "Erro ao gerar cobrança"));
   }
+};
+
+window.abrirTrabalheConosco = () => {
+  const bg = garantirModal();
+  bg.textContent = "";
+  bg.style.display = "flex";
+
+  const box = document.createElement("div");
+  box.style.cssText = "background:#fff;border-radius:18px;max-width:500px;width:100%;max-height:92vh;overflow-y:auto;padding:24px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.28);";
+
+  const top = document.createElement("div");
+  top.style.cssText = "display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e6efe9;padding-bottom:12px;margin-bottom:14px;";
+  const tit = document.createElement("h3");
+  tit.style.cssText = "font-size:1.25rem;color:#12261c;margin:0;";
+  tit.textContent = "💼 Trabalhe Conosco • Herbo Clean";
+  const close = document.createElement("button");
+  close.textContent = "✕";
+  close.style.cssText = "background:#f1f7f3;border:none;border-radius:999px;width:32px;height:32px;font-weight:800;cursor:pointer;color:#147a43;";
+  close.onclick = () => { bg.style.display = "none"; };
+  top.append(tit, close);
+
+  const sub = document.createElement("p");
+  sub.style.cssText = "font-size:.86rem;color:#566a5f;margin-bottom:14px;line-height:1.45;";
+  sub.textContent = "Estamos em constante expansão no ABC Paulista (Santo André, São Bernardo, Mauá) e São Paulo Capital. Preencha seus dados abaixo para enviar seu perfil à nossa equipe:";
+
+  const mkInp = (ph, id) => {
+    const i = document.createElement("input");
+    i.id = id;
+    i.placeholder = ph;
+    i.className = "cnpj-inp";
+    i.style.cssText = "width:100%;margin-bottom:10px;";
+    return i;
+  };
+
+  const inpNome = mkInp("👤 Nome Completo *", "tc-nome");
+  const inpWhats = mkInp("📱 WhatsApp com DDD *", "tc-whats");
+  const inpCidade = mkInp("📍 Cidade / Bairro onde mora (ex: Santo André) *", "tc-cidade");
+
+  const selArea = document.createElement("select");
+  selArea.id = "tc-area";
+  selArea.className = "cnpj-inp";
+  selArea.style.cssText = "width:100%;margin-bottom:10px;";
+  [
+    "Técnico de Higienização e Impermeabilização",
+    "Auxiliar Técnico / Motorista (CNH B)",
+    "Atendimento Comercial / Pós-Venda",
+    "Parceiro Prestador de Serviços"
+  ].forEach(op => {
+    const o = document.createElement("option");
+    o.value = op;
+    o.textContent = "💼 Vaga: " + op;
+    selArea.appendChild(o);
+  });
+
+  const selDisp = document.createElement("select");
+  selDisp.id = "tc-disp";
+  selDisp.className = "cnpj-inp";
+  selDisp.style.cssText = "width:100%;margin-bottom:10px;";
+  [
+    "Disponibilidade: Integral (Comercial)",
+    "Disponibilidade: Turno Noturno / Finais de Semana",
+    "Disponibilidade: Total (Todos os turnos)"
+  ].forEach(op => {
+    const o = document.createElement("option");
+    o.value = op;
+    o.textContent = "🕒 " + op;
+    selDisp.appendChild(o);
+  });
+
+  const txtExp = document.createElement("textarea");
+  txtExp.id = "tc-exp";
+  txtExp.rows = 3;
+  txtExp.placeholder = "📝 Conte brevemente sua experiência (se já trabalhou com estofados, atendimento ou se possui CNH)...";
+  txtExp.style.cssText = "width:100%;padding:10px 12px;border:1px solid #cbd9d0;border-radius:10px;font-size:.88rem;margin-bottom:14px;outline:none;font-family:inherit;";
+
+  const btnEnv = document.createElement("button");
+  btnEnv.className = "btn-green";
+  btnEnv.style.cssText = "width:100%;padding:13px;border-radius:999px;font-size:.96rem;";
+  btnEnv.textContent = "Enviar Candidatura via WhatsApp →";
+  btnEnv.onclick = () => {
+    const nm = inpNome.value.trim();
+    const wa = inpWhats.value.trim();
+    const cid = inpCidade.value.trim();
+    if (nm.length < 3 || wa.length < 8 || cid.length < 2) {
+      return alert("Por favor, preencha seu Nome, WhatsApp e Cidade para enviar a candidatura.");
+    }
+    const msg = [
+      "Olá! Gostaria de me candidatar para trabalhar na *Herbo Clean*:",
+      "• *Nome:* " + nm,
+      "• *WhatsApp:* " + wa,
+      "• *Cidade/Bairro:* " + cid,
+      "• *Área:* " + selArea.value,
+      "• *" + selDisp.value + "*",
+      txtExp.value.trim() ? "• *Resumo:* " + txtExp.value.trim() : ""
+    ].filter(Boolean).join("\n");
+
+    window.open("https://wa.me" + encodeURIComponent(msg), "_blank");
+    bg.style.display = "none";
+  };
+
+  box.append(top, sub, inpNome, inpWhats, inpCidade, selArea, selDisp, txtExp, btnEnv);
+  bg.appendChild(box);
 };
