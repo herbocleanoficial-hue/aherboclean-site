@@ -821,7 +821,7 @@ window.finalizarPedidoAsaas = async (total) => {
 
 window.fecharCarrinho = () => document.getElementById("drawer-bg").classList.remove("open");
 
-document.getElementById("sel-regiao").style.display = "none";
+document.getElementById("sel-regiao").style.display = "none"; const btnPj = document.getElementById("btn-pj"); if (btnPj && !document.getElementById("link-qs")) { const aQs = document.createElement("a"); aQs.id = "link-qs"; aQs.href = "quem-somos.html"; aQs.className = "btn-outline"; aQs.style.cssText = "text-decoration:none;margin-left:6px;"; aQs.textContent = "🌿 Quem Somos"; btnPj.parentNode.appendChild(aQs); }
 document.getElementById("cart-count").textContent = carrinho.reduce((a, b) => a + b.qtd, 0);
 renderCats();
 atualizarBarraLocal();
