@@ -8,7 +8,7 @@ as $$
   from public.pedidos
   where (user_id = auth.uid() or lower(cliente_email) = lower(auth.jwt() ->> 'email'))
     and status_pagamento <> 'AGENDADO_CRM'
-  order by created_at desc;
+  order by data_agendada desc;
 $$;
 
 grant execute on function public.buscar_meus_pedidos() to authenticated;
