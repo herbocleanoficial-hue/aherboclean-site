@@ -1256,74 +1256,43 @@ window.abrirConsultaTicket = () => {
     pai.appendChild(txtWrap);
   }
 
-  const styleAnim = document.createElement("style");
-  styleAnim.textContent = `
-    @keyframes hcSweep {
-      0%, 100% { transform: translateX(0px); }
-      50% { transform: translateX(118px); }
+  const styleSlider = document.createElement("style");
+  styleSlider.textContent = `
+    @keyframes hcCompareClip {
+      0%, 100% { clip-path: inset(0 78% 0 0); }
+      50% { clip-path: inset(0 12% 0 0); }
     }
-    @keyframes hcCleanWipe {
-      0%, 100% { width: 52px; }
-      50% { width: 170px; }
+    @keyframes hcCompareBar {
+      0%, 100% { left: 22%; }
+      50% { left: 88%; }
     }
-    @keyframes hcSparkle {
-      0%, 100% { opacity: 0.2; transform: scale(0.8); }
-      50% { opacity: 1; transform: scale(1.2); }
-    }
-    .hc-nozzle { animation: hcSweep 3.8s ease-in-out infinite; }
-    .hc-clean-zone { animation: hcCleanWipe 3.8s ease-in-out infinite; }
-    .hc-sp1 { animation: hcSparkle 2.2s ease-in-out infinite; }
-    .hc-sp2 { animation: hcSparkle 2.2s ease-in-out .7s infinite; }
-    .hc-sp3 { animation: hcSparkle 2.2s ease-in-out 1.4s infinite; }
+    .hc-after-layer { animation: hcCompareClip 4.2s ease-in-out infinite; }
+    .hc-divider-line { animation: hcCompareBar 4.2s ease-in-out infinite; }
   `;
-  document.head.appendChild(styleAnim);
+  document.head.appendChild(styleSlider);
 
   const box = document.createElement("div");
   box.id = "hc-hero-gif";
-  box.style.cssText = "flex-shrink:0;background:#fff;padding:8px;border-radius:18px;border:1.5px solid #cbe3d5;box-shadow:0 10px 26px rgba(20,122,67,.12);width:280px;";
+  box.style.cssText = "flex-shrink:0;background:#fff;padding:8px;border-radius:18px;border:1.5px solid #cbe3d5;box-shadow:0 10px 26px rgba(20,122,67,.12);width:295px;";
 
   box.innerHTML = `
-    <svg viewBox="0 0 264 136" width="100%" height="136" style="border-radius:12px;display:block;background:#12261c;">
-      <defs>
-        <pattern id="hcWeave" width="8" height="8" patternUnits="userSpaceOnUse">
-          <path d="M 8 0 L 0 0 0 8" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
-        </pattern>
-        <linearGradient id="hcFreshGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#1ea861"/>
-          <stop offset="100%" stop-color="#147a43"/>
-        </linearGradient>
-      </defs>
+    <div style="position:relative;width:100%;height:152px;border-radius:12px;overflow:hidden;background:#070707;">
+      <!-- Camada ANTES (sofá escurecido/opaco) -->
+      <img src="midia/real/studio-sofa-retratil.jpg" alt="Sofá Antes da Higienização" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:brightness(0.45) sepia(0.35) contrast(0.85);">
+      <span style="position:absolute;top:8px;right:8px;background:rgba(0,0,0,0.68);color:#d1d5db;font-size:.66rem;font-weight:800;padding:3px 8px;border-radius:999px;letter-spacing:.5px;">ANTES</span>
 
-      <!-- Base do estofado antes da extração -->
-      <rect x="0" y="28" width="264" height="108" fill="#23332b"/>
-      <rect x="0" y="28" width="264" height="108" fill="url(#hcWeave)"/>
+      <!-- Camada DEPOIS (sofá limpo e renovado revelado pela linha) -->
+      <div class="hc-after-layer" style="position:absolute;inset:0;width:100%;height:100%;background:#070707;">
+        <img src="midia/real/studio-sofa-retratil.jpg" alt="Sofá Higienizado Herbo Clean" style="width:100%;height:100%;object-fit:contain;filter:brightness(1.12) contrast(1.06) saturate(1.12);">
+        <span style="position:absolute;top:8px;left:8px;background:#147a43;color:#fff;font-size:.66rem;font-weight:800;padding:3px 8px;border-radius:999px;letter-spacing:.5px;">✨ DEPOIS</span>
+      </div>
 
-      <!-- Faixa higienizada revelada dinamicamente -->
-      <rect class="hc-clean-zone" x="0" y="28" width="110" height="108" fill="url(#hcFreshGrad)"/>
-      <rect class="hc-clean-zone" x="0" y="28" width="110" height="108" fill="url(#hcWeave)"/>
-
-      <!-- Etiquetas Antes / Depois -->
-      <rect x="10" y="10" width="66" height="18" rx="9" fill="rgba(255,255,255,0.14)"/>
-      <text x="43" y="22" text-anchor="middle" fill="#a7f3d0" font-size="9" font-weight="800" font-family="Segoe UI,sans-serif">HIGIENIZADO</text>
-      <rect x="194" y="10" width="58" height="18" rx="9" fill="rgba(255,255,255,0.08)"/>
-      <text x="223" y="22" text-anchor="middle" fill="#9ca3af" font-size="9" font-weight="700" font-family="Segoe UI,sans-serif">ANTES</text>
-
-      <!-- Partículas de pureza e blindagem -->
-      <circle class="hc-sp1" cx="28" cy="64" r="3" fill="#bbf7d0"/>
-      <circle class="hc-sp2" cx="56" cy="96" r="2.5" fill="#ffffff"/>
-      <circle class="hc-sp3" cx="42" cy="116" r="3" fill="#86efac"/>
-
-      <!-- Bocal Extrator Profissional Herbo Clean -->
-      <g class="hc-nozzle">
-        <rect x="44" y="22" width="18" height="44" rx="5" fill="#0f1f17" stroke="#86efac" stroke-width="1.5"/>
-        <polygon points="34,64 72,64 82,92 24,92" fill="rgba(255,255,255,0.22)" stroke="#ffffff" stroke-width="1.8"/>
-        <rect x="22" y="90" width="62" height="7" rx="3.5" fill="#86efac"/>
-        <line x1="36" y1="72" x2="32" y2="86" stroke="#dcfce7" stroke-width="1.5" stroke-linecap="round"/>
-        <line x1="53" y1="72" x2="53" y2="86" stroke="#dcfce7" stroke-width="1.5" stroke-linecap="round"/>
-        <line x1="70" y1="72" x2="74" y2="86" stroke="#dcfce7" stroke-width="1.5" stroke-linecap="round"/>
-      </g>
-    </svg>
-    <div style="font-size:.74rem;color:#147a43;font-weight:800;text-align:center;margin-top:6px;">✨ Extração Profunda & Blindagem ANVISA</div>
+      <!-- Linha divisória luminosa -->
+      <div class="hc-divider-line" style="position:absolute;top:0;bottom:0;width:2.5px;background:#4ade80;box-shadow:0 0 10px #22c55e;">
+        <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:999px;background:#147a43;border:2px solid #fff;color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;font-weight:900;">↔</div>
+      </div>
+    </div>
+    <div style="font-size:.74rem;color:#147a43;font-weight:800;text-align:center;margin-top:6px;">✨ Antes & Depois • Extração Profunda ANVISA</div>
   `;
 
   pai.appendChild(box);
