@@ -809,13 +809,16 @@ window.finalizarPedidoAsaas = async (total) => {
   if (error) return alert("Erro ao registrar pedido: " + error.message);
 
   try {
-    const { data: fnData } = await sb.functions.invoke("criar-cobranca-asaas", {
-      body: { pedido_id: pedido.id, nome: pedido.cliente_nome, email: pedido.cliente_email, valor: Math.round(total * 100) / 100 }
+    const { data: fnData, error: fnErr } = await sb.functions.invoke("criar-cobranca-asaas", {
+      body: { pedido_id: pedido.id, nome: pedido.cliente_nome, email: pedido.cliente_email, valor: Math.round(total * 100) / 100, cpfCnpj: tipoConta === "Empresas" ? empresa?.cnpj : "" }
     });
     if (fnData?.invoiceUrl) {
       carrinho = new Array(); localStorage.setItem("herbo_carrinho", "");
       window.location.href = fnData.invoiceUrl;
       return;
+    }
+    if (fnErr || fnData?.error) {
+      alert("Pedido salvo (#HC-" + String(pedido.id).slice(0,6).toUpperCase() + "), mas o Asaas informou: " + (fnData?.error || fnErr?.message));
     }
   } catch (e) {}
 
