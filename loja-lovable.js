@@ -499,7 +499,7 @@ window.abrirConfiguradorServico = (s) => {
   petChk.style.accentColor = "#1ea861";
   petChk.onchange = e => { cfg.limpezaPet = e.target.checked; atualizarPrecoBtn(); };
   const petTxt = document.createElement("span");
-  petTxt.textContent = "Limpeza Pet";
+  petTxt.textContent = "Limpeza Pet (+ R$ 83,00)";
   petLbl.append(petChk, petTxt);
   addWrap.append(addTit, petLbl);
   box.appendChild(addWrap);
@@ -526,11 +526,11 @@ window.abrirConfiguradorServico = (s) => {
       baseImp = cfg.cadeiraTipo === "Só Assento" ? 55.00 : 75.00;
     }
 
-    if (cfg.limpezaPet) baseLimp += 39.90;
+    
 
     const descFreq = cfg.frequencia === "Semestral" ? 0.85 : (cfg.frequencia === "Anual" ? 0.90 : 1.0);
     return {
-      limp: Math.round(baseLimp * descFreq * FATORES[regiao] * 100) / 100,
+      limp: Math.round((baseLimp * descFreq * FATORES[regiao] + (cfg.limpezaPet ? 83.00 : 0)) * 100) / 100,
       imp: Math.round(baseImp * descFreq * FATORES[regiao] * 100) / 100
     };
   }
