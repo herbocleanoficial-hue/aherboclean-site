@@ -13,11 +13,11 @@ Deno.serve(async (req) => {
     let customerId = buscaData.data?.[0]?.id
 
     if (!customerId) {
-      const payload: Record<string, string> = { name: nome, email: email }
+      const payload: Record<string, string> = { name: nome || "Cliente Herbo Clean", email: email }
       if (docLimpo.length === 11 || docLimpo.length === 14) payload.cpfCnpj = docLimpo
       const novo = await fetch(`${baseUrl}/customers`, { method: "POST", headers: { "Content-Type": "application/json", "access_token": apiKey }, body: JSON.stringify(payload) })
       const cli = await novo.json()
-      if (!cli.id) throw new Error(cli.errors?.[0]?.description || "Erro ao criar cliente no Asaas")
+      if (!cli.id) throw new Error(cli.errors?.[0]?.description || "Erro ao cadastrar cliente no Asaas")
       customerId = cli.id
     } else if (docLimpo.length === 11 || docLimpo.length === 14) {
       await fetch(`${baseUrl}/customers/${customerId}`, { method: "POST", headers: { "Content-Type": "application/json", "access_token": apiKey }, body: JSON.stringify({ cpfCnpj: docLimpo }) })

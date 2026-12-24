@@ -942,8 +942,29 @@ window.abrirMeusPedidos = async () => {
     waBtn.target = "_blank";
     waBtn.style.cssText = "color:#147a43;font-weight:700;font-size:.82rem;text-decoration:none;";
     waBtn.textContent = "💬 WhatsApp →";
-    foot.append(val, waBtn);
+    const rightActs = document.createElement("div"); rightActs.style.cssText = "display:flex;gap:10px;align-items:center;"; if (!pago) { const payBtn = document.createElement("button"); payBtn.className = "btn-green"; payBtn.style.cssText = "padding:6px 14px;font-size:.8rem;border-radius:999px;"; payBtn.textContent = "💳 Pagar Agora"; payBtn.onclick = () => pagarPedidoExistente(p, payBtn); rightActs.appendChild(payBtn); } rightActs.appendChild(waBtn); foot.append(val, rightActs);
     card.append(head, agLine, itensTxt, foot);
     body.appendChild(card);
   });
+};
+window.pagarPedidoExistente = async (p, btnEl) => {
+  if (!sb) return;
+  const docMatch = (p.cliente_documento || "").match(/\d{11,14}/);
+  let cpfCnpj = docMatch ? docMatch[0] : "";
+  if (!cpfCnpj) {
+    cpfCnpj = (prompt("Informe seu CPF (11 dígitos) ou CNPJ para emitir a cobrança no Asaas:") || "").replace(/\D/g, "");
+    if (cpfCnpj.length !== 11 && cpfCnpj.length !== 14) return alert("CPF ou CNPJ inválido.");
+  }
+  btnEl.disabled = true;
+  btnEl.textContent = "Gerando fatura...";
+  const { data: fnData, error: fnErr } = await sb.functions.invoke("criar-cobranca-asaas", {
+    body: { pedido_id: p.id, nome: p.cliente_nome, email: p.cliente_email, valor: Number(p.valor_total), cpfCnpj }
+  });
+  btnEl.disabled = false;
+  btnEl.textContent = "💳 Pagar Agora";
+  if (fnData?.invoiceUrl) {
+    window.open(fnData.invoiceUrl, "_blank");
+  } else {
+    alert("Asaas informou: " + (fnData?.error || fnErr?.message || "Erro ao gerar cobrança"));
+  }
 };
