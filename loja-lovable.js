@@ -2,7 +2,7 @@ let regiao = "padrao", tipoConta = "Pessoa Física", catAtual = "Todos", buscaTe
 let dadosCep = JSON.parse(localStorage.getItem("herbo_cep_pf") || "null");
 let empresa = JSON.parse(localStorage.getItem("herbo_empresa") || "null");
 let carrinho = JSON.parse(localStorage.getItem("herbo_carrinho") || "[]");
-const qtds = {}, FATORES = { padrao: 1.0, nobre: 1.25 };
+const qtds = {}, FATORES = { padrao: 1.0, nobre: 338.60 / 249.90 };
 
 const HORARIOS_DISPONIVEIS = [
   { hora: "08:00", turno: "Comercial" },
@@ -18,7 +18,7 @@ const BAIRROS_NOBRES = ["jardim paulista","jardim america","jardim europa","jard
 const CATS = ["Todos","Mais agendados","Sofás e Estofados","Colchões e Cama","Cadeiras e Poltronas","Tapetes e Carpetes","Automotivo e Frota","Impermeabilização","Itens Especiais"];
 
 const SERVICOS = [
-  { id:"limp-sofa", top:true, imp:false, cat:"Sofás e Estofados", nome:"Limpeza de Sofá", desc:"Higienização profunda por extração em toda a estrutura, encosto e almofadas.", tempo:"1h 30min", preco:249, img:"midia/real/studio-sofa.png" },
+  { id:"limp-sofa", top:true, imp:false, cat:"Sofás e Estofados", nome:"Limpeza de Sofá Retrátil 2 Módulos", desc:"Higienização profunda por extração em toda a estrutura, encosto e almofadas.", tempo:"1h 30min", preco:249.90, img:"midia/real/studio-sofa.png" },
   { id:"imp-sofa", top:true, imp:true, cat:"Impermeabilização", nome:"Impermeabilização de Sofá", desc:"Blindagem hidrorepelente contra líquidos e manchas sem alterar o toque.", tempo:"1h", preco:449, img:"midia/real/studio-sofa.png" },
   { id:"limp-tapete", top:true, imp:false, cat:"Tapetes e Carpetes", nome:"Limpeza de Tapete", desc:"Limpeza técnica de tapetes de fibras naturais, sintéticas ou pelo alto.", tempo:"45 min", preco:189, img:"midia/real/studio-tapete.png" },
   { id:"limp-poltrona", top:true, imp:false, cat:"Cadeiras e Poltronas", nome:"Limpeza de Poltrona", desc:"Poltronas fixas, decorativas ou reclináveis (valor por unidade).", tempo:"40 min", preco:149, img:"midia/real/studio-poltrona.png" },
@@ -89,7 +89,7 @@ const SERVICOS = [
 
 const norm = s => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const podeVerPreco = () => userLogado && (tipoConta === "Pessoa Física" ? !!dadosCep : !!empresa);
-const brl = v => Math.round(v * FATORES[regiao]).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const brl = v => (Math.round(v * FATORES[regiao] * 100) / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
 async function initAuth() {
   if (!window.supabase || !window.HERBO_CFG) return;
@@ -157,7 +157,7 @@ window.validarCepPF = async () => {
     const r = await fetch(["https:/","viacep.com.br","ws",c,"json",""].join("/"));
     const d = await r.json();
     if (d.erro) { st.textContent = "CEP não encontrado."; return; }
-    const isNobre = BAIRROS_NOBRES.some(b => norm(d.bairro).includes(b));
+    const isNobre = norm(d.localidade) === "sao paulo" || BAIRROS_NOBRES.some(b => norm(d.bairro).includes(b));
     regiao = isNobre ? "nobre" : "padrao";
     dadosCep = { cep: c, end: d.logradouro + " - " + d.bairro + ", " + d.localidade + "/" + d.uf, nobre: isNobre };
     localStorage.setItem("herbo_cep_pf", JSON.stringify(dadosCep));
@@ -267,7 +267,7 @@ function renderServicos() {
 }
 
 window.addCart = id => {
-  const s = SERVICOS.find(x => x.id === id), unit = Math.round(s.preco * FATORES[regiao]), q = qtds[id] || 1;
+  const s = SERVICOS.find(x => x.id === id), unit = Math.round(s.preco * FATORES[regiao] * 100) / 100, q = qtds[id] || 1;
   const ex = carrinho.find(i => i.id === id && i.regiao === regiao);
   if (ex) ex.qtd += q; else carrinho.push({ id: s.id, nome: s.nome, preco: unit, qtd: q, regiao });
   localStorage.setItem("herbo_carrinho", JSON.stringify(carrinho));
