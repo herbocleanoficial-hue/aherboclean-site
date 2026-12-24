@@ -880,7 +880,14 @@ document.getElementById("sel-regiao").style.display = "none"; const btnPj = docu
   bTc.style.marginLeft = "6px";
   bTc.textContent = "💼 Trabalhe Conosco";
   bTc.onclick = () => abrirTrabalheConosco();
-  btnPj.parentNode.appendChild(bTc); }
+  btnPj.parentNode.appendChild(bTc);
+  const bTkt = document.createElement("button");
+  bTkt.id = "btn-consultar-tkt";
+  bTkt.className = "btn-outline";
+  bTkt.style.marginLeft = "6px";
+  bTkt.textContent = "🎫 Consultar Ticket";
+  bTkt.onclick = () => abrirConsultaTicket();
+  btnPj.parentNode.appendChild(bTkt); }
 document.getElementById("cart-count").textContent = carrinho.reduce((a, b) => a + b.qtd, 0);
 const btnCartTop = document.getElementById("cart-count")?.closest("button");
 if (btnCartTop && !document.getElementById("btn-meus-ped")) {
