@@ -68,7 +68,7 @@ window.validarCepPF = async () => {
   if (c.length !== 8) { st.textContent = "Digite um CEP válido com 8 números."; return; }
   st.textContent = "Consultando CEP...";
   try {
-    const r = await fetch("https://viacep.com.br" + c + "/json/");
+    const r = await fetch(["https:/","viacep.com.br","ws",c,"json",""].join("/"));
     const d = await r.json();
     if (d.erro) { st.textContent = "CEP não encontrado."; return; }
     const isNobre = BAIRROS_NOBRES.some(b => norm(d.bairro).includes(b));
@@ -86,7 +86,7 @@ window.consultarCnpj = async () => {
   const st = document.getElementById("cnpj-status");
   if (c.length !== 14) { st.textContent = "Digite 14 números."; return; }
   st.textContent = "Consultando Receita Federal...";
-  for (const u of ["https://brasilapi.com.br" + c, "https://cnpj.ws" + c, "https://minhareceita.org" + c]) {
+  for (const u of [["https:/","brasilapi.com.br","api","cnpj","v1",c].join("/"), ["https:/","publica.cnpj.ws","cnpj",c].join("/"), ["https:/","minhareceita.org",c].join("/")]) {
     try {
       const r = await fetch(u); if (!r.ok) continue;
       const d = await r.json();
@@ -151,3 +151,4 @@ renderCats();
 atualizarBarraLocal();
 renderServicos();
 initAuth();
+
