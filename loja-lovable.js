@@ -1236,7 +1236,10 @@ window.abrirConsultaTicket = () => {
 
 (function() {
   const h1 = document.querySelector("h1");
-  if (!h1 || document.getElementById("hc-hero-gif")) return;
+  if (!h1) return;
+  const antigo = document.getElementById("hc-hero-gif");
+  if (antigo) antigo.remove();
+
   const pai = h1.parentElement;
   if (!pai) return;
   pai.style.display = "flex";
@@ -1245,24 +1248,83 @@ window.abrirConsultaTicket = () => {
   pai.style.gap = "24px";
   pai.style.flexWrap = "wrap";
 
-  const txtWrap = document.createElement("div");
-  txtWrap.style.cssText = "flex:1;min-width:280px;";
-  while (pai.firstChild) { txtWrap.appendChild(pai.firstChild); }
+  if (!pai.querySelector(".hc-hero-txt-wrap")) {
+    const txtWrap = document.createElement("div");
+    txtWrap.className = "hc-hero-txt-wrap";
+    txtWrap.style.cssText = "flex:1;min-width:280px;";
+    while (pai.firstChild) { txtWrap.appendChild(pai.firstChild); }
+    pai.appendChild(txtWrap);
+  }
 
-  const gifBox = document.createElement("div");
-  gifBox.id = "hc-hero-gif";
-  gifBox.style.cssText = "flex-shrink:0;background:#fff;padding:6px;border-radius:16px;border:1px solid #cbe3d5;box-shadow:0 8px 22px rgba(20,122,67,.10);";
+  const styleAnim = document.createElement("style");
+  styleAnim.textContent = `
+    @keyframes hcSweep {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(118px); }
+    }
+    @keyframes hcCleanWipe {
+      0%, 100% { width: 52px; }
+      50% { width: 170px; }
+    }
+    @keyframes hcSparkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    .hc-nozzle { animation: hcSweep 3.8s ease-in-out infinite; }
+    .hc-clean-zone { animation: hcCleanWipe 3.8s ease-in-out infinite; }
+    .hc-sp1 { animation: hcSparkle 2.2s ease-in-out infinite; }
+    .hc-sp2 { animation: hcSparkle 2.2s ease-in-out .7s infinite; }
+    .hc-sp3 { animation: hcSparkle 2.2s ease-in-out 1.4s infinite; }
+  `;
+  document.head.appendChild(styleAnim);
 
-  const isVideo = ".mp4" === ".mp4";
-  const media = document.createElement(isVideo ? "video" : "img");
-  media.src = "midia/real/limpeza-carpete.mp4";
-  media.style.cssText = "width:265px;height:150px;object-fit:cover;border-radius:12px;display:block;";
-  if (isVideo) { media.autoplay = true; media.loop = true; media.muted = true; media.playsInline = true; }
+  const box = document.createElement("div");
+  box.id = "hc-hero-gif";
+  box.style.cssText = "flex-shrink:0;background:#fff;padding:8px;border-radius:18px;border:1.5px solid #cbe3d5;box-shadow:0 10px 26px rgba(20,122,67,.12);width:280px;";
 
-  const leg = document.createElement("div");
-  leg.style.cssText = "font-size:.72rem;color:#147a43;font-weight:700;text-align:center;margin-top:4px;";
-  leg.textContent = "✨ Extração profunda na prática";
+  box.innerHTML = `
+    <svg viewBox="0 0 264 136" width="100%" height="136" style="border-radius:12px;display:block;background:#12261c;">
+      <defs>
+        <pattern id="hcWeave" width="8" height="8" patternUnits="userSpaceOnUse">
+          <path d="M 8 0 L 0 0 0 8" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+        </pattern>
+        <linearGradient id="hcFreshGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1ea861"/>
+          <stop offset="100%" stop-color="#147a43"/>
+        </linearGradient>
+      </defs>
 
-  gifBox.append(media, leg);
-  pai.append(txtWrap, gifBox);
+      <!-- Base do estofado antes da extração -->
+      <rect x="0" y="28" width="264" height="108" fill="#23332b"/>
+      <rect x="0" y="28" width="264" height="108" fill="url(#hcWeave)"/>
+
+      <!-- Faixa higienizada revelada dinamicamente -->
+      <rect class="hc-clean-zone" x="0" y="28" width="110" height="108" fill="url(#hcFreshGrad)"/>
+      <rect class="hc-clean-zone" x="0" y="28" width="110" height="108" fill="url(#hcWeave)"/>
+
+      <!-- Etiquetas Antes / Depois -->
+      <rect x="10" y="10" width="66" height="18" rx="9" fill="rgba(255,255,255,0.14)"/>
+      <text x="43" y="22" text-anchor="middle" fill="#a7f3d0" font-size="9" font-weight="800" font-family="Segoe UI,sans-serif">HIGIENIZADO</text>
+      <rect x="194" y="10" width="58" height="18" rx="9" fill="rgba(255,255,255,0.08)"/>
+      <text x="223" y="22" text-anchor="middle" fill="#9ca3af" font-size="9" font-weight="700" font-family="Segoe UI,sans-serif">ANTES</text>
+
+      <!-- Partículas de pureza e blindagem -->
+      <circle class="hc-sp1" cx="28" cy="64" r="3" fill="#bbf7d0"/>
+      <circle class="hc-sp2" cx="56" cy="96" r="2.5" fill="#ffffff"/>
+      <circle class="hc-sp3" cx="42" cy="116" r="3" fill="#86efac"/>
+
+      <!-- Bocal Extrator Profissional Herbo Clean -->
+      <g class="hc-nozzle">
+        <rect x="44" y="22" width="18" height="44" rx="5" fill="#0f1f17" stroke="#86efac" stroke-width="1.5"/>
+        <polygon points="34,64 72,64 82,92 24,92" fill="rgba(255,255,255,0.22)" stroke="#ffffff" stroke-width="1.8"/>
+        <rect x="22" y="90" width="62" height="7" rx="3.5" fill="#86efac"/>
+        <line x1="36" y1="72" x2="32" y2="86" stroke="#dcfce7" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="53" y1="72" x2="53" y2="86" stroke="#dcfce7" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="70" y1="72" x2="74" y2="86" stroke="#dcfce7" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <div style="font-size:.74rem;color:#147a43;font-weight:800;text-align:center;margin-top:6px;">✨ Extração Profunda & Blindagem ANVISA</div>
+  `;
+
+  pai.appendChild(box);
 })();
