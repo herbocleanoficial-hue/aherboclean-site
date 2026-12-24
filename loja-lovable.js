@@ -580,6 +580,16 @@ window.abrirConfiguradorServico = (s) => {
 
     localStorage.setItem("herbo_carrinho", JSON.stringify(carrinho));
     document.getElementById("cart-count").textContent = carrinho.reduce((a, b) => a + b.qtd, 0);
+const btnCartTop = document.getElementById("cart-count")?.closest("button");
+if (btnCartTop && !document.getElementById("btn-meus-ped")) {
+  const bPed = document.createElement("button");
+  bPed.id = "btn-meus-ped";
+  bPed.className = "btn-outline";
+  bPed.style.marginLeft = "6px";
+  bPed.textContent = "📦 Meus Pedidos";
+  bPed.onclick = () => abrirMeusPedidos();
+  btnCartTop.parentNode.insertBefore(bPed, btnCartTop.nextSibling);
+}
     bg.style.display = "none";
     abrirCarrinho();
   }
@@ -641,7 +651,17 @@ window.abrirCarrinho = async () => {
       const del = document.createElement("button");
       del.textContent = "🗑️";
       del.style.cssText = "background:none;border:none;cursor:pointer;font-size:1rem;";
-      del.onclick = () => { carrinho.splice(i, 1); localStorage.setItem("herbo_carrinho", JSON.stringify(carrinho)); document.getElementById("cart-count").textContent = carrinho.reduce((a, b) => a + b.qtd, 0); abrirCarrinho(); };
+      del.onclick = () => { carrinho.splice(i, 1); localStorage.setItem("herbo_carrinho", JSON.stringify(carrinho)); document.getElementById("cart-count").textContent = carrinho.reduce((a, b) => a + b.qtd, 0);
+const btnCartTop = document.getElementById("cart-count")?.closest("button");
+if (btnCartTop && !document.getElementById("btn-meus-ped")) {
+  const bPed = document.createElement("button");
+  bPed.id = "btn-meus-ped";
+  bPed.className = "btn-outline";
+  bPed.style.marginLeft = "6px";
+  bPed.textContent = "📦 Meus Pedidos";
+  bPed.onclick = () => abrirMeusPedidos();
+  btnCartTop.parentNode.insertBefore(bPed, btnCartTop.nextSibling);
+} abrirCarrinho(); };
       top.append(im, mid, del);
 
       const recRow = document.createElement("div");
@@ -660,8 +680,28 @@ window.abrirCarrinho = async () => {
       const bm = document.createElement("button"); bm.textContent = "-";
       const qs = document.createElement("span"); qs.textContent = it.qtd;
       const bp = document.createElement("button"); bp.textContent = "+";
-      bm.onclick = () => { if (it.qtd > 1) { it.qtd--; localStorage.setItem("herbo_carrinho", JSON.stringify(carrinho)); document.getElementById("cart-count").textContent = carrinho.reduce((a, b) => a + b.qtd, 0); abrirCarrinho(); } };
-      bp.onclick = () => { it.qtd++; localStorage.setItem("herbo_carrinho", JSON.stringify(carrinho)); document.getElementById("cart-count").textContent = carrinho.reduce((a, b) => a + b.qtd, 0); abrirCarrinho(); };
+      bm.onclick = () => { if (it.qtd > 1) { it.qtd--; localStorage.setItem("herbo_carrinho", JSON.stringify(carrinho)); document.getElementById("cart-count").textContent = carrinho.reduce((a, b) => a + b.qtd, 0);
+const btnCartTop = document.getElementById("cart-count")?.closest("button");
+if (btnCartTop && !document.getElementById("btn-meus-ped")) {
+  const bPed = document.createElement("button");
+  bPed.id = "btn-meus-ped";
+  bPed.className = "btn-outline";
+  bPed.style.marginLeft = "6px";
+  bPed.textContent = "📦 Meus Pedidos";
+  bPed.onclick = () => abrirMeusPedidos();
+  btnCartTop.parentNode.insertBefore(bPed, btnCartTop.nextSibling);
+} abrirCarrinho(); } };
+      bp.onclick = () => { it.qtd++; localStorage.setItem("herbo_carrinho", JSON.stringify(carrinho)); document.getElementById("cart-count").textContent = carrinho.reduce((a, b) => a + b.qtd, 0);
+const btnCartTop = document.getElementById("cart-count")?.closest("button");
+if (btnCartTop && !document.getElementById("btn-meus-ped")) {
+  const bPed = document.createElement("button");
+  bPed.id = "btn-meus-ped";
+  bPed.className = "btn-outline";
+  bPed.style.marginLeft = "6px";
+  bPed.textContent = "📦 Meus Pedidos";
+  bPed.onclick = () => abrirMeusPedidos();
+  btnCartTop.parentNode.insertBefore(bPed, btnCartTop.nextSibling);
+} abrirCarrinho(); };
       qCtl.append(bm, qs, bp);
 
       const val = document.createElement("strong");
@@ -823,6 +863,16 @@ window.fecharCarrinho = () => document.getElementById("drawer-bg").classList.rem
 
 document.getElementById("sel-regiao").style.display = "none"; const btnPj = document.getElementById("btn-pj"); if (btnPj && !document.getElementById("link-qs")) { const aQs = document.createElement("a"); aQs.id = "link-qs"; aQs.href = "quem-somos.html"; aQs.className = "btn-outline"; aQs.style.cssText = "text-decoration:none;margin-left:6px;"; aQs.textContent = "🌿 Quem Somos"; btnPj.parentNode.appendChild(aQs); }
 document.getElementById("cart-count").textContent = carrinho.reduce((a, b) => a + b.qtd, 0);
+const btnCartTop = document.getElementById("cart-count")?.closest("button");
+if (btnCartTop && !document.getElementById("btn-meus-ped")) {
+  const bPed = document.createElement("button");
+  bPed.id = "btn-meus-ped";
+  bPed.className = "btn-outline";
+  bPed.style.marginLeft = "6px";
+  bPed.textContent = "📦 Meus Pedidos";
+  bPed.onclick = () => abrirMeusPedidos();
+  btnCartTop.parentNode.insertBefore(bPed, btnCartTop.nextSibling);
+}
 renderCats();
 atualizarBarraLocal();
 renderServicos();
