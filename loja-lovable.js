@@ -1277,8 +1277,25 @@ window.abrirConsultaTicket = () => {
 
   box.innerHTML = `
     <div style="position:relative;width:100%;height:152px;border-radius:12px;overflow:hidden;background:#070707;">
-      <!-- Camada ANTES (sofá escurecido/opaco) -->
-      <img src="midia/real/studio-sofa-retratil.jpg" alt="Sofá Antes da Higienização" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:brightness(0.45) sepia(0.35) contrast(0.85);">
+      <!-- Camada ANTES (sofá escurecido com manchas realistas sobre o estofado) -->
+      <div style="position:absolute;inset:0;width:100%;height:100%;">
+        <img src="midia/real/studio-sofa-retratil.jpg" alt="Sofá Antes da Higienização" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:brightness(0.55) sepia(0.45) contrast(0.9);">
+        <svg viewBox="0 0 280 152" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:multiply;">
+          <defs>
+            <radialGradient id="hcStain1"><stop offset="0%" stop-color="#3b2614" stop-opacity="0.88"/><stop offset="65%" stop-color="#5c3d22" stop-opacity="0.45"/><stop offset="100%" stop-color="#5c3d22" stop-opacity="0"/></radialGradient>
+            <radialGradient id="hcStain2"><stop offset="0%" stop-color="#2a1d12" stop-opacity="0.82"/><stop offset="70%" stop-color="#4a3520" stop-opacity="0.38"/><stop offset="100%" stop-color="#4a3520" stop-opacity="0"/></radialGradient>
+          </defs>
+          <!-- Manchas concentradas no assento, braço e encosto do sofá -->
+          <ellipse cx="148" cy="96" rx="34" ry="15" fill="url(#hcStain1)"/>
+          <ellipse cx="188" cy="102" rx="28" ry="13" fill="url(#hcStain2)"/>
+          <ellipse cx="168" cy="72" rx="22" ry="14" fill="url(#hcStain1)"/>
+          <ellipse cx="205" cy="76" rx="19" ry="12" fill="url(#hcStain2)"/>
+          <ellipse cx="122" cy="104" rx="20" ry="10" fill="url(#hcStain2)"/>
+          <circle cx="155" cy="88" r="5" fill="#2b1a0e" opacity="0.65"/>
+          <circle cx="179" cy="95" r="4" fill="#2b1a0e" opacity="0.6"/>
+          <circle cx="195" cy="84" r="6" fill="#3a2414" opacity="0.5"/>
+        </svg>
+      </div>
       <span style="position:absolute;top:8px;right:8px;background:rgba(0,0,0,0.68);color:#d1d5db;font-size:.66rem;font-weight:800;padding:3px 8px;border-radius:999px;letter-spacing:.5px;">ANTES</span>
 
       <!-- Camada DEPOIS (sofá limpo e renovado revelado pela linha) -->
