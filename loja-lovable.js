@@ -9,15 +9,15 @@ const CATS = ["Todos","Sofás","Colchões","Cadeiras","Poltronas","Tapetes","Ban
 const SERVICOS = [
   { id:"cad", cat:"Cadeiras", nome:"Higienização de cadeira estofada", desc:"Assento e encosto por unidade.", tempo:"20 min", preco:50, img:"midia/card-cadeiras.jpg" },
   { id:"tap5", cat:"Tapetes", nome:"Higienização de tapete até 5 m²", desc:"Fibras naturais ou sintéticas.", tempo:"45 min", preco:189, img:"midia/card-tapetes.svg" },
-  { id:"col1", cat:"Colchões", nome:"Higienização de colchão de solteiro", desc:"Extração nos dois lados.", tempo:"45 min", preco:199, img:"midia/card-colchoes.svg" },
+  { id:"col1", cat:"Colchões", nome:"Higienização de colchão de solteiro", desc:"Extração nos dois lados.", tempo:"45 min", preco:199, img:"midia/card-colchoes.png" },
   { id:"aut1", cat:"Bancos automotivos", nome:"Higienização de bancos de carro", desc:"Tecido ou couro com hidratação.", tempo:"2h", preco:299, img:"midia/card-automotivos.svg" },
   { id:"sof2", cat:"Sofás", nome:"Higienização de sofá 2 lugares", desc:"Extração profunda e sanitização.", tempo:"1h", preco:249, img:"midia/card-sofas.png" },
   { id:"imp2", cat:"Impermeabilização", nome:"Impermeabilização de sofá até 2 lugares", desc:"Proteção contra líquidos.", tempo:"1h", preco:449, img:"midia/card-impermeabilizacao.svg" },
   { id:"pol1", cat:"Poltronas", nome:"Higienização de poltrona", desc:"Fixa ou decorativa por unidade.", tempo:"40 min", preco:149, img:"midia/card-poltronas.svg" },
   { id:"aut2", cat:"Bancos automotivos", nome:"Higienização interna completa", desc:"Bancos, teto, carpetes e portas.", tempo:"3h 30min", preco:489, img:"midia/card-automotivos.svg" },
-  { id:"col2", cat:"Colchões", nome:"Higienização de colchão de casal", desc:"Extração profunda dos dois lados.", tempo:"1h", preco:319, img:"midia/card-colchoes.svg" },
+  { id:"col2", cat:"Colchões", nome:"Higienização de colchão de casal", desc:"Extração profunda dos dois lados.", tempo:"1h", preco:319, img:"midia/card-colchoes.png" },
   { id:"sof3", cat:"Sofás", nome:"Higienização de sofá 3 lugares", desc:"Para sofás padrão ou retráteis.", tempo:"1h 30min", preco:429, img:"midia/card-sofas.png" },
-  { id:"col3", cat:"Colchões", nome:"Higienização de colchão queen/king", desc:"Colchões grandes frente e verso.", tempo:"1h 20min", preco:319, img:"midia/card-colchoes.svg" },
+  { id:"col3", cat:"Colchões", nome:"Higienização de colchão queen/king", desc:"Colchões grandes frente e verso.", tempo:"1h 20min", preco:319, img:"midia/card-colchoes.png" },
   { id:"sofc", cat:"Sofás", nome:"Higienização de sofá de canto", desc:"Sofás em L até 5 lugares.", tempo:"2h", preco:429, img:"midia/card-sofas.png" }
 ];
 
@@ -156,6 +156,7 @@ renderCats();
 atualizarBarraLocal();
 renderServicos();
 initAuth();
+
 
 
 
