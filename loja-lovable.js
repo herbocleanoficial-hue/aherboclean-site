@@ -827,3 +827,73 @@ renderCats();
 atualizarBarraLocal();
 renderServicos();
 initAuth();
+
+window.abrirMeusPedidos = async () => {
+  if (!sb || !userLogado) return loginGoogle();
+  const bg = garantirModal();
+  bg.textContent = "";
+  bg.style.display = "flex";
+  const box = document.createElement("div");
+  box.style.cssText = "background:#fff;border-radius:18px;max-width:680px;width:100%;max-height:90vh;overflow-y:auto;padding:24px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.28);";
+  const top = document.createElement("div");
+  top.style.cssText = "display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e6efe9;padding-bottom:12px;margin-bottom:16px;";
+  const tit = document.createElement("h3");
+  tit.style.cssText = "font-size:1.25rem;color:#12261c;margin:0;";
+  tit.textContent = "📦 Meus Pedidos e Agendamentos";
+  const close = document.createElement("button");
+  close.textContent = "✕";
+  close.style.cssText = "background:#f1f7f3;border:none;border-radius:999px;width:32px;height:32px;font-weight:800;cursor:pointer;color:#147a43;";
+  close.onclick = () => { bg.style.display = "none"; };
+  top.append(tit, close);
+  box.appendChild(top);
+  const body = document.createElement("div");
+  body.style.cssText = "display:flex;flex-direction:column;gap:12px;";
+  body.textContent = "Buscando seus pedidos...";
+  box.appendChild(body);
+  bg.appendChild(box);
+
+  const { data: pedidos, error } = await sb.rpc("buscar_meus_pedidos");
+  body.textContent = "";
+  if (error || !pedidos || pedidos.length === 0) {
+    const vazio = document.createElement("p");
+    vazio.style.cssText = "text-align:center;color:#566a5f;padding:24px 0;";
+    vazio.textContent = "Você ainda não possui pedidos registrados nesta conta.";
+    body.appendChild(vazio);
+    return;
+  }
+
+  pedidos.forEach(p => {
+    const numPedido = "#HC-" + String(p.id).replace(/-/g, "").slice(0, 6).toUpperCase();
+    const card = document.createElement("div");
+    card.style.cssText = "border:1px solid #dcebe2;border-radius:14px;padding:14px;background:#fafdfb;";
+    const head = document.createElement("div");
+    head.style.cssText = "display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;";
+    const numSpan = document.createElement("strong");
+    numSpan.style.cssText = "font-size:.95rem;color:#12261c;";
+    numSpan.textContent = "Pedido " + numPedido;
+    const badge = document.createElement("span");
+    const pago = p.status_pagamento === "PAGO" || p.status_pagamento === "CONFIRMED";
+    badge.style.cssText = pago ? "background:#dcfce7;color:#166534;padding:4px 10px;border-radius:999px;font-size:.76rem;font-weight:800;" : "background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:999px;font-size:.76rem;font-weight:800;";
+    badge.textContent = pago ? "✅ Pagamento Confirmado" : "⏳ Aguardando Pagamento";
+    head.append(numSpan, badge);
+    const dataFmt = p.data_agendada ? p.data_agendada.split("-").reverse().join("/") : "—";
+    const agLine = document.createElement("div");
+    agLine.style.cssText = "font-weight:700;color:#147a43;font-size:.88rem;margin-bottom:6px;";
+    agLine.textContent = "📅 Agendamento: " + dataFmt + " às " + (p.horario_agendado || "");
+    const itensTxt = document.createElement("div");
+    itensTxt.style.cssText = "font-size:.85rem;color:#12261c;margin-bottom:6px;line-height:1.4;";
+    itensTxt.textContent = Array.isArray(p.itens) ? p.itens.map(i => i.qtd + "x " + i.nome).join(" • ") : "Serviço Herbo Clean";
+    const foot = document.createElement("div");
+    foot.style.cssText = "display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e6efe9;padding-top:8px;";
+    const val = document.createElement("strong");
+    val.textContent = "Total: " + formatBRL(Number(p.valor_total || 0));
+    const waBtn = document.createElement("a");
+    waBtn.href = "https://wa.me" + encodeURIComponent("Olá! Gostaria de acompanhar meu pedido " + numPedido + " agendado para " + dataFmt + " às " + p.horario_agendado);
+    waBtn.target = "_blank";
+    waBtn.style.cssText = "color:#147a43;font-weight:700;font-size:.82rem;text-decoration:none;";
+    waBtn.textContent = "💬 WhatsApp →";
+    foot.append(val, waBtn);
+    card.append(head, agLine, itensTxt, foot);
+    body.appendChild(card);
+  });
+};

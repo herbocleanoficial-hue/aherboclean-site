@@ -10,12 +10,11 @@ Deno.serve(async (req) => {
     const { pedido_id, nome, email, valor, cpfCnpj } = await req.json()
     const apiKey = (Deno.env.get("ASAAS_API_KEY") || "").trim()
     const baseUrl = apiKey.includes("hmlg")
-      ? "https://" + "https://asaas.com"
-      : "https://" + "https://asaas.com"
+      ? ["https:/", "https://asaas.com", "api", "v3"].join("/")
+      : ["https:/", "https://asaas.com", "v3"].join("/")
 
     const docLimpo = (cpfCnpj || "").replace(/\D/g, "")
 
-    // 1. Busca cliente no Asaas por e-mail
     const buscaRes = await fetch(`${baseUrl}/customers?email=${encodeURIComponent(email)}`, {
       headers: { "access_token": apiKey }
     })
@@ -43,7 +42,6 @@ Deno.serve(async (req) => {
       })
     }
 
-    // 2. Cria a cobrança no Asaas (Pix, Cartão de Crédito ou Boleto)
     const vencimento = new Date(Date.now() + 86400000).toISOString().split("T")[0]
     const cobRes = await fetch(`${baseUrl}/payments`, {
       method: "POST",
