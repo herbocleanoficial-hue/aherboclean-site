@@ -1,4 +1,4 @@
-﻿let regiao = "padrao", tipoConta = "Pessoa Física", catAtual = "Todos", userLogado = null, sb = null;
+let regiao = "padrao", tipoConta = "Pessoa Física", catAtual = "Todos", userLogado = null, sb = null;
 let dadosCep = JSON.parse(localStorage.getItem("herbo_cep_pf") || "null");
 let empresa = JSON.parse(localStorage.getItem("herbo_empresa") || "null");
 let carrinho = JSON.parse(localStorage.getItem("herbo_carrinho") || "[]");
@@ -52,6 +52,11 @@ window.mudarTipo = t => {
 
 function atualizarBarraLocal() {
   const box = document.getElementById("cnpj-box");
+  if (!userLogado) {
+    box.classList.remove("show");
+    box.innerHTML = "";
+    return;
+  }
   box.classList.add("show");
   if (tipoConta === "Pessoa Física") {
     regiao = dadosCep?.nobre ? "nobre" : "padrao";
