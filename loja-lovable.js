@@ -297,8 +297,17 @@ window.abrirCarrinho = async () => {
       const agTit = document.createElement("strong"); agTit.style.cssText = "color:#147a43;font-size:.88rem;display:block;margin-bottom:8px;"; agTit.textContent = "📅 Escolha Data e Horário (Seg a Dom • Comercial e Noturno):";
       const dtInp = document.createElement("input"); dtInp.type = "date"; dtInp.id = "ag-data"; dtInp.className = "cnpj-inp"; dtInp.style.cssText = "width:100%;margin-bottom:8px;"; dtInp.min = amanha; dtInp.value = amanha; dtInp.onchange = carregarHorariosLivres;
       const hrSel = document.createElement("select"); hrSel.id = "ag-hora"; hrSel.className = "cnpj-inp"; hrSel.style.cssText = "width:100%;margin-bottom:8px;";
-      const cpInp = document.createElement("input"); cpInp.type = "text"; cpInp.id = "ag-comp"; cpInp.className = "cnpj-inp"; cpInp.style.width = "100%"; cpInp.placeholder = "Número / Complemento e WhatsApp";
-      agBox.append(agTit, dtInp, hrSel, cpInp);
+            const nmInp = document.createElement("input"); nmInp.type = "text"; nmInp.id = "ag-nome"; nmInp.className = "cnpj-inp"; nmInp.style.cssText = "width:100%;margin-bottom:8px;"; nmInp.placeholder = "👤 Nome Completo do Responsável (Obrigatório)"; nmInp.required = true;
+      nmInp.value = tipoConta === "Pessoa Física" ? (userLogado?.user_metadata?.full_name || "") : "";
+      const cpInp = document.createElement("input"); cpInp.type = "text"; cpInp.id = "ag-comp"; cpInp.className = "cnpj-inp"; cpInp.style.cssText = "width:100%;margin-bottom:8px;"; cpInp.placeholder = "🏠 Número / Bloco / Apartamento";
+      const waInp = document.createElement("input"); waInp.type = "tel"; waInp.id = "ag-whats"; waInp.className = "cnpj-inp"; waInp.style.width = "100%"; waInp.placeholder = "📱 WhatsApp com DDD (Obrigatório)"; waInp.maxLength = 15; waInp.required = true;
+      waInp.oninput = e => {
+        let v = e.target.value.replace(/\D/g, "").slice(0, 11);
+        if (v.length > 6) e.target.value = "(" + v.slice(0,2) + ") " + v.slice(2,7) + "-" + v.slice(7);
+        else if (v.length > 2) e.target.value = "(" + v.slice(0,2) + ") " + v.slice(2);
+        else e.target.value = v;
+      };
+      agBox.append(agTit, dtInp, hrSel, nmInp, cpInp, waInp);
       list.appendChild(agBox);
       setTimeout(carregarHorariosLivres, 50);
     }
@@ -337,15 +346,32 @@ window.carregarHorariosLivres = async () => {
 window.finalizarPedidoAsaas = async (total) => {
   const dt = document.getElementById("ag-data")?.value;
   const hr = document.getElementById("ag-hora")?.value;
-  const comp = document.getElementById("ag-comp")?.value || "";
-  if (!dt || !hr) return alert("Selecione a data e o horário desejado.");
+  const nomeResp = (document.getElementById("ag-nome")?.value || "").trim();
+  const comp = (document.getElementById("ag-comp")?.value || "").trim();
+  const whatsRaw = (document.getElementById("ag-whats")?.value || "").replace(/\D/g, "");
+  const whatsFmt = document.getElementById("ag-whats")?.value || "";
 
-  const endFinal = (tipoConta === "Pessoa Física" ? dadosCep.end : empresa.end) + (comp ? " • " + comp : "");
-  const docFinal = tipoConta === "Pessoa Física" ? "Cliente Google" : "CNPJ: " + empresa.cnpj;
+  if (!dt || !hr) return alert("Selecione a data e o horário desejado.");
+  if (nomeResp.length < 3) {
+    document.getElementById("ag-nome")?.focus();
+    return alert("Por favor, informe o seu Nome Completo antes de concluir.");
+  }
+  if (whatsRaw.length < 10) {
+    document.getElementById("ag-whats")?.focus();
+    return alert("Por favor, informe um número de WhatsApp válido com DDD before de concluir.");
+  }
+
+  const endFinal = (tipoConta === "Pessoa Física" ? dadosCep.end : empresa.end) + (comp ? " • " + comp : "") + " | WhatsApp: " + whatsFmt;
+  const nomeFinal = tipoConta === "Pessoa Física" ? nomeResp : empresa.razao + " (Resp: " + nomeResp + ")";
+  const docFinal = tipoConta === "Pessoa Física" ? "WhatsApp: " + whatsFmt : "CNPJ: " + empresa.cnpj + " • WhatsApp: " + whatsFmt;
+
+  if (sb && userLogado) {
+    await sb.from("perfis").update({ nome: nomeFinal, whatsapp: whatsFmt, endereco: endFinal }).eq("id", userLogado.id);
+  }
 
   const { data: pedido, error } = await sb.from("pedidos").insert({
     user_id: userLogado.id,
-    cliente_nome: tipoConta === "Pessoa Física" ? (userLogado.user_metadata?.full_name || userLogado.email) : empresa.razao,
+    cliente_nome: nomeFinal,
     cliente_email: userLogado.email,
     cliente_documento: docFinal,
     cliente_endereco: endFinal,
