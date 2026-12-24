@@ -50,7 +50,7 @@ window.renderPedidos = () => {
     return okSt && (!q || JSON.stringify(p).toLowerCase().includes(q));
   }).forEach(p => {
     const tr = document.createElement("tr");
-    const cod = "#HC-" + String(p.id).replace(/-/g, "").slice(0, 6).toUpperCase();
+    const cod = "#HC-" + String(p.id).replace(/-/g, "").slice(0, 6).toUpperCase() + (p.ticket_numero ? " • 🎫 #" + p.ticket_numero : "");
     const itens = Array.isArray(p.itens) ? p.itens.map(i => i.qtd + "x " + i.nome + (i.detalhe ? " (" + i.detalhe + ")" : "")).join(" | ") : "Serviço Herbo Clean";
     const telMatch = (p.cliente_endereco || p.cliente_documento || "").replace(/\D/g, "").match(/119\d{8}/);
 

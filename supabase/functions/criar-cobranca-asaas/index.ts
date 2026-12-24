@@ -1,35 +1,46 @@
 const corsHeaders = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type" }
+
+async function asaasFetch(url: string, apiKey: string, init?: RequestInit) {
+  const res = await fetch(url, {
+    ...init,
+    headers: { "Content-Type": "application/json", "User-Agent": "HerboCleanSite/1.0", "access_token": apiKey, ...(init?.headers || {}) }
+  })
+  const raw = await res.text()
+  if (!raw) throw new Error(`Asaas retornou vazio (HTTP ${res.status}).`)
+  try { return JSON.parse(raw) } catch { throw new Error(`Erro HTTP ${res.status}: ${raw.slice(0, 120)}`) }
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders })
   try {
     const { pedido_id, nome, email, valor, cpfCnpj } = await req.json()
-    const apiKey = (Deno.env.get("ASAAS_API_KEY") || "").trim()
-    const sub = apiKey.includes("hmlg") ? "api-sandbox" : "api"
-    const baseUrl = ["https:/", sub + ".asaas.com", "v3"].join("/")
+    let apiKey = (Deno.env.get("ASAAS_API_KEY") || "").trim().replace(/^["']|["']$/g, "")
+    if (!apiKey) throw new Error("ASAAS_API_KEY vazia no Supabase.")
+    if (!apiKey.startsWith("$")) apiKey = "$" + apiKey
+
+    const isSandbox = apiKey.includes("_hmlg_") || apiKey.includes("sandbox")
+    const host = isSandbox ? ("api-sandbox." + "asaas.com") : ("api." + "asaas.com")
+    const baseUrl = "https://" + host + "/v3"
     const docLimpo = (cpfCnpj || "").replace(/\D/g, "")
 
-    const buscaRes = await fetch(`${baseUrl}/customers?email=${encodeURIComponent(email)}`, { headers: { "access_token": apiKey } })
-    const buscaData = await buscaRes.json()
+    const buscaData = await asaasFetch(`${baseUrl}/customers?email=${encodeURIComponent(email)}`, apiKey)
     let customerId = buscaData.data?.[0]?.id
 
     if (!customerId) {
       const payload: Record<string, string> = { name: nome || "Cliente Herbo Clean", email: email }
       if (docLimpo.length === 11 || docLimpo.length === 14) payload.cpfCnpj = docLimpo
-      const novo = await fetch(`${baseUrl}/customers`, { method: "POST", headers: { "Content-Type": "application/json", "access_token": apiKey }, body: JSON.stringify(payload) })
-      const cli = await novo.json()
-      if (!cli.id) throw new Error(cli.errors?.[0]?.description || "Erro ao cadastrar cliente no Asaas")
+      const cli = await asaasFetch(`${baseUrl}/customers`, apiKey, { method: "POST", body: JSON.stringify(payload) })
+      if (!cli.id) throw new Error(cli.errors?.[0]?.description || "Erro ao criar cliente no Asaas")
       customerId = cli.id
     } else if (docLimpo.length === 11 || docLimpo.length === 14) {
-      await fetch(`${baseUrl}/customers/${customerId}`, { method: "POST", headers: { "Content-Type": "application/json", "access_token": apiKey }, body: JSON.stringify({ cpfCnpj: docLimpo }) })
+      await asaasFetch(`${baseUrl}/customers/${customerId}`, apiKey, { method: "POST", body: JSON.stringify({ cpfCnpj: docLimpo }) })
     }
 
     const venc = new Date(Date.now() + 86400000).toISOString().split("T")[0]
-    const cobRes = await fetch(`${baseUrl}/payments`, {
+    const cob = await asaasFetch(`${baseUrl}/payments`, apiKey, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "access_token": apiKey },
       body: JSON.stringify({ customer: customerId, billingType: "UNDEFINED", value: Number(valor), dueDate: venc, description: `Herbo Clean #HC-${String(pedido_id).slice(0,6).toUpperCase()}`, externalReference: String(pedido_id) })
     })
-    const cob = await cobRes.json()
     if (!cob.invoiceUrl) throw new Error(cob.errors?.[0]?.description || "Erro ao gerar fatura no Asaas")
 
     return new Response(JSON.stringify({ invoiceUrl: cob.invoiceUrl, id: cob.id }), { headers: { ...corsHeaders, "Content-Type": "application/json" } })

@@ -937,6 +937,20 @@ window.abrirMeusPedidos = async () => {
     badge.style.cssText = pago ? "background:#dcfce7;color:#166534;padding:4px 10px;border-radius:999px;font-size:.76rem;font-weight:800;" : "background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:999px;font-size:.76rem;font-weight:800;";
     badge.textContent = pago ? "✅ Pagamento Confirmado" : "⏳ Aguardando Pagamento";
     head.append(numSpan, badge);
+    if (pago) {
+      const codTicket = p.ticket_numero || ("TKT-" + String(p.id).replace(/-/g, "").slice(0, 6).toUpperCase());
+      const tktBox = document.createElement("div");
+      tktBox.style.cssText = "background:#ecfdf5;border:1.5px dashed #16a34a;border-radius:10px;padding:8px 12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;";
+      const tktTxt = document.createElement("strong");
+      tktTxt.style.cssText = "color:#15803d;font-size:.9rem;";
+      tktTxt.textContent = "🎫 Ticket de Acompanhamento: #" + codTicket;
+      const btnCopy = document.createElement("button");
+      btnCopy.textContent = "📋 Copiar Ticket";
+      btnCopy.style.cssText = "background:#16a34a;color:#fff;border:none;border-radius:999px;padding:4px 12px;font-size:.76rem;font-weight:700;cursor:pointer;";
+      btnCopy.onclick = () => { navigator.clipboard?.writeText("#" + codTicket); btnCopy.textContent = "✓ Copiado!"; setTimeout(() => btnCopy.textContent = "📋 Copiar Ticket", 2000); };
+      tktBox.append(tktTxt, btnCopy);
+      card.appendChild(tktBox);
+    }
     const dataFmt = p.data_agendada ? p.data_agendada.split("-").reverse().join("/") : "—";
     const agLine = document.createElement("div");
     agLine.style.cssText = "font-weight:700;color:#147a43;font-size:.88rem;margin-bottom:6px;";
