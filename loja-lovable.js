@@ -223,7 +223,7 @@ function renderServicos() {
     const card = document.createElement("div"); card.className = "card"; card.style.cssText = "cursor:pointer;overflow:hidden;";
     card.onclick = () => abrirConfiguradorServico(s);
 
-    const img = document.createElement("img"); img.src = s.img; img.alt = s.tituloCard; img.style.cssText = s.id === "limp-cadeira" ? "width:100%;height:220px;object-fit:contain;background:#050505;padding:0;transform:scale(1.48);transform-origin:center 76%;" : "width:100%;height:220px;object-fit:contain;background:#050505;padding:4px;";height:220px;object-fit:contain;background:#050505;padding:0;transform:scale(1.32);transform-origin:center 72%;" : "width:100%;height:220px;object-fit:contain;background:#050505;padding:4px;";
+    const img = document.createElement("img"); img.src = s.img; img.alt = s.tituloCard; img.style.cssText = s.id === "limp-cadeira" ? "width:100%;height:220px;object-fit:contain;background:#050505;padding:0;transform:scale(1.48);transform-origin:center 76%;" : "width:100%;height:220px;object-fit:contain;background:#050505;padding:4px;";
     const body = document.createElement("div"); body.className = "card-body";
     const tit = document.createElement("div"); tit.className = "card-title"; tit.textContent = s.tituloCard + " ⭐ 5";
     const desc = document.createElement("div"); desc.className = "card-desc"; desc.textContent = s.desc;
@@ -406,7 +406,7 @@ window.abrirConfiguradorServico = (s) => {
     legenda.style.cssText = "display:flex;align-items:center;gap:12px;margin:-6px 0 16px;font-size:.78rem;color:#566a5f;line-height:1.35;";
     const miniImg = document.createElement("img");
     miniImg.src = s.img;
-    miniimg.style.cssText = s.id === "limp-cadeira" ? "width:100%;height:220px;object-fit:contain;background:#050505;padding:0;transform:scale(1.48);transform-origin:center 76%;" : "width:100%;height:220px;object-fit:contain;background:#050505;padding:4px;";height:48px;object-fit:cover;border-radius:8px;flex-shrink:0;";
+    miniImg.style.cssText = "width:64px;height:48px;object-fit:cover;border-radius:8px;flex-shrink:0;";
     const legTxt = document.createElement("div");
     legTxt.textContent = "Quantas pessoas cabem sentadas no seu sofá? Cada pessoa adulta sentada equivale a aproximadamente 60 cm.";
     legenda.append(miniImg, legTxt);
