@@ -86,16 +86,11 @@ async function initAuth() {
   const { data: { user } } = await sb.auth.getUser();
   userLogado = user;
   const authArea = document.getElementById("auth-area");
-  if (user && authArea) {
+  if (user && authArea) { const btnPedTop = document.createElement("button"); btnPedTop.className = "btn-outline"; btnPedTop.textContent = "📦 Meus Pedidos"; btnPedTop.onclick = () => abrirMeusPedidos(); authArea.appendChild(btnPedTop);
     authArea.textContent = "";
     if (user.email.toLowerCase() === window.HERBO_CFG.admin.toLowerCase()) {
       const a = document.createElement("a"); a.href = "admin.html"; a.className = "btn-green"; a.textContent = "👑 Painel Admin"; authArea.appendChild(a);
     }
-    const btnPed = document.createElement("button");
-    btnPed.className = "btn-outline";
-    btnPed.textContent = "📦 Meus Pedidos";
-    btnPed.onclick = abrirMeusPedidos;
-    authArea.appendChild(btnPed);
     const b = document.createElement("button"); b.className = "btn-outline"; b.textContent = "👤 " + user.email.split("@").shift() + " (Sair)"; b.onclick = sairGoogle; authArea.appendChild(b);
     await sb.from("perfis").upsert({ id: user.id, email: user.email, nome: user.user_metadata?.full_name || user.email, tipo_conta: tipoConta, endereco: dadosCep?.end || empresa?.end || null, cnpj: empresa?.cnpj || null, razao_social: empresa?.razao || null });
   }
@@ -146,7 +141,7 @@ async function buscarCepViaCep(cepLimpo) {
   const r = await fetch(["https:/","viacep.com.br","ws",cepLimpo,"json",""].join("/"));
   const d = await r.json();
   if (d.erro) return null;
-  const ehAbc = CIDADES_ABC.includes(norm(d.localidade));
+  const cidNorm = norm(d.localidade); const ehAbc = CIDADES_ABC.some(c => cidNorm.includes(c));
   const isNobre = !ehAbc;
   regiao = isNobre ? "nobre" : "padrao";
   dadosCep = { cep: cepLimpo, end: d.logradouro + " - " + d.bairro + ", " + d.localidade + "/" + d.uf, nobre: isNobre };
@@ -714,8 +709,6 @@ window.abrirCarrinho = async () => {
     const dtInp = document.createElement("input"); dtInp.type = "date"; dtInp.id = "ag-data"; dtInp.className = "cnpj-inp"; dtInp.style.cssText = "width:100%;margin-bottom:8px;"; dtInp.min = amanha; dtInp.value = amanha; dtInp.onchange = carregarHorariosLivres;
     const hrSel = document.createElement("select"); hrSel.id = "ag-hora"; hrSel.className = "cnpj-inp"; hrSel.style.cssText = "width:100%;margin-bottom:8px;";
     const nmInp = document.createElement("input"); nmInp.type = "text"; nmInp.id = "ag-nome"; nmInp.className = "cnpj-inp"; nmInp.style.cssText = "width:100%;margin-bottom:8px;"; nmInp.placeholder = "👤 Nome Completo do Responsável (Obrigatório)"; nmInp.required = true;
-    const cpfInp = document.createElement("input"); cpfInp.type = "text"; cpfInp.id = "ag-cpf"; cpfInp.className = "cnpj-inp"; cpfInp.style.cssText = "width:100%;margin-bottom:8px;"; cpfInp.placeholder = tipoConta === "Pessoa Física" ? "🪪 CPF para Nota e Pagamento (Obrigatório)" : "🏢 CNPJ: " + (empresa?.cnpj || ""); cpfInp.maxLength = 14; if (tipoConta === "Empresas" && empresa?.cnpj) { cpfInp.value = empresa.cnpj; cpfInp.readOnly = true; }
-    const cpfInp = document.createElement("input"); cpfInp.type = "text"; cpfInp.id = "ag-cpf"; cpfInp.className = "cnpj-inp"; cpfInp.style.cssText = "width:100%;margin-bottom:8px;"; cpfInp.placeholder = tipoConta === "Pessoa Física" ? "🪪 CPF para Nota e Pagamento (Obrigatório)" : "🏢 CNPJ: " + (empresa?.cnpj || ""); cpfInp.maxLength = 14; if (tipoConta === "Empresas" && empresa?.cnpj) { cpfInp.value = empresa.cnpj; cpfInp.readOnly = true; }
     nmInp.value = tipoConta === "Pessoa Física" ? (userLogado?.user_metadata?.full_name || "") : "";
     const cpInp = document.createElement("input"); cpInp.type = "text"; cpInp.id = "ag-comp"; cpInp.className = "cnpj-inp"; cpInp.style.cssText = "width:100%;margin-bottom:8px;"; cpInp.placeholder = "🏠 Número / Bloco / Apartamento";
     const waInp = document.createElement("input"); waInp.type = "tel"; waInp.id = "ag-whats"; waInp.className = "cnpj-inp"; waInp.style.width = "100%"; waInp.placeholder = "📱 WhatsApp com DDD (Obrigatório)"; waInp.maxLength = 15; waInp.required = true;
@@ -725,7 +718,7 @@ window.abrirCarrinho = async () => {
       else if (v.length > 2) e.target.value = "(" + v.slice(0,2) + ") " + v.slice(2);
       else e.target.value = v;
     };
-    agWrap.append(agTit, dtInp, hrSel, nmInp, cpfInp, cpInp, waInp);
+    agWrap.append(agTit, dtInp, hrSel, nmInp, cpInp, waInp);
     list.appendChild(agWrap);
   }
 
@@ -780,12 +773,12 @@ window.finalizarPedidoAsaas = async (total) => {
   const hr = document.getElementById("ag-hora")?.value;
   const nomeResp = (document.getElementById("ag-nome")?.value || "").trim();
   const comp = (document.getElementById("ag-comp")?.value || "").trim();
-  const cpfRaw = (document.getElementById("ag-cpf")?.value || "").replace(/\D/g, ""); const cpfRaw = (document.getElementById("ag-cpf")?.value || "").replace(/\D/g, ""); const whatsRaw = (document.getElementById("ag-whats")?.value || "").replace(/\D/g, "");
+  const whatsRaw = (document.getElementById("ag-whats")?.value || "").replace(/\D/g, "");
   const whatsFmt = document.getElementById("ag-whats")?.value || "";
 
   if (!dt || !hr) return alert("Selecione a data e o horário desejado.");
   if (nomeResp.length < 3) { document.getElementById("ag-nome")?.focus(); return alert("Por favor, informe o seu Nome Completo antes de concluir."); }
-  if (cpfRaw.length !== 11 && cpfRaw.length !== 14) { document.getElementById("ag-cpf")?.focus(); return alert("Por favor, informe um CPF (11 dígitos) ou CNPJ válido para gerar a cobrança."); } if (cpfRaw.length !== 11 && cpfRaw.length !== 14) { document.getElementById("ag-cpf")?.focus(); return alert("Por favor, informe um CPF (11 dígitos) ou CNPJ válido para gerar a cobrança."); } if (whatsRaw.length < 10) { document.getElementById("ag-whats")?.focus(); return alert("Por favor, informe um número de WhatsApp válido com DDD antes de concluir."); }
+  if (whatsRaw.length < 10) { document.getElementById("ag-whats")?.focus(); return alert("Por favor, informe um número de WhatsApp válido com DDD antes de concluir."); }
 
   const endFinal = (tipoConta === "Pessoa Física" ? dadosCep.end : empresa.end) + (comp ? " • " + comp : "") + " | WhatsApp: " + whatsFmt;
   const nomeFinal = tipoConta === "Pessoa Física" ? nomeResp : empresa.razao + " (Resp: " + nomeResp + ")";
@@ -811,108 +804,19 @@ window.finalizarPedidoAsaas = async (total) => {
   if (error) return alert("Erro ao registrar pedido: " + error.message);
 
   try {
-    const { data: fnData, error: fnErr } = await sb.functions.invoke("criar-cobranca-asaas", {
-      body: { pedido_id: pedido.id, nome: pedido.cliente_nome, email: pedido.cliente_email, valor: Math.round(total * 100) / 100, cpfCnpj: cpfRaw }
+    const { data: fnData } = await sb.functions.invoke("criar-cobranca-asaas", {
+      body: { pedido_id: pedido.id, nome: pedido.cliente_nome, email: pedido.cliente_email, valor: Math.round(total * 100) / 100 }
     });
     if (fnData?.invoiceUrl) {
       carrinho = new Array(); localStorage.setItem("herbo_carrinho", "");
       window.location.href = fnData.invoiceUrl;
       return;
     }
-    if (fnErr || fnData?.error) {
-      alert("Pedido salvo (#HC-" + String(pedido.id).slice(0,6).toUpperCase() + "), mas o Asaas informou: " + (fnData?.error || fnErr?.message));
-    }
   } catch (e) {}
 
   carrinho = new Array(); localStorage.setItem("herbo_carrinho", "");
   alert("✅ Pedido e horário (" + dt + " às " + hr + ") registrados com sucesso!");
   location.reload();
-};
-
-window.abrirMeusPedidos = async () => {
-  if (!sb || !userLogado) return loginGoogle();
-  const bg = garantirModal();
-  bg.textContent = "";
-  bg.style.display = "flex";
-
-  const box = document.createElement("div");
-  box.style.cssText = "background:#fff;border-radius:18px;max-width:680px;width:100%;max-height:90vh;overflow-y:auto;padding:24px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.28);";
-
-  const top = document.createElement("div");
-  top.style.cssText = "display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e6efe9;padding-bottom:12px;margin-bottom:16px;";
-  const tit = document.createElement("h3");
-  tit.style.cssText = "font-size:1.25rem;color:#12261c;margin:0;";
-  tit.textContent = "📦 Meus Pedidos e Agendamentos";
-  const close = document.createElement("button");
-  close.textContent = "✕";
-  close.style.cssText = "background:#f1f7f3;border:none;border-radius:999px;width:32px;height:32px;font-weight:800;cursor:pointer;color:#147a43;";
-  close.onclick = () => { bg.style.display = "none"; };
-  top.append(tit, close);
-  box.appendChild(top);
-
-  const body = document.createElement("div");
-  body.style.cssText = "display:flex;flex-direction:column;gap:12px;";
-  body.textContent = "Carregando seus pedidos...";
-  box.appendChild(body);
-  bg.appendChild(box);
-
-  const { data: pedidos, error } = await sb.rpc("buscar_meus_pedidos");
-
-  body.textContent = "";
-  if (error || !pedidos || pedidos.length === 0) {
-    const vazio = document.createElement("p");
-    vazio.style.cssText = "text-align:center;color:#566a5f;padding:24px 0;";
-    vazio.textContent = "Você ainda não possui pedidos registrados nesta conta.";
-    body.appendChild(vazio);
-    return;
-  }
-
-  pedidos.forEach(p => {
-    const card = document.createElement("div");
-    card.style.cssText = "border:1px solid #dcebe2;border-radius:14px;padding:14px;background:#fafdfb;";
-
-    const head = document.createElement("div");
-    head.style.cssText = "display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;";
-    const dtTxt = document.createElement("strong");
-    dtTxt.style.color = "#147a43";
-    const dataFmt = p.data_agendada ? p.data_agendada.split("-").reverse().join("/") : "—";
-    dtTxt.textContent = "📅 Agendado: " + dataFmt + " às " + (p.horario_agendado || "");
-
-    const badge = document.createElement("span");
-    const pago = p.status_pagamento === "PAGO" || p.status_pagamento === "CONFIRMED";
-    badge.style.cssText = pago
-      ? "background:#dcfce7;color:#166534;padding:4px 10px;border-radius:999px;font-size:.76rem;font-weight:800;"
-      : "background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:999px;font-size:.76rem;font-weight:800;";
-    badge.textContent = pago ? "✅ Pagamento Confirmado" : "⏳ Aguardando Pagamento";
-    head.append(dtTxt, badge);
-
-    const itensTxt = document.createElement("div");
-    itensTxt.style.cssText = "font-size:.86rem;color:#12261c;margin-bottom:6px;line-height:1.4;";
-    itensTxt.textContent = Array.isArray(p.itens)
-      ? p.itens.map(i => i.qtd + "x " + i.nome).join(" • ")
-      : "Serviço Herbo Clean";
-
-    const endTxt = document.createElement("div");
-    endTxt.style.cssText = "font-size:.8rem;color:#566a5f;margin-bottom:10px;";
-    endTxt.textContent = "📍 " + (p.cliente_endereco || "");
-
-    const foot = document.createElement("div");
-    foot.style.cssText = "display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e6efe9;padding-top:8px;";
-    const val = document.createElement("strong");
-    val.style.fontSize = ".96rem";
-    val.textContent = "Total: " + formatBRL(Number(p.valor_total || 0));
-
-    const waBtn = document.createElement("a");
-    waBtn.href = ["https:/", "wa.me", "5511926126244?text=" + encodeURIComponent("Olá! Gostaria de acompanhar meu pedido agendado para " + dataFmt + " às " + p.horario_agendado)].join("/");
-    waBtn.target = "_blank";
-    waBtn.rel = "noopener noreferrer";
-    waBtn.style.cssText = "color:#147a43;font-weight:700;font-size:.82rem;text-decoration:none;";
-    waBtn.textContent = "💬 Falar no WhatsApp →";
-
-    foot.append(val, waBtn);
-    card.append(head, itensTxt, endTxt, foot);
-    body.appendChild(card);
-  });
 };
 
 window.fecharCarrinho = () => document.getElementById("drawer-bg").classList.remove("open");
