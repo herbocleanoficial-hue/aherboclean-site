@@ -958,6 +958,26 @@ window.abrirMeusPedidos = async () => {
       btnCopy.onclick = () => { navigator.clipboard?.writeText("#" + codTicket); btnCopy.textContent = "✓ Copiado!"; setTimeout(() => btnCopy.textContent = "📋 Copiar Ticket", 2000); };
       tktBox.append(tktTxt, btnCopy);
       card.appendChild(tktBox);
+
+      const etapas = [
+        { k: "CONFIRMADO", tit: "1. Agendamento Confirmado" },
+        { k: "ESCALADO", tit: "2. Equipe Escalada" },
+        { k: "A_CAMINHO", tit: "3. Técnico a Caminho" },
+        { k: "CONCLUIDO", tit: "4. Serviço Concluído" }
+      ];
+      const atualIdx = Math.max(0, etapas.findIndex(e => e.k === (p.etapa_servico || "CONFIRMADO")));
+      const tlWrap = document.createElement("div");
+      tlWrap.style.cssText = "display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0;";
+      etapas.forEach((et, idx) => {
+        const feito = idx <= atualIdx;
+        const step = document.createElement("div");
+        step.style.cssText = feito
+          ? "background:#dcfce7;color:#166534;border:1px solid #86efac;border-radius:8px;padding:6px 4px;text-align:center;font-size:.72rem;font-weight:800;"
+          : "background:#f3f6f4;color:#7a8f83;border:1px solid #e1ebe5;border-radius:8px;padding:6px 4px;text-align:center;font-size:.72rem;font-weight:600;";
+        step.textContent = (feito ? "✓ " : "○ ") + et.tit;
+        tlWrap.appendChild(step);
+      });
+      card.appendChild(tlWrap);
     }
     const dataFmt = p.data_agendada ? p.data_agendada.split("-").reverse().join("/") : "—";
     const agLine = document.createElement("div");

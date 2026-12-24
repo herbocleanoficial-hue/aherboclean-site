@@ -87,7 +87,25 @@ window.renderPedidos = () => {
       const o = document.createElement("option"); o.value = op[0]; o.textContent = op[1]; sel.appendChild(o);
     });
     sel.onchange = async () => { if (sel.value) { await sb.from("pedidos").update({ status_pagamento: sel.value }).eq("id", p.id); await carregarTudo(); } };
-    td6.append(badge, sel);
+    const selEtapa = document.createElement("select");
+    selEtapa.style.cssText = "display:block;margin-top:6px;padding:4px 6px;font-size:.76rem;background:#f4faf6;";
+    [
+      ["CONFIRMADO", "Etapa: 1. Confirmado"],
+      ["ESCALADO", "Etapa: 2. Equipe Escalada"],
+      ["A_CAMINHO", "Etapa: 3. Técnico a Caminho"],
+      ["CONCLUIDO", "Etapa: 4. Serviço Concluído"]
+    ].forEach(op => {
+      const o = document.createElement("option");
+      o.value = op[0];
+      o.textContent = op[1];
+      if ((p.etapa_servico || "CONFIRMADO") === op[0]) o.selected = true;
+      selEtapa.appendChild(o);
+    });
+    selEtapa.onchange = async () => {
+      await sb.from("pedidos").update({ etapa_servico: selEtapa.value }).eq("id", p.id);
+      await carregarTudo();
+    };
+    td6.append(badge, sel, selEtapa);
 
     const td7 = document.createElement("td");
     td7.style.cssText = "display:flex;flex-direction:column;gap:5px;";
