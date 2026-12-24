@@ -2,6 +2,7 @@ let regiao = "padrao", tipoConta = "Pessoa Física", catAtual = "Mais agendados"
 let dadosCep = JSON.parse(localStorage.getItem("herbo_cep_pf") || "null");
 let empresa = JSON.parse(localStorage.getItem("herbo_empresa") || "null");
 let carrinho = JSON.parse(localStorage.getItem("herbo_carrinho") || "[]");
+let cupomAtivo = null;
 const FATORES = { padrao: 0.80, nobre: 1.0 };
 
 const HORARIOS_DISPONIVEIS = [
@@ -15,43 +16,69 @@ const HORARIOS_DISPONIVEIS = [
 ];
 
 const CIDADES_ABC = ["santo andre", "sao bernardo do campo", "maua"];
-const CATS = ["Mais agendados", "Todos", "Sofás e Estofados", "Colchões e Cama", "Cadeiras e Poltronas", "Tapetes e Carpetes", "Corporativo", "Automotivo e Frota", "Impermeabilização", "Itens Especiais"];
+const CATS = ["Mais agendados", "Todos", "Sofás e Estofados", "Colchões e Cama", "Cadeiras e Poltronas", "Tapetes e Carpetes", "Corporativo", "Automotivo e Frota", "Itens Especiais"];
 
-const AVALIACOES_EXEMPLO = [
-  { nome: "Patrícia", info: "Limpeza de Sofá + 3 serviços", texto: "Foi muito atencioso e dedicado no trabalho." },
-  { nome: "Hélio", info: "Limpeza de Sofá", texto: "Foram atenciosos e realizaram o serviço com muito cuidado." },
-  { nome: "Jéssica", info: "Limpeza de Sofá", texto: "Meu sofá estava precisando muito da lavagem! O profissional fez um trabalho incrível." },
-  { nome: "Simone", info: "Limpeza de Colchão", texto: "Pontuais, educados e o colchão ficou novo e cheiroso." }
+const DESC_MODELOS = {
+  "Sofá Retrátil": "O sofá retrátil é um modelo que permite aumentar o espaço do assento para esticar as pernas ou recolher parte do assento de acordo com necessidade de cada pessoa e espaço.",
+  "Sofá Comum": "Sofá fixo tradicional de 2, 3 ou mais lugares, com assentos e encostos fixos ou almofadas soltas.",
+  "Sofá de Canto": "Sofá em formato de L ou modular de canto, ideal para salas amplas.",
+  "Sofá com Chaise": "Sofá com prolongamento fixo em um dos lados para descanso das pernas.",
+  "Sofá-Cama": "Sofá articulado que se transforma em cama, higienizado na estrutura externa e interna."
+};
+
+const INFO_FREQ = {
+  "Única vez": [
+    "✓ Sem desconto",
+    "✓ Agendamento sem recorrência",
+    "✓ Melhores profissionais do mercado",
+    "✓ Cancelamento gratuito até 24hrs do agendamento"
+  ],
+  "Semestral": [
+    "✓ Você ganha 15% de desconto",
+    "✓ 1ª renovação: Ganhe 17,5% de desconto",
+    "✓ 2ª renovação: Ganhe 20% de desconto",
+    "✓ Cancelamento gratuito até 24hrs antes do agendamento"
+  ],
+  "Anual": [
+    "✓ Você ganha 10% de desconto",
+    "✓ Manutenção anual programada",
+    "✓ Melhores profissionais do mercado",
+    "✓ Cancelamento gratuito até 24hrs antes do agendamento"
+  ]
+};
+
+const AVALIACOES_SERVICO = [
+  { nome: "Patrícia", dist: "200m de você", serv: "Limpeza de Sofá + 3 serviços", txt: "Foi muito atencioso e dedicado no trabalho." },
+  { nome: "Patrícia M.", dist: "2,1km de você", serv: "Limpeza de Sofá + 1 serviço", txt: "Foram atenciosos e realizaram o serviço com muito cuidado." },
+  { nome: "Hélio", dist: "700m de você", serv: "Limpeza de Sofá", txt: "Excelente atendimento, sofá ficou novo." },
+  { nome: "Jéssica", dist: "837m de você", serv: "Limpeza de Sofá", txt: "Meu sofá estava precisando muito da lavagem! O profissional fez um trabalho incrível." },
+  { nome: "Simone", dist: "998m de você", serv: "Limpeza de Sofá", txt: "Pontuais e super caprichosos, recomendo!" }
 ];
 
 const SERVICOS = [
-  // PRINCIPAIS EM DESTAQUE
-  { id:"limp-sofa", tipoCfg:"sofa", top:true, imp:false, cat:"Sofás e Estofados", nome:"Limpeza de Sofá Retrátil", desc:"Tecnologia de ponta e extração a vácuo para remover sujeiras, ácaros e odores sem danificar o tecido. Resultado: estofado limpo, renovado e seco em poucas horas.", tempo:"1h 30min", preco:338.60, img:"midia/real/studio-sofa-retratil.jpg" },
-  { id:"limp-colchao", tipoCfg:"colchao", top:true, imp:false, cat:"Colchões e Cama", nome:"Limpeza de Colchão (Solteiro, Padrão, Queen e King)", desc:"Extração profunda e sanitização frente e verso eliminando ácaros, fungos e manchas.", tempo:"1h", preco:249.00, img:"midia/real/studio-colchao.png" },
-  { id:"limp-cadeira", tipoCfg:"cadeira", top:true, imp:false, cat:"Cadeiras e Poltronas", nome:"Limpeza de Cadeira Estofada", desc:"Higienização completa de cadeiras estofadas (opção Assento e Encosto ou Só Assento).", tempo:"20 min", preco:55.00, img:"midia/real/studio-cadeira.jpg" },
-
-  // DEMAIS SERVIÇOS DO CATÁLOGO
-  { id:"limp-poltrona", tipoCfg:"padrao", top:true, imp:false, cat:"Cadeiras e Poltronas", nome:"Limpeza de Poltrona", desc:"Poltronas fixas, decorativas ou reclináveis (valor por unidade).", tempo:"40 min", preco:169.00, img:"midia/real/studio-poltrona-reclinavel.jpg" },
-  { id:"limp-tapete", tipoCfg:"padrao", top:true, imp:false, cat:"Tapetes e Carpetes", nome:"Limpeza de Tapete", desc:"Limpeza técnica de tapetes de fibras naturais, sintéticas ou pelo alto.", tempo:"45 min", preco:199.00, img:"midia/real/studio-tapete.png" },
-  { id:"limp-ar", tipoCfg:"padrao", top:true, imp:false, cat:"Itens Especiais", nome:"Limpeza de Ar Condicionado", desc:"Higienização técnica de filtros, serpentina e bandeja.", tempo:"1h", preco:189.00, img:"midia/real/studio-ar.png" },
-  { id:"limp-auto", tipoCfg:"padrao", top:true, imp:false, cat:"Automotivo e Frota", nome:"Limpeza de Automóvel", desc:"Higienização profunda de bancos e interior de veículos.", tempo:"2h 30min", preco:319.00, img:"midia/real/carro.jpg" },
-  { id:"corp-esc", tipoCfg:"padrao", top:true, imp:false, cat:"Corporativo", nome:"Higienização Corporativa (Escritório / CNPJ)", desc:"Cadeiras ergonômicas, poltronas de recepção e estofados empresariais.", tempo:"2h", preco:299.00, img:"midia/real/studio-escritorio.png" },
-  { id:"limp-teatro", tipoCfg:"padrao", top:false, imp:false, cat:"Corporativo", nome:"Limpeza de Poltronas de Teatro (por assento)", desc:"Higienização profunda de poltronas estofadas de teatro e auditório.", tempo:"15 min", preco:49.00, img:"midia/real/studio-escritorio.png" },
-  { id:"limp-cinema", tipoCfg:"padrao", top:false, imp:false, cat:"Corporativo", nome:"Limpeza de Poltronas de Cinema (por assento)", desc:"Extração profunda e remoção de odores em salas de cinema.", tempo:"15 min", preco:49.00, img:"midia/real/studio-escritorio.png" },
-  { id:"limp-persiana", tipoCfg:"padrao", top:false, imp:false, cat:"Tapetes e Carpetes", nome:"Limpeza de Persiana (por m²)", desc:"Higienização técnica de persianas rolô, romana, vertical ou horizontal.", tempo:"40 min", preco:75.00, img:"midia/real/studio-tapete.png" },
-  { id:"limp-cortina", tipoCfg:"padrao", top:false, imp:false, cat:"Tapetes e Carpetes", nome:"Limpeza de Cortina (por m²)", desc:"Higienização e revitalização de cortinas de tecido, voil ou blackout.", tempo:"50 min", preco:85.00, img:"midia/real/studio-tapete.png" },
-  { id:"limp-box", tipoCfg:"padrao", top:false, imp:false, cat:"Colchões e Cama", nome:"Limpeza de Base Box", desc:"Higienização externa de base box solteiro, casal ou queen.", tempo:"40 min", preco:149.00, img:"midia/real/studio-colchao.png" },
-  { id:"limp-cabec", tipoCfg:"padrao", top:false, imp:false, cat:"Colchões e Cama", nome:"Limpeza de Cabeceira Estofada", desc:"Limpeza profunda de cabeceiras em tecido, linho ou suede.", tempo:"50 min", preco:179.00, img:"midia/real/studio-colchao.png" },
-  { id:"limp-canto", tipoCfg:"sofa", top:false, imp:false, cat:"Sofás e Estofados", nome:"Limpeza de Canto Alemão", desc:"Higienização completa de assentos e encostos sob medida.", tempo:"1h 30min", preco:279.00, img:"midia/real/studio-sofa.png" },
-  { id:"limp-recam", tipoCfg:"padrao", top:false, imp:false, cat:"Sofás e Estofados", nome:"Limpeza de Récamier / Divã", desc:"Limpeza profunda de récamier, divã ou calçadeira estofada.", tempo:"40 min", preco:159.00, img:"midia/real/studio-poltrona-reclinavel.jpg" },
-  { id:"limp-puff", tipoCfg:"padrao", top:false, imp:false, cat:"Sofás e Estofados", nome:"Limpeza de Puff", desc:"Puff decorativo pequeno, médio ou baú.", tempo:"30 min", preco:85.00, img:"midia/real/studio-poltrona.png" },
-  { id:"limp-bebe", tipoCfg:"padrao", top:false, imp:false, cat:"Itens Especiais", nome:"Limpeza de Bebê Conforto / Carrinho", desc:"Sanitização hipoalergênica segura para bebês.", tempo:"40 min", preco:119.00, img:"midia/real/bebe.jpg" }
+  { id:"limp-sofa", tipoCfg:"sofa", top:true, cat:"Sofás e Estofados", nome:"Sofá", tituloCard:"Limpeza de Sofá Retrátil", desc:"Tecnologia de ponta e extração a vácuo para remover sujeiras, ácaros e odores sem danificar o tecido. Resultado: estofado limpo, renovado e seco em poucas horas.", tempo:"1h 30min", precoLimp:338.60, precoImp:425.00, img:"midia/real/studio-sofa-retratil.jpg" },
+  { id:"limp-colchao", tipoCfg:"colchao", top:true, cat:"Colchões e Cama", nome:"Colchão", tituloCard:"Limpeza de Colchão (Solteiro, Padrão, Queen e King)", desc:"Extração profunda e sanitização frente e verso eliminando ácaros, fungos e manchas.", tempo:"1h", precoLimp:249.00, precoImp:319.00, img:"midia/real/studio-colchao.png" },
+  { id:"limp-cadeira", tipoCfg:"cadeira", top:true, cat:"Cadeiras e Poltronas", nome:"Cadeira Estofada", tituloCard:"Limpeza de Cadeira Estofada", desc:"Higienização completa de cadeiras estofadas (Assento e Encosto ou Só Assento).", tempo:"20 min", precoLimp:55.00, precoImp:75.00, img:"midia/real/studio-cadeira.jpg" },
+  { id:"limp-poltrona", tipoCfg:"padrao", top:true, cat:"Cadeiras e Poltronas", nome:"Poltrona", tituloCard:"Limpeza de Poltrona", desc:"Poltronas fixas, decorativas ou reclináveis (valor por unidade).", tempo:"40 min", precoLimp:169.00, precoImp:229.00, img:"midia/real/studio-poltrona-reclinavel.jpg" },
+  { id:"limp-tapete", tipoCfg:"padrao", top:true, cat:"Tapetes e Carpetes", nome:"Tapete", tituloCard:"Limpeza de Tapete", desc:"Limpeza técnica de tapetes de fibras naturais, sintéticas ou pelo alto.", tempo:"45 min", precoLimp:199.00, precoImp:259.00, img:"midia/real/studio-tapete.png" },
+  { id:"limp-ar", tipoCfg:"padrao", top:true, cat:"Itens Especiais", nome:"Ar Condicionado", tituloCard:"Limpeza de Ar Condicionado", desc:"Higienização técnica de filtros, serpentina e bandeja.", tempo:"1h", precoLimp:189.00, precoImp:189.00, img:"midia/real/studio-ar.png" },
+  { id:"limp-auto", tipoCfg:"padrao", top:true, cat:"Automotivo e Frota", nome:"Automóvel", tituloCard:"Limpeza de Automóvel", desc:"Higienização profunda de bancos e interior de veículos.", tempo:"2h 30min", precoLimp:319.00, precoImp:399.00, img:"midia/real/carro.jpg" },
+  { id:"corp-esc", tipoCfg:"padrao", top:true, cat:"Corporativo", nome:"Escritório / CNPJ", tituloCard:"Higienização Corporativa (Escritório / CNPJ)", desc:"Cadeiras ergonômicas, poltronas de recepção e estofados empresariais.", tempo:"2h", precoLimp:299.00, precoImp:389.00, img:"midia/real/studio-escritorio.png" },
+  { id:"limp-teatro", tipoCfg:"padrao", top:false, cat:"Corporativo", nome:"Poltrona de Teatro", tituloCard:"Limpeza de Poltronas de Teatro (por assento)", desc:"Higienização profunda de poltronas estofadas de teatro e auditório.", tempo:"15 min", precoLimp:49.00, precoImp:65.00, img:"midia/real/studio-escritorio.png" },
+  { id:"limp-cinema", tipoCfg:"padrao", top:false, cat:"Corporativo", nome:"Poltrona de Cinema", tituloCard:"Limpeza de Poltronas de Cinema (por assento)", desc:"Extração profunda e remoção de odores em salas de cinema.", tempo:"15 min", precoLimp:49.00, precoImp:65.00, img:"midia/real/studio-escritorio.png" },
+  { id:"limp-persiana", tipoCfg:"padrao", top:false, cat:"Tapetes e Carpetes", nome:"Persiana (por m²)", tituloCard:"Limpeza de Persiana (por m²)", desc:"Higienização técnica de persianas rolô, romana, vertical ou horizontal.", tempo:"40 min", precoLimp:75.00, precoImp:95.00, img:"midia/real/studio-tapete.png" },
+  { id:"limp-cortina", tipoCfg:"padrao", top:false, cat:"Tapetes e Carpetes", nome:"Cortina (por m²)", tituloCard:"Limpeza de Cortina (por m²)", desc:"Higienização e revitalização de cortinas de tecido, voil ou blackout.", tempo:"50 min", precoLimp:85.00, precoImp:105.00, img:"midia/real/studio-tapete.png" },
+  { id:"limp-box", tipoCfg:"padrao", top:false, cat:"Colchões e Cama", nome:"Base Box", tituloCard:"Limpeza de Base Box", desc:"Higienização externa de base box solteiro, casal ou queen.", tempo:"40 min", precoLimp:149.00, precoImp:199.00, img:"midia/real/studio-colchao.png" },
+  { id:"limp-cabec", tipoCfg:"padrao", top:false, cat:"Colchões e Cama", nome:"Cabeceira Estofada", tituloCard:"Limpeza de Cabeceira Estofada", desc:"Limpeza profunda de cabeceiras em tecido, linho ou suede.", tempo:"50 min", precoLimp:179.00, precoImp:239.00, img:"midia/real/studio-colchao.png" },
+  { id:"limp-canto", tipoCfg:"sofa", top:false, cat:"Sofás e Estofados", nome:"Canto Alemão", tituloCard:"Limpeza de Canto Alemão", desc:"Higienização completa de assentos e encostos sob medida.", tempo:"1h 30min", precoLimp:279.00, precoImp:369.00, img:"midia/real/studio-sofa.png" },
+  { id:"limp-recam", tipoCfg:"padrao", top:false, cat:"Sofás e Estofados", nome:"Récamier / Divã", tituloCard:"Limpeza de Récamier / Divã", desc:"Limpeza profunda de récamier, divã ou calçadeira estofada.", tempo:"40 min", precoLimp:159.00, precoImp:219.00, img:"midia/real/studio-poltrona-reclinavel.jpg" },
+  { id:"limp-puff", tipoCfg:"padrao", top:false, cat:"Sofás e Estofados", nome:"Puff", tituloCard:"Limpeza de Puff", desc:"Puff decorativo pequeno, médio ou baú.", tempo:"30 min", precoLimp:85.00, precoImp:119.00, img:"midia/real/studio-poltrona.png" },
+  { id:"limp-bebe", tipoCfg:"padrao", top:false, cat:"Itens Especiais", nome:"Bebê Conforto / Carrinho", tituloCard:"Limpeza de Bebê Conforto / Carrinho", desc:"Sanitização hipoalergênica segura para bebês.", tempo:"40 min", precoLimp:119.00, precoImp:169.00, img:"midia/real/bebe.jpg" }
 ];
 
 const norm = s => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const podeVerPreco = () => userLogado && (tipoConta === "Pessoa Física" ? !!dadosCep : !!empresa);
 const formatBRL = v => (Math.round(v * 100) / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-const brlRegiao = v => formatBRL(v * FATORES[regiao]);
 
 async function initAuth() {
   if (!window.supabase || !window.HERBO_CFG) return;
@@ -64,7 +91,7 @@ async function initAuth() {
     if (user.email.toLowerCase() === window.HERBO_CFG.admin.toLowerCase()) {
       const a = document.createElement("a"); a.href = "admin.html"; a.className = "btn-green"; a.textContent = "👑 Painel Admin"; authArea.appendChild(a);
     }
-    const b = document.createElement("button"); b.className = "btn-outline"; b.textContent = "👤 " + user.email.split("@")[0] + " (Sair)"; b.onclick = sairGoogle; authArea.appendChild(b);
+    const b = document.createElement("button"); b.className = "btn-outline"; b.textContent = "👤 " + user.email.split("@").shift() + " (Sair)"; b.onclick = sairGoogle; authArea.appendChild(b);
     await sb.from("perfis").upsert({ id: user.id, email: user.email, nome: user.user_metadata?.full_name || user.email, tipo_conta: tipoConta, endereco: dadosCep?.end || empresa?.end || null, cnpj: empresa?.cnpj || null, razao_social: empresa?.razao || null });
   }
   atualizarBarraLocal();
@@ -96,7 +123,7 @@ function atualizarBarraLocal() {
 
   if (tipoConta === "Pessoa Física") {
     regiao = dadosCep?.nobre ? "nobre" : "padrao";
-    tit.textContent = "📍 Pessoa Física — Informe seu CEP para liberar os valores da sua região:";
+    tit.textContent = "📍 Pessoa Física — Local de atendimento:";
     inp.id = "cep-pf"; inp.placeholder = "00000-000"; inp.maxLength = 9; inp.value = dadosCep?.cep || "";
     btn.textContent = "Confirmar CEP"; btn.onclick = validarCepPF;
     st.id = "cep-st"; if (dadosCep) st.textContent = "✓ " + dadosCep.end + (dadosCep.nobre ? " (Tabela São Paulo)" : " (Região ABC — 20% de desconto aplicado)");
@@ -110,24 +137,28 @@ function atualizarBarraLocal() {
   row.append(inp, btn); box.append(tit, row, st);
 }
 
+async function buscarCepViaCep(cepLimpo) {
+  const r = await fetch(["https:/","viacep.com.br","ws",cepLimpo,"json",""].join("/"));
+  const d = await r.json();
+  if (d.erro) return null;
+  const ehAbc = CIDADES_ABC.includes(norm(d.localidade));
+  const isNobre = !ehAbc;
+  regiao = isNobre ? "nobre" : "padrao";
+  dadosCep = { cep: cepLimpo, end: d.logradouro + " - " + d.bairro + ", " + d.localidade + "/" + d.uf, nobre: isNobre };
+  localStorage.setItem("herbo_cep_pf", JSON.stringify(dadosCep));
+  if (userLogado && sb) await sb.from("perfis").update({ endereco: dadosCep.end, tipo_conta: "Pessoa Física" }).eq("id", userLogado.id);
+  atualizarBarraLocal();
+  renderServicos();
+  return dadosCep;
+}
+
 window.validarCepPF = async () => {
   const c = document.getElementById("cep-pf").value.replace(/\D/g, "");
   const st = document.getElementById("cep-st");
   if (c.length !== 8) { st.textContent = "Digite um CEP válido com 8 números."; return; }
   st.textContent = "Consultando CEP...";
-  try {
-    const r = await fetch(["https:/","viacep.com.br","ws",c,"json",""].join("/"));
-    const d = await r.json();
-    if (d.erro) { st.textContent = "CEP não encontrado."; return; }
-    const ehAbc = CIDADES_ABC.includes(norm(d.localidade));
-    const isNobre = !ehAbc;
-    regiao = isNobre ? "nobre" : "padrao";
-    dadosCep = { cep: c, end: d.logradouro + " - " + d.bairro + ", " + d.localidade + "/" + d.uf, nobre: isNobre };
-    localStorage.setItem("herbo_cep_pf", JSON.stringify(dadosCep));
-    st.textContent = "✓ " + dadosCep.end + (isNobre ? " (Tabela São Paulo)" : " (Região ABC — 20% de desconto aplicado)");
-    if (userLogado && sb) await sb.from("perfis").update({ endereco: dadosCep.end, tipo_conta: "Pessoa Física" }).eq("id", userLogado.id);
-    renderServicos();
-  } catch (e) { st.textContent = "Erro ao consultar CEP."; }
+  const res = await buscarCepViaCep(c);
+  if (!res) st.textContent = "CEP não encontrado.";
 };
 
 window.consultarCnpj = async () => {
@@ -181,20 +212,19 @@ function renderServicos() {
   const grid = document.getElementById("services-grid");
   if (!grid) return;
   grid.textContent = "";
-  const liberado = podeVerPreco();
   const filtrados = SERVICOS.filter(s => {
     const matchCat = catAtual === "Todos" || (catAtual === "Mais agendados" ? s.top : s.cat === catAtual);
-    const matchBusca = !buscaTexto || norm(s.nome).includes(buscaTexto) || norm(s.desc).includes(buscaTexto);
+    const matchBusca = !buscaTexto || norm(s.tituloCard).includes(buscaTexto) || norm(s.desc).includes(buscaTexto);
     return matchCat && matchBusca;
   });
 
   filtrados.forEach(s => {
     const card = document.createElement("div"); card.className = "card"; card.style.cursor = "pointer";
-    card.onclick = () => abrirDetalhesServico(s);
+    card.onclick = () => abrirConfiguradorServico(s);
 
-    const img = document.createElement("img"); img.src = s.img; img.alt = s.nome;
+    const img = document.createElement("img"); img.src = s.img; img.alt = s.tituloCard;
     const body = document.createElement("div"); body.className = "card-body";
-    const tit = document.createElement("div"); tit.className = "card-title"; tit.textContent = s.nome + " ⭐ 5";
+    const tit = document.createElement("div"); tit.className = "card-title"; tit.textContent = s.tituloCard + " ⭐ 5";
     const desc = document.createElement("div"); desc.className = "card-desc"; desc.textContent = s.desc;
     const tm = document.createElement("div"); tm.className = "card-time"; tm.textContent = "🕒 Duração estimada: " + s.tempo;
     body.append(tit, desc, tm);
@@ -202,7 +232,7 @@ function renderServicos() {
     const btnVer = document.createElement("button");
     btnVer.className = "btn-green";
     btnVer.style.width = "100%";
-    btnVer.textContent = liberado ? ("A partir de " + brlRegiao(s.preco) + " • Configurar →") : "Ver detalhes e valores →";
+    btnVer.textContent = "Ver valores e personalizar →";
     body.appendChild(btnVer);
 
     card.append(img, body);
@@ -222,93 +252,81 @@ function garantirModal() {
   return bg;
 }
 
-window.abrirDetalhesServico = (s) => {
-  const bg = garantirModal();
-  bg.textContent = "";
-  bg.style.display = "flex";
-
-  const box = document.createElement("div");
-  box.style.cssText = "background:#fff;border-radius:18px;max-width:860px;width:100%;max-height:90vh;overflow-y:auto;padding:24px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.25);";
-
-  const close = document.createElement("button");
-  close.textContent = "✕";
-  close.style.cssText = "position:sticky;top:0;float:right;background:#f1f7f3;border:none;border-radius:999px;width:34px;height:34px;font-weight:800;cursor:pointer;color:#147a43;";
-  close.onclick = () => { bg.style.display = "none"; };
-  box.appendChild(close);
-
-  const topGrid = document.createElement("div");
-  topGrid.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:start;";
-
-  const img = document.createElement("img");
-  img.src = s.img;
-  img.style.cssText = "width:100%;height:260px;object-fit:cover;border-radius:14px;background:#0b0b0b;";
-
-  const info = document.createElement("div");
-  const crumb = document.createElement("div");
-  crumb.style.cssText = "font-size:.8rem;color:#566a5f;margin-bottom:6px;";
-  crumb.textContent = "Início / " + s.cat + " / " + s.nome;
-
-  const h2 = document.createElement("h2");
-  h2.style.cssText = "font-size:1.45rem;color:#12261c;margin-bottom:6px;";
-  h2.textContent = s.nome + " ⭐ 5";
-
-  const pDesc = document.createElement("p");
-  pDesc.style.cssText = "font-size:.9rem;color:#566a5f;line-height:1.5;margin-bottom:14px;";
-  pDesc.textContent = s.desc + " Garantia de 7 dias: ou você ama o resultado, ou devolvemos seu dinheiro.";
-
-  const benTit = document.createElement("strong");
-  benTit.style.cssText = "display:block;font-size:.9rem;color:#12261c;margin-bottom:8px;";
-  benTit.textContent = "Benefícios inclusos neste serviço:";
-
-  const benList = document.createElement("div");
-  benList.style.cssText = "display:flex;flex-direction:column;gap:6px;font-size:.84rem;color:#2c4236;margin-bottom:18px;";
-  [
-    "✓ Pagamento em até 12x no crédito ou Pix",
-    "✓ Taxa de serviço gratuita",
-    "✓ Taxa de deslocamento gratuita",
-    "✓ Pós-venda online 24h",
-    "✓ 7 dias de garantia"
-  ].forEach(b => {
-    const item = document.createElement("div");
-    item.textContent = b;
-    benList.appendChild(item);
-  });
-
-  const btnAvancar = document.createElement("button");
-  btnAvancar.className = "btn-green";
-  btnAvancar.style.cssText = "width:100%;padding:13px;font-size:1rem;";
+function pedirCepNoModal(aoConfirmar) {
   if (!userLogado) {
-    btnAvancar.textContent = "🔒 Entrar com Google para ver valores";
-    btnAvancar.onclick = () => { bg.style.display = "none"; loginGoogle(); };
-  } else if (!podeVerPreco()) {
-    btnAvancar.textContent = tipoConta === "Pessoa Física" ? "📍 Informe seu CEP no topo para ver valores" : "🏢 Consulte o CNPJ no topo para ver valores";
-    btnAvancar.onclick = () => { bg.style.display = "none"; window.scrollTo({ top: 0, behavior: "smooth" }); };
-  } else {
-    btnAvancar.textContent = "Ver valores e personalizar →";
-    btnAvancar.onclick = () => abrirConfiguradorServico(s);
+    alert("Faça login com sua conta Google para visualizar os preços da sua região.");
+    loginGoogle();
+    return;
+  }
+  if (tipoConta === "Empresas" && !empresa) {
+    document.getElementById("hc-modal-bg").style.display = "none";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    alert("Informe o CNPJ da empresa no topo da página para liberar os valores.");
+    return;
   }
 
-  info.append(crumb, h2, pDesc, benTit, benList, btnAvancar);
-  topGrid.append(img, info);
-  box.appendChild(topGrid);
+  const overlay = document.createElement("div");
+  overlay.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:998;display:flex;align-items:center;justify-content:center;padding:16px;";
 
-  const revTit = document.createElement("strong");
-  revTit.style.cssText = "display:block;margin-top:22px;margin-bottom:10px;font-size:.92rem;color:#12261c;";
-  revTit.textContent = "Quem já utilizou este serviço:";
-  const revRow = document.createElement("div");
-  revRow.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;";
-  AVALIACOES_EXEMPLO.forEach(av => {
-    const c = document.createElement("div");
-    c.style.cssText = "border:1px solid #e2ede6;border-radius:12px;padding:10px;background:#fafdfb;font-size:.8rem;";
-    const nm = document.createElement("strong"); nm.style.color = "#147a43"; nm.textContent = "👤 " + av.nome + " ⭐ 5";
-    const sub = document.createElement("div"); sub.style.cssText = "color:#566a5f;font-size:.75rem;margin:3px 0;"; sub.textContent = av.info;
-    const tx = document.createElement("div"); tx.style.color = "#2c4236"; tx.textContent = av.texto;
-    c.append(nm, sub, tx);
-    revRow.appendChild(c);
-  });
-  box.append(revTit, revRow);
-  bg.appendChild(box);
-};
+  const popup = document.createElement("div");
+  popup.style.cssText = "background:#fff;border-radius:18px;max-width:410px;width:100%;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.3);text-align:left;";
+
+  const h3 = document.createElement("h3");
+  h3.style.cssText = "font-size:1.25rem;color:#12261c;margin-bottom:6px;";
+  h3.textContent = "Primeira vez por aqui?";
+
+  const sub = document.createElement("p");
+  sub.style.cssText = "font-size:.86rem;color:#566a5f;margin-bottom:16px;line-height:1.4;";
+  sub.textContent = "Insira seu CEP para visualizar os preços compatíveis com sua região.";
+
+  const lbl = document.createElement("label");
+  lbl.style.cssText = "display:block;font-size:.78rem;font-weight:700;color:#2c4236;margin-bottom:6px;";
+  lbl.textContent = "Informe seu CEP*";
+
+  const inp = document.createElement("input");
+  inp.type = "text";
+  inp.placeholder = "00000-000";
+  inp.maxLength = 9;
+  inp.style.cssText = "width:100%;padding:12px 14px;border:1.5px solid #cbd9d0;border-radius:10px;font-size:1rem;outline:none;margin-bottom:10px;";
+
+  const stMsg = document.createElement("div");
+  stMsg.style.cssText = "font-size:.82rem;font-weight:700;color:#147a43;min-height:18px;margin-bottom:10px;";
+
+  const btnConf = document.createElement("button");
+  btnConf.className = "btn-green";
+  btnConf.style.cssText = "width:100%;padding:12px;font-size:.95rem;margin-bottom:12px;";
+  btnConf.textContent = "Confirmar CEP e Ver Preços";
+
+  const lockNote = document.createElement("div");
+  lockNote.style.cssText = "text-align:center;font-size:.78rem;color:#566a5f;";
+  lockNote.textContent = "🔒 Seus dados estão seguros com a gente";
+
+  inp.oninput = async e => {
+    let v = e.target.value.replace(/\D/g, "").slice(0, 8);
+    e.target.value = v.length > 5 ? v.slice(0, 5) + "-" + v.slice(5) : v;
+    if (v.length === 8) {
+      stMsg.textContent = "Consultando CEP...";
+      const ok = await buscarCepViaCep(v);
+      if (ok) { overlay.remove(); aoConfirmar(); }
+      else stMsg.textContent = "CEP não encontrado. Verifique os números.";
+    }
+  };
+
+  btnConf.onclick = async () => {
+    const v = inp.value.replace(/\D/g, "");
+    if (v.length !== 8) { stMsg.textContent = "Digite os 8 números do CEP."; return; }
+    stMsg.textContent = "Consultando CEP...";
+    const ok = await buscarCepViaCep(v);
+    if (ok) { overlay.remove(); aoConfirmar(); }
+    else stMsg.textContent = "CEP não encontrado.";
+  };
+
+  overlay.onclick = e => { if (e.target === overlay) overlay.remove(); };
+  popup.append(h3, sub, lbl, inp, stMsg, btnConf, lockNote);
+  overlay.appendChild(popup);
+  document.body.appendChild(overlay);
+  setTimeout(() => inp.focus(), 50);
+}
 
 window.abrirConfiguradorServico = (s) => {
   const bg = garantirModal();
@@ -316,30 +334,33 @@ window.abrirConfiguradorServico = (s) => {
   bg.style.display = "flex";
 
   const box = document.createElement("div");
-  box.style.cssText = "background:#fff;border-radius:18px;max-width:520px;width:100%;max-height:92vh;overflow-y:auto;padding:22px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.25);";
+  box.style.cssText = "background:#fff;border-radius:18px;max-width:480px;width:100%;max-height:92vh;overflow-y:auto;padding:22px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.25);";
 
   const topBar = document.createElement("div");
-  topBar.style.cssText = "display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e6efe9;padding-bottom:12px;margin-bottom:14px;";
-  const backBtn = document.createElement("button");
-  backBtn.textContent = "← Voltar";
-  backBtn.style.cssText = "background:none;border:none;color:#147a43;font-weight:700;cursor:pointer;font-size:.9rem;";
-  backBtn.onclick = () => abrirDetalhesServico(s);
-  const title = document.createElement("strong");
-  title.style.fontSize = "1.05rem";
+  topBar.style.cssText = "display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;";
+  const backLink = document.createElement("button");
+  backLink.textContent = "←";
+  backLink.style.cssText = "background:none;border:none;font-size:1.2rem;font-weight:700;cursor:pointer;color:#147a43;margin-right:8px;";
+  backLink.onclick = () => abrirDetalhesServico(s);
+  const title = document.createElement("h3");
+  title.style.cssText = "font-size:1.25rem;color:#12261c;margin:0;flex:1;";
   title.textContent = s.nome;
   const closeBtn = document.createElement("button");
   closeBtn.textContent = "✕";
-  closeBtn.style.cssText = "background:#f1f7f3;border:none;border-radius:999px;width:30px;height:30px;font-weight:800;cursor:pointer;color:#147a43;";
+  closeBtn.style.cssText = "background:none;border:none;font-size:1.25rem;font-weight:700;cursor:pointer;color:#566a5f;";
   closeBtn.onclick = () => { bg.style.display = "none"; };
-  topBar.append(backBtn, title, closeBtn);
-  box.appendChild(topBar);
+  topBar.append(backLink, title, closeBtn);
+
+  const rating = document.createElement("div");
+  rating.style.cssText = "font-size:.82rem;color:#147a43;font-weight:700;margin-bottom:16px;";
+  rating.textContent = "20965 avaliações ⭐ 5";
+  box.append(topBar, rating);
 
   const cfg = {
-    lugares: 2,
+    lugares: 4,
     modelo: "Sofá Retrátil",
     material: "Tecido",
     colchaoTam: "Solteiro",
-    colchaoLados: "Frente e Verso",
     cadeiraTipo: "Assento e Encosto",
     frequencia: "Única vez",
     tipoServico: "Limpeza",
@@ -347,137 +368,231 @@ window.abrirConfiguradorServico = (s) => {
     qtd: 1
   };
 
-  function criarGrupoPills(titulo, opcoes, getter, setter) {
+  function criarPills(titulo, opcoes, getter, setter, extraEl) {
     const wrap = document.createElement("div");
-    wrap.style.marginBottom = "14px";
+    wrap.style.marginBottom = "16px";
     const lbl = document.createElement("strong");
-    lbl.style.cssText = "display:block;font-size:.88rem;color:#12261c;margin-bottom:8px;";
+    lbl.style.cssText = "display:block;font-size:.88rem;color:#12261c;margin-bottom:10px;";
     lbl.textContent = titulo;
     const row = document.createElement("div");
     row.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;";
 
-    function renderPills() {
+    function render() {
       row.textContent = "";
       opcoes.forEach(op => {
-        const val = typeof op === "object" ? op.v : op;
-        const txt = typeof op === "object" ? op.l : op;
-        const ativo = getter() === val;
+        const ativo = getter() === op;
         const b = document.createElement("button");
         b.type = "button";
-        b.textContent = txt;
-        b.style.cssText = ativo
-          ? "padding:7px 14px;border-radius:999px;border:1.5px solid #147a43;background:#147a43;color:#fff;font-weight:700;font-size:.82rem;cursor:pointer;"
-          : "padding:7px 14px;border-radius:999px;border:1.5px solid #d5e5dc;background:#fff;color:#2c4236;font-weight:600;font-size:.82rem;cursor:pointer;";
-        b.onclick = () => { setter(val); renderPills(); atualizarTotal(); };
+        b.textContent = op;
+        const isNum = typeof op === "number";
+        b.style.cssText = isNum
+          ? (ativo ? "width:34px;height:34px;border-radius:999px;border:1.5px solid #2b2b2b;background:#2b2b2b;color:#fff;font-weight:700;font-size:.82rem;cursor:pointer;" : "width:34px;height:34px;border-radius:999px;border:1px solid #d0d7d3;background:#fff;color:#2c4236;font-weight:600;font-size:.82rem;cursor:pointer;")
+          : (ativo ? "padding:7px 14px;border-radius:999px;border:1.5px solid #2b2b2b;background:#2b2b2b;color:#fff;font-weight:700;font-size:.82rem;cursor:pointer;" : "padding:7px 14px;border-radius:999px;border:1px solid #d0d7d3;background:#fff;color:#2c4236;font-weight:600;font-size:.82rem;cursor:pointer;");
+        b.onclick = () => { setter(op); render(); if (extraEl) extraEl(); atualizarPrecoBtn(); };
         row.appendChild(b);
       });
     }
-    renderPills();
+    render();
     wrap.append(lbl, row);
     box.appendChild(wrap);
   }
 
   if (s.tipoCfg === "sofa") {
-    const listaLugares = Array.from({ length: 11 }, (_, idx) => idx + 2);
-    criarGrupoPills("Qual o número de pessoas sentadas? (aprox. 60 cm por lugar)", listaLugares, () => cfg.lugares, v => cfg.lugares = v);
-    criarGrupoPills("Qual o modelo?", ["Sofá Retrátil", "Sofá Comum", "Sofá de Canto", "Sofá com Chaise", "Sofá-Cama"], () => cfg.modelo, v => cfg.modelo = v);
-    criarGrupoPills("Qual o material?", ["Tecido", "Couro"], () => cfg.material, v => cfg.material = v);
+    const listaLug = Array.from({ length: 11 }, (_, idx) => idx + 2);
+    criarPills("Qual o número de pessoas sentadas?", listaLug, () => cfg.lugares, v => cfg.lugares = v);
+
+    const legenda = document.createElement("div");
+    legenda.style.cssText = "display:flex;align-items:center;gap:12px;margin:-6px 0 16px;font-size:.78rem;color:#566a5f;line-height:1.35;";
+    const miniImg = document.createElement("img");
+    miniImg.src = s.img;
+    miniImg.style.cssText = "width:64px;height:48px;object-fit:cover;border-radius:8px;flex-shrink:0;";
+    const legTxt = document.createElement("div");
+    legTxt.textContent = "Quantas pessoas cabem sentadas no seu sofá? Cada pessoa adulta sentada equivale a aproximadamente 60 cm.";
+    legenda.append(miniImg, legTxt);
+    box.appendChild(legenda);
+
+    const descMod = document.createElement("p");
+    descMod.style.cssText = "font-size:.78rem;color:#566a5f;line-height:1.4;margin:-6px 0 16px;";
+    descMod.textContent = DESC_MODELOS[cfg.modelo];
+
+    criarPills("Qual o modelo?", ["Sofá Retrátil", "Sofá Comum", "Sofá de Canto", "Sofá com Chaise", "Sofá-Cama"], () => cfg.modelo, v => cfg.modelo = v, () => { descMod.textContent = DESC_MODELOS[cfg.modelo]; });
+    box.appendChild(descMod);
+
+    criarPills("Qual o material?", ["Tecido", "Couro"], () => cfg.material, v => cfg.material = v);
   } else if (s.tipoCfg === "colchao") {
-    criarGrupoPills("Qual o tamanho do colchão?", ["Solteiro", "Padrão (Casal)", "Queen", "King"], () => cfg.colchaoTam, v => cfg.colchaoTam = v);
-    criarGrupoPills("Quais lados higienizar?", ["Frente e Verso", "Apenas um lado"], () => cfg.colchaoLados, v => cfg.colchaoLados = v);
+    criarPills("Qual o tamanho do colchão?", ["Solteiro", "Padrão", "Queen", "King"], () => cfg.colchaoTam, v => cfg.colchaoTam = v);
   } else if (s.tipoCfg === "cadeira") {
-    criarGrupoPills("Qual o estofamento da cadeira?", ["Assento e Encosto", "Só Assento"], () => cfg.cadeiraTipo, v => cfg.cadeiraTipo = v);
-    criarGrupoPills("Qual o material?", ["Tecido", "Couro / Courino"], () => cfg.material, v => cfg.material = v);
+    criarPills("Qual o estofamento da cadeira?", ["Assento e Encosto", "Só Assento"], () => cfg.cadeiraTipo, v => cfg.cadeiraTipo = v);
+    criarPills("Qual o material?", ["Tecido", "Couro"], () => cfg.material, v => cfg.material = v);
   }
 
-  criarGrupoPills("Você quer realizar o serviço com qual frequência?", ["Única vez", "Semestral (-15%)", "Anual (-10%)"], () => cfg.frequencia, v => cfg.frequencia = v);
+  const freqWrap = document.createElement("div");
+  freqWrap.style.marginBottom = "16px";
+  const freqTit = document.createElement("strong");
+  freqTit.style.cssText = "display:block;font-size:.88rem;color:#12261c;margin-bottom:8px;";
+  freqTit.textContent = "Você quer realizar o serviço com qual frequência?";
 
-  const infoFreq = document.createElement("div");
-  infoFreq.style.cssText = "background:#f2faf5;border:1px solid #cde5d6;border-radius:12px;padding:10px 12px;font-size:.8rem;color:#1e4631;margin-bottom:14px;line-height:1.45;";
-  infoFreq.textContent = "✓ Semestral: 15% de desconto agora, 17,5% na 1ª renovação e 20% na 2ª renovação. Cancelamento gratuito até 24h antes.";
-  box.appendChild(infoFreq);
+  const freqCard = document.createElement("div");
+  freqCard.style.cssText = "background:#f6f9f7;border:1px solid #e1ebe5;border-radius:14px;padding:12px;";
+  const freqBtns = document.createElement("div");
+  freqBtns.style.cssText = "display:flex;gap:8px;margin-bottom:10px;";
+  const freqBullets = document.createElement("div");
+  freqBullets.style.cssText = "display:flex;flex-direction:column;gap:5px;font-size:.78rem;color:#2c4236;";
 
-  criarGrupoPills("Quais serviços você quer realizar?", ["Limpeza", "Impermeabilização", "Limpeza e Impermeabilização"], () => cfg.tipoServico, v => cfg.tipoServico = v);
+  function renderFreq() {
+    freqBtns.textContent = "";
+    ["Única vez", "Semestral", "Anual"].forEach(f => {
+      const ativo = cfg.frequencia === f;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = f;
+      b.style.cssText = ativo
+        ? "padding:6px 14px;border-radius:999px;border:1.5px solid #2b2b2b;background:#2b2b2b;color:#fff;font-weight:700;font-size:.8rem;cursor:pointer;"
+        : "padding:6px 14px;border-radius:999px;border:1px solid #d0d7d3;background:#fff;color:#2c4236;font-weight:600;font-size:.8rem;cursor:pointer;";
+      b.onclick = () => { cfg.frequencia = f; renderFreq(); atualizarPrecoBtn(); };
+      freqBtns.appendChild(b);
+    });
+    freqBullets.textContent = "";
+    INFO_FREQ[cfg.frequencia].forEach(txt => {
+      const line = document.createElement("div");
+      line.textContent = txt;
+      freqBullets.appendChild(line);
+    });
+  }
+  renderFreq();
+  freqCard.append(freqBtns, freqBullets);
+  freqWrap.append(freqTit, freqCard);
+  box.appendChild(freqWrap);
 
-  const petRow = document.createElement("label");
-  petRow.style.cssText = "display:flex;align-items:center;justify-content:space-between;border:1px solid #dcebe2;border-radius:12px;padding:10px 12px;margin-bottom:16px;cursor:pointer;font-size:.86rem;font-weight:700;color:#12261c;";
-  const petTxt = document.createElement("span");
-  petTxt.textContent = "🐾 Adicional Limpeza Pet (remoção profunda de pelos e odores)";
+  const servWrap = document.createElement("div");
+  servWrap.style.marginBottom = "16px";
+  const servTit = document.createElement("strong");
+  servTit.style.cssText = "display:block;font-size:.88rem;color:#12261c;margin-bottom:8px;";
+  servTit.textContent = "Quais serviços você quer realizar?";
+  servWrap.appendChild(servTit);
+
+  ["Limpeza e Impermeabilização", "Limpeza", "Impermeabilização"].forEach(opt => {
+    const lbl = document.createElement("label");
+    lbl.style.cssText = "display:flex;align-items:center;gap:10px;padding:6px 0;font-size:.86rem;color:#2c4236;cursor:pointer;";
+    const rad = document.createElement("input");
+    rad.type = "radio";
+    rad.name = "hc-tipo-serv";
+    rad.checked = cfg.tipoServico === opt;
+    rad.style.accentColor = "#1ea861";
+    rad.onchange = () => { cfg.tipoServico = opt; atualizarPrecoBtn(); };
+    const sp = document.createElement("span");
+    sp.textContent = opt;
+    lbl.append(rad, sp);
+    servWrap.appendChild(lbl);
+  });
+  box.appendChild(servWrap);
+
+  const addWrap = document.createElement("div");
+  addWrap.style.marginBottom = "18px";
+  const addTit = document.createElement("strong");
+  addTit.style.cssText = "display:block;font-size:.88rem;color:#12261c;margin-bottom:8px;";
+  addTit.textContent = "Quais serviços adicionais você quer contratar?";
+  const petLbl = document.createElement("label");
+  petLbl.style.cssText = "display:flex;align-items:center;gap:10px;font-size:.86rem;color:#2c4236;cursor:pointer;";
   const petChk = document.createElement("input");
   petChk.type = "checkbox";
-  petChk.onchange = e => { cfg.limpezaPet = e.target.checked; atualizarTotal(); };
-  petRow.append(petTxt, petChk);
-  box.appendChild(petRow);
+  petChk.style.accentColor = "#1ea861";
+  petChk.onchange = e => { cfg.limpezaPet = e.target.checked; atualizarPrecoBtn(); };
+  const petTxt = document.createElement("span");
+  petTxt.textContent = "Limpeza Pet";
+  petLbl.append(petChk, petTxt);
+  addWrap.append(addTit, petLbl);
+  box.appendChild(addWrap);
+
+  function calcularUnitariosSP() {
+    let baseLimp = s.precoLimp;
+    let baseImp = s.precoImp;
+
+    if (s.tipoCfg === "sofa") {
+      const fatorLugares = 1 + (cfg.lugares - 2) * 0.11;
+      baseLimp = s.precoLimp * fatorLugares;
+      baseImp = s.precoImp * fatorLugares;
+      if (cfg.modelo === "Sofá Comum") { baseLimp *= 0.90; baseImp *= 0.90; }
+      if (cfg.modelo === "Sofá de Canto") { baseLimp *= 1.15; baseImp *= 1.15; }
+      if (cfg.modelo === "Sofá com Chaise") { baseLimp *= 1.10; baseImp *= 1.10; }
+      if (cfg.material === "Couro") { baseLimp += 40; baseImp += 40; }
+    } else if (s.tipoCfg === "colchao") {
+      const multColchao = { "Solteiro": 1.0, "Padrão": 1.25, "Queen": 1.50, "King": 1.75 };
+      const m = multColchao[cfg.colchaoTam] || 1.0;
+      baseLimp = s.precoLimp * m;
+      baseImp = s.precoImp * m;
+    } else if (s.tipoCfg === "cadeira") {
+      baseLimp = cfg.cadeiraTipo === "Só Assento" ? 39.00 : 55.00;
+      baseImp = cfg.cadeiraTipo === "Só Assento" ? 55.00 : 75.00;
+    }
+
+    if (cfg.limpezaPet) baseLimp += 39.90;
+
+    const descFreq = cfg.frequencia === "Semestral" ? 0.85 : (cfg.frequencia === "Anual" ? 0.90 : 1.0);
+    return {
+      limp: Math.round(baseLimp * descFreq * FATORES[regiao] * 100) / 100,
+      imp: Math.round(baseImp * descFreq * FATORES[regiao] * 100) / 100
+    };
+  }
 
   const foot = document.createElement("div");
   foot.style.cssText = "display:flex;gap:12px;align-items:center;border-top:1px solid #e6efe9;padding-top:14px;";
-
   const qBox = document.createElement("div");
   qBox.className = "qty";
   const bMenos = document.createElement("button"); bMenos.textContent = "-";
   const spQtd = document.createElement("span"); spQtd.textContent = "1";
   const bMais = document.createElement("button"); bMais.textContent = "+";
-  bMenos.onclick = () => { cfg.qtd = Math.max(1, cfg.qtd - 1); spQtd.textContent = cfg.qtd; atualizarTotal(); };
-  bMais.onclick = () => { cfg.qtd += 1; spQtd.textContent = cfg.qtd; atualizarTotal(); };
+  bMenos.onclick = () => { cfg.qtd = Math.max(1, cfg.qtd - 1); spQtd.textContent = cfg.qtd; atualizarPrecoBtn(); };
+  bMais.onclick = () => { cfg.qtd += 1; spQtd.textContent = cfg.qtd; atualizarPrecoBtn(); };
   qBox.append(bMenos, spQtd, bMais);
 
   const btnAdd = document.createElement("button");
   btnAdd.className = "btn-green";
-  btnAdd.style.cssText = "flex:1;padding:13px;font-size:.98rem;";
+  btnAdd.style.cssText = "flex:1;padding:12px;font-size:.98rem;border-radius:999px;";
 
-  function calcularPrecoUnitarioSP() {
-    let base = s.preco;
+  function atualizarPrecoBtn() {
+    if (!podeVerPreco()) {
+      btnAdd.textContent = "Adicionar";
+      return;
+    }
+    const u = calcularUnitariosSP();
+    let tot = 0;
+    if (cfg.tipoServico === "Limpeza") tot = u.limp * cfg.qtd;
+    else if (cfg.tipoServico === "Impermeabilização") tot = u.imp * cfg.qtd;
+    else tot = (u.limp + u.imp) * cfg.qtd;
+    btnAdd.textContent = "Adicionar • " + formatBRL(tot);
+  }
 
-    if (s.tipoCfg === "sofa") {
-      base = 338.60 + (cfg.lugares - 2) * 65.00;
-      if (cfg.modelo === "Sofá Comum") base -= 30.00;
-      if (cfg.modelo === "Sofá de Canto") base += 60.00;
-      if (cfg.modelo === "Sofá com Chaise") base += 45.00;
-      if (cfg.modelo === "Sofá-Cama") base += 40.00;
-      if (cfg.material === "Couro") base += 40.00;
-    } else if (s.tipoCfg === "colchao") {
-      const tabelaColchao = { "Solteiro": 199.00, "Padrão (Casal)": 249.00, "Queen": 299.00, "King": 349.00 };
-      base = tabelaColchao[cfg.colchaoTam] || 249.00;
-      if (cfg.colchaoLados === "Apenas um lado") base = base * 0.75;
-    } else if (s.tipoCfg === "cadeira") {
-      base = cfg.cadeiraTipo === "Só Assento" ? 39.00 : 55.00;
-      if (cfg.material === "Couro / Courino") base += 10.00;
+  function adicionarItensNoCarrinho() {
+    const u = calcularUnitariosSP();
+    let subDet = "";
+    if (s.tipoCfg === "sofa") subDet = "Material: " + cfg.material + " | Tipo: " + cfg.modelo + " | Tamanho: " + cfg.lugares + " lugares";
+    else if (s.tipoCfg === "colchao") subDet = "Tamanho: " + cfg.colchaoTam;
+    else if (s.tipoCfg === "cadeira") subDet = "Tipo: " + cfg.cadeiraTipo + " | Material: " + cfg.material;
+    if (cfg.limpezaPet) subDet += (subDet ? " | " : "") + "+ Limpeza Pet";
+
+    if (cfg.tipoServico === "Limpeza" || cfg.tipoServico === "Limpeza e Impermeabilização") {
+      carrinho.push({ id: s.id + "-limp-" + Date.now(), nome: "Limpeza de " + s.nome, detalhe: subDet, recorrencia: cfg.frequencia, img: s.img, preco: u.limp, qtd: cfg.qtd, regiao });
+    }
+    if (cfg.tipoServico === "Impermeabilização" || cfg.tipoServico === "Limpeza e Impermeabilização") {
+      carrinho.push({ id: s.id + "-imp-" + Date.now(), nome: "Impermeabilização de " + s.nome, detalhe: subDet, recorrencia: cfg.frequencia, img: s.img, preco: u.imp, qtd: cfg.qtd, regiao });
     }
 
-    if (cfg.tipoServico === "Impermeabilização") base = base * 1.45;
-    else if (cfg.tipoServico === "Limpeza e Impermeabilização") base = base * 2.15;
-
-    if (cfg.limpezaPet) base += 39.90;
-
-    if (cfg.frequencia === "Semestral (-15%)") base = base * 0.85;
-    else if (cfg.frequencia === "Anual (-10%)") base = base * 0.90;
-
-    return base;
-  }
-
-  function atualizarTotal() {
-    const unitFinal = Math.round(calcularPrecoUnitarioSP() * FATORES[regiao] * 100) / 100;
-    const totalFinal = unitFinal * cfg.qtd;
-    btnAdd.textContent = "Adicionar • " + formatBRL(totalFinal);
-  }
-
-  btnAdd.onclick = () => {
-    const unitFinal = Math.round(calcularPrecoUnitarioSP() * FATORES[regiao] * 100) / 100;
-    let detalhes = new Array(cfg.tipoServico, cfg.frequencia);
-    if (s.tipoCfg === "sofa") detalhes.unshift(cfg.lugares + " lugares", cfg.modelo, cfg.material);
-    if (s.tipoCfg === "colchao") detalhes.unshift(cfg.colchaoTam, cfg.colchaoLados);
-    if (s.tipoCfg === "cadeira") detalhes.unshift(cfg.cadeiraTipo, cfg.material);
-    if (cfg.limpezaPet) detalhes.push("+ Limpeza Pet");
-
-    const nomeCompleto = s.nome + " (" + detalhes.join(" • ") + ")";
-    carrinho.push({ id: s.id + "-" + Date.now(), nome: nomeCompleto, preco: unitFinal, qtd: cfg.qtd, regiao });
     localStorage.setItem("herbo_carrinho", JSON.stringify(carrinho));
     document.getElementById("cart-count").textContent = carrinho.reduce((a, b) => a + b.qtd, 0);
     bg.style.display = "none";
     abrirCarrinho();
+  }
+
+  btnAdd.onclick = () => {
+    if (!podeVerPreco()) {
+      pedirCepNoModal(() => adicionarItensNoCarrinho());
+    } else {
+      adicionarItensNoCarrinho();
+    }
   };
 
-  atualizarTotal();
+  atualizarPrecoBtn();
   foot.append(qBox, btnAdd);
   box.appendChild(foot);
   bg.appendChild(box);
@@ -487,46 +602,148 @@ window.abrirCarrinho = async () => {
   const list = document.getElementById("cart-items"), liberado = podeVerPreco();
   list.textContent = "";
   let tot = 0;
+
+  const locCard = document.createElement("div");
+  locCard.style.cssText = "border:1px solid #dcebe2;border-radius:12px;padding:10px 12px;background:#fafdfb;margin-bottom:6px;font-size:.84rem;";
+  const locTop = document.createElement("div");
+  locTop.style.cssText = "font-weight:700;color:#12261c;";
+  locTop.textContent = "📍 " + (tipoConta === "Pessoa Física" ? (dadosCep?.cep || "Informe o CEP") : (empresa?.cnpj || "Informe o CNPJ"));
+  const locSub = document.createElement("div");
+  locSub.style.cssText = "color:#147a43;font-size:.78rem;margin-top:2px;";
+  locSub.textContent = tipoConta === "Pessoa Física" ? (dadosCep?.end || "Adicionar endereço") : (empresa?.end || "Consultar CNPJ");
+  locCard.append(locTop, locSub);
+  list.appendChild(locCard);
+
   if (carrinho.length === 0) {
-    const p = document.createElement("p"); p.style.cssText = "text-align:center;color:#566a5f;margin-top:40px;"; p.textContent = "Carrinho vazio."; list.appendChild(p);
+    const p = document.createElement("p"); p.style.cssText = "text-align:center;color:#566a5f;margin-top:30px;"; p.textContent = "Carrinho vazio."; list.appendChild(p);
   } else {
     carrinho.forEach((it, i) => {
       tot += it.preco * it.qtd;
-      const row = document.createElement("div"); row.style.cssText = "border:1px solid #e2ede6;border-radius:10px;padding:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;";
-      const info = document.createElement("div"); info.style.fontSize = ".85rem"; info.textContent = it.qtd + "x " + it.nome + " — " + (liberado ? formatBRL(it.preco * it.qtd) : "🔒 Oculto");
-      const rm = document.createElement("button"); rm.textContent = "Remover"; rm.style.cssText = "background:none;border:none;color:#c0392b;font-weight:700;cursor:pointer;flex-shrink:0;";
-      rm.onclick = () => { carrinho.splice(i, 1); localStorage.setItem("herbo_carrinho", JSON.stringify(carrinho)); document.getElementById("cart-count").textContent = carrinho.reduce((a, b) => a + b.qtd, 0); abrirCarrinho(); };
-      row.append(info, rm); list.appendChild(row);
+      const card = document.createElement("div");
+      card.style.cssText = "border:1px solid #e2ede6;border-radius:14px;padding:12px;background:#fff;";
+
+      const top = document.createElement("div");
+      top.style.cssText = "display:flex;gap:10px;align-items:flex-start;";
+      const im = document.createElement("img");
+      im.src = it.img || "midia/real/studio-sofa-retratil.jpg";
+      im.style.cssText = "width:54px;height:54px;object-fit:cover;border-radius:10px;background:#0b0b0b;flex-shrink:0;";
+
+      const mid = document.createElement("div");
+      mid.style.flex = "1";
+      const nm = document.createElement("strong");
+      nm.style.cssText = "display:block;color:#147a43;font-size:.92rem;";
+      nm.textContent = it.nome;
+      const dt = document.createElement("div");
+      dt.style.cssText = "font-size:.76rem;color:#566a5f;line-height:1.35;margin-top:2px;";
+      dt.textContent = it.detalhe || "";
+      mid.append(nm, dt);
+
+      const del = document.createElement("button");
+      del.textContent = "🗑️";
+      del.style.cssText = "background:none;border:none;cursor:pointer;font-size:1rem;";
+      del.onclick = () => { carrinho.splice(i, 1); localStorage.setItem("herbo_carrinho", JSON.stringify(carrinho)); document.getElementById("cart-count").textContent = carrinho.reduce((a, b) => a + b.qtd, 0); abrirCarrinho(); };
+      top.append(im, mid, del);
+
+      const recRow = document.createElement("div");
+      recRow.style.cssText = "display:flex;align-items:center;gap:8px;margin:10px 0;padding:8px 0;border-top:1px solid #f0f5f2;border-bottom:1px solid #f0f5f2;font-size:.8rem;";
+      const recLbl = document.createElement("strong");
+      recLbl.textContent = "Recorrência";
+      const recBadge = document.createElement("span");
+      recBadge.style.cssText = "background:#22c55e;color:#fff;padding:3px 10px;border-radius:999px;font-weight:700;font-size:.75rem;";
+      recBadge.textContent = it.recorrencia || "Única vez";
+      recRow.append(recLbl, recBadge);
+
+      const bot = document.createElement("div");
+      bot.style.cssText = "display:flex;justify-content:space-between;align-items:center;";
+      const qCtl = document.createElement("div");
+      qCtl.className = "qty";
+      const bm = document.createElement("button"); bm.textContent = "-";
+      const qs = document.createElement("span"); qs.textContent = it.qtd;
+      const bp = document.createElement("button"); bp.textContent = "+";
+      bm.onclick = () => { if (it.qtd > 1) { it.qtd--; localStorage.setItem("herbo_carrinho", JSON.stringify(carrinho)); document.getElementById("cart-count").textContent = carrinho.reduce((a, b) => a + b.qtd, 0); abrirCarrinho(); } };
+      bp.onclick = () => { it.qtd++; localStorage.setItem("herbo_carrinho", JSON.stringify(carrinho)); document.getElementById("cart-count").textContent = carrinho.reduce((a, b) => a + b.qtd, 0); abrirCarrinho(); };
+      qCtl.append(bm, qs, bp);
+
+      const val = document.createElement("strong");
+      val.style.cssText = "font-size:.98rem;color:#12261c;";
+      val.textContent = liberado ? formatBRL(it.preco * it.qtd) : "🔒 Oculto";
+      bot.append(qCtl, val);
+
+      card.append(top, recRow, bot);
+      list.appendChild(card);
     });
 
-    if (liberado) {
-      const amanha = new Date(Date.now() + 86400000).toISOString().split("T").shift();
-      const agBox = document.createElement("div"); agBox.style.cssText = "background:#f4faf6;border:1px solid #cbe0d3;border-radius:12px;padding:12px;margin-top:8px;";
-      const agTit = document.createElement("strong"); agTit.style.cssText = "color:#147a43;font-size:.88rem;display:block;margin-bottom:8px;"; agTit.textContent = "📅 Escolha Data e Horário (Seg a Dom • Comercial e Noturno):";
-      const dtInp = document.createElement("input"); dtInp.type = "date"; dtInp.id = "ag-data"; dtInp.className = "cnpj-inp"; dtInp.style.cssText = "width:100%;margin-bottom:8px;"; dtInp.min = amanha; dtInp.value = amanha; dtInp.onchange = carregarHorariosLivres;
-      const hrSel = document.createElement("select"); hrSel.id = "ag-hora"; hrSel.className = "cnpj-inp"; hrSel.style.cssText = "width:100%;margin-bottom:8px;";
-      const nmInp = document.createElement("input"); nmInp.type = "text"; nmInp.id = "ag-nome"; nmInp.className = "cnpj-inp"; nmInp.style.cssText = "width:100%;margin-bottom:8px;"; nmInp.placeholder = "👤 Nome Completo do Responsável (Obrigatório)"; nmInp.required = true;
-      nmInp.value = tipoConta === "Pessoa Física" ? (userLogado?.user_metadata?.full_name || "") : "";
-      const cpInp = document.createElement("input"); cpInp.type = "text"; cpInp.id = "ag-comp"; cpInp.className = "cnpj-inp"; cpInp.style.cssText = "width:100%;margin-bottom:8px;"; cpInp.placeholder = "🏠 Número / Bloco / Apartamento";
-      const waInp = document.createElement("input"); waInp.type = "tel"; waInp.id = "ag-whats"; waInp.className = "cnpj-inp"; waInp.style.width = "100%"; waInp.placeholder = "📱 WhatsApp com DDD (Obrigatório)"; waInp.maxLength = 15; waInp.required = true;
-      waInp.oninput = e => {
-        let v = e.target.value.replace(/\D/g, "").slice(0, 11);
-        if (v.length > 6) e.target.value = "(" + v.slice(0,2) + ") " + v.slice(2,7) + "-" + v.slice(7);
-        else if (v.length > 2) e.target.value = "(" + v.slice(0,2) + ") " + v.slice(2);
-        else e.target.value = v;
-      };
-      agBox.append(agTit, dtInp, hrSel, nmInp, cpInp, waInp);
-      list.appendChild(agBox);
-      setTimeout(carregarHorariosLivres, 50);
-    }
+    const moreBtn = document.createElement("button");
+    moreBtn.textContent = "+ Adicionar mais itens";
+    moreBtn.style.cssText = "width:100%;padding:10px;border:1.5px solid #22c55e;background:#fff;color:#147a43;border-radius:999px;font-weight:700;font-size:.86rem;cursor:pointer;";
+    moreBtn.onclick = fecharCarrinho;
+    list.appendChild(moreBtn);
+
+    const cupRow = document.createElement("div");
+    cupRow.style.cssText = "display:flex;gap:8px;align-items:center;border:1px solid #cce3d5;border-radius:999px;padding:6px 12px;background:#fff;";
+    const cupInp = document.createElement("input");
+    cupInp.placeholder = "🎟️ Cupom de desconto (ex: HERBO10)";
+    cupInp.value = cupomAtivo || "";
+    cupInp.style.cssText = "flex:1;border:none;outline:none;font-size:.82rem;background:transparent;";
+    const cupBtn = document.createElement("button");
+    cupBtn.textContent = cupomAtivo ? "✓ Aplicado" : "Aplicar";
+    cupBtn.style.cssText = "background:none;border:none;color:#147a43;font-weight:700;font-size:.82rem;cursor:pointer;";
+    cupBtn.onclick = () => {
+      const cod = cupInp.value.trim().toUpperCase();
+      if (cod === "HERBO10" || cod === "PRIMEIRA10") { cupomAtivo = cod; abrirCarrinho(); }
+      else alert("Cupom inválido. Use HERBO10 para 10% de desconto.");
+    };
+    cupRow.append(cupInp, cupBtn);
+    list.appendChild(cupRow);
+
+    const bannerUrg = document.createElement("div");
+    bannerUrg.style.cssText = "background:#ffedd5;color:#9a3412;border-radius:8px;padding:7px 10px;text-align:center;font-size:.78rem;font-weight:700;";
+    bannerUrg.textContent = "🔥 Horários disponíveis a partir de amanhã!";
+    list.appendChild(bannerUrg);
+
+    const agWrap = document.createElement("div");
+    agWrap.id = "hc-agenda-step";
+    agWrap.style.cssText = "display:none;background:#f4faf6;border:1px solid #cbe0d3;border-radius:12px;padding:12px;";
+    const amanha = new Date(Date.now() + 86400000).toISOString().split("T").shift();
+    const agTit = document.createElement("strong"); agTit.style.cssText = "color:#147a43;font-size:.88rem;display:block;margin-bottom:8px;"; agTit.textContent = "📅 Escolha Data e Horário (Seg a Dom • Comercial e Noturno):";
+    const dtInp = document.createElement("input"); dtInp.type = "date"; dtInp.id = "ag-data"; dtInp.className = "cnpj-inp"; dtInp.style.cssText = "width:100%;margin-bottom:8px;"; dtInp.min = amanha; dtInp.value = amanha; dtInp.onchange = carregarHorariosLivres;
+    const hrSel = document.createElement("select"); hrSel.id = "ag-hora"; hrSel.className = "cnpj-inp"; hrSel.style.cssText = "width:100%;margin-bottom:8px;";
+    const nmInp = document.createElement("input"); nmInp.type = "text"; nmInp.id = "ag-nome"; nmInp.className = "cnpj-inp"; nmInp.style.cssText = "width:100%;margin-bottom:8px;"; nmInp.placeholder = "👤 Nome Completo do Responsável (Obrigatório)"; nmInp.required = true;
+    nmInp.value = tipoConta === "Pessoa Física" ? (userLogado?.user_metadata?.full_name || "") : "";
+    const cpInp = document.createElement("input"); cpInp.type = "text"; cpInp.id = "ag-comp"; cpInp.className = "cnpj-inp"; cpInp.style.cssText = "width:100%;margin-bottom:8px;"; cpInp.placeholder = "🏠 Número / Bloco / Apartamento";
+    const waInp = document.createElement("input"); waInp.type = "tel"; waInp.id = "ag-whats"; waInp.className = "cnpj-inp"; waInp.style.width = "100%"; waInp.placeholder = "📱 WhatsApp com DDD (Obrigatório)"; waInp.maxLength = 15; waInp.required = true;
+    waInp.oninput = e => {
+      let v = e.target.value.replace(/\D/g, "").slice(0, 11);
+      if (v.length > 6) e.target.value = "(" + v.slice(0,2) + ") " + v.slice(2,7) + "-" + v.slice(7);
+      else if (v.length > 2) e.target.value = "(" + v.slice(0,2) + ") " + v.slice(2);
+      else e.target.value = v;
+    };
+    agWrap.append(agTit, dtInp, hrSel, nmInp, cpInp, waInp);
+    list.appendChild(agWrap);
   }
 
-  document.getElementById("cart-total").textContent = liberado ? formatBRL(tot) : "🔒 Oculto";
+  const totalFinal = cupomAtivo ? Math.round(tot * 0.90 * 100) / 100 : tot;
+  document.getElementById("cart-total").textContent = liberado ? ("1x de " + formatBRL(totalFinal)) : "🔒 Oculto";
   const act = document.getElementById("cart-action"); act.textContent = "";
   if (carrinho.length > 0) {
-    const go = document.createElement("button"); go.className = "btn-green"; go.style.cssText = "width:100%;padding:12px;";
-    if (!liberado) { go.textContent = "Complete Login e CEP/CNPJ acima"; go.onclick = fecharCarrinho; }
-    else { go.textContent = "Pagar Agora (Asaas) e Confirmar Agenda →"; go.onclick = () => finalizarPedidoAsaas(tot); }
+    const go = document.createElement("button"); go.className = "btn-green"; go.style.cssText = "width:100%;padding:13px;border-radius:999px;font-size:.98rem;";
+    if (!liberado) {
+      go.textContent = "Informe seu CEP para continuar";
+      go.onclick = () => pedirCepNoModal(() => abrirCarrinho());
+    } else {
+      go.textContent = "Ver disponibilidade";
+      go.onclick = () => {
+        const step = document.getElementById("hc-agenda-step");
+        if (step && step.style.display === "none") {
+          step.style.display = "block";
+          carregarHorariosLivres();
+          go.textContent = "Pagar Agora (Asaas) e Confirmar Agenda →";
+          step.scrollIntoView({ behavior: "smooth" });
+        } else {
+          finalizarPedidoAsaas(totalFinal);
+        }
+      };
+    }
     act.appendChild(go);
   }
   document.getElementById("drawer-bg").classList.add("open");
