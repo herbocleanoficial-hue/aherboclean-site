@@ -13,7 +13,7 @@ async function asaasFetch(url: string, apiKey: string, init?: RequestInit) {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders })
   try {
-    const { pedido_id, nome, email, valor, cpfCnpj } = await req.json()
+    const { pedido_id, nome, email, valor, cpfCnpj, recorrencia } = await req.json()
     let apiKey = (Deno.env.get("ASAAS_API_KEY") || "").trim().replace(/^["']|["']$/g, "")
     if (!apiKey) throw new Error("ASAAS_API_KEY vazia no Supabase.")
     if (!apiKey.startsWith("$")) apiKey = "$" + apiKey
@@ -37,13 +37,23 @@ Deno.serve(async (req) => {
     }
 
     const venc = new Date(Date.now() + 86400000).toISOString().split("T")[0]
+    const tagPlano = recorrencia && recorrencia !== "Única vez" ? ` • Plano ${recorrencia}` : ""
     const cob = await asaasFetch(`${baseUrl}/payments`, apiKey, {
       method: "POST",
-      body: JSON.stringify({ customer: customerId, billingType: "UNDEFINED", value: Number(valor), dueDate: venc, description: `Herbo Clean #HC-${String(pedido_id).slice(0,6).toUpperCase()}`, externalReference: String(pedido_id) })
+      body: JSON.stringify({
+        customer: customerId,
+        billingType: "UNDEFINED",
+        value: Number(valor),
+        dueDate: venc,
+        description: `Herbo Clean #HC-${String(pedido_id).slice(0,6).toUpperCase()}${tagPlano}`,
+        externalReference: String(pedido_id)
+      })
     })
     if (!cob.invoiceUrl) throw new Error(cob.errors?.[0]?.description || "Erro ao gerar fatura no Asaas")
 
-    return new Response(JSON.stringify({ invoiceUrl: cob.invoiceUrl, id: cob.id }), { headers: { ...corsHeaders, "Content-Type": "application/json" } })
+    return new Response(JSON.stringify({ invoiceUrl: cob.invoiceUrl, id: cob.id }), {
+      headers: { ...corsHeaders, "Content-Type": "application/json" }
+    })
   } catch (err) {
     return new Response(JSON.stringify({ error: err.message }), { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } })
   }
