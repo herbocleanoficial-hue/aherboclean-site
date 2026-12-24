@@ -1,8 +1,8 @@
-let regiao = "padrao", tipoConta = "Pessoa Física", catAtual = "Todos", buscaTexto = "", userLogado = null, sb = null;
+let regiao = "padrao", tipoConta = "Pessoa Física", catAtual = "Mais agendados", buscaTexto = "", userLogado = null, sb = null;
 let dadosCep = JSON.parse(localStorage.getItem("herbo_cep_pf") || "null");
 let empresa = JSON.parse(localStorage.getItem("herbo_empresa") || "null");
 let carrinho = JSON.parse(localStorage.getItem("herbo_carrinho") || "[]");
-const qtds = {}, FATORES = { padrao: 1.0, nobre: 338.60 / 249.90 };
+const FATORES = { padrao: 0.80, nobre: 1.0 };
 
 const HORARIOS_DISPONIVEIS = [
   { hora: "08:00", turno: "Comercial" },
@@ -14,87 +14,44 @@ const HORARIOS_DISPONIVEIS = [
   { hora: "20:30", turno: "Noturno" }
 ];
 
-const BAIRROS_NOBRES = ["jardim paulista","jardim america","jardim europa","jardim paulistano","itaim bibi","vila nova conceicao","moema","pinheiros","alto de pinheiros","higienopolis","pacaembu","perdizes","vila madalena","brooklin","campo belo","morumbi","panamby","alphaville","tambore","chacara klabin","analia franco","jardim do mar","nova petropolis","jardim","santa paula","barcelona"];
-const CATS = ["Todos","Mais agendados","Sofás e Estofados","Colchões e Cama","Cadeiras e Poltronas","Tapetes e Carpetes","Automotivo e Frota","Impermeabilização","Itens Especiais"];
+const CIDADES_ABC = ["santo andre", "sao bernardo do campo", "maua"];
+const CATS = ["Mais agendados", "Todos", "Sofás e Estofados", "Colchões e Cama", "Cadeiras e Poltronas", "Tapetes e Carpetes", "Corporativo", "Automotivo e Frota", "Impermeabilização", "Itens Especiais"];
+
+const AVALIACOES_EXEMPLO = [
+  { nome: "Patrícia", info: "Limpeza de Sofá + 3 serviços", texto: "Foi muito atencioso e dedicado no trabalho." },
+  { nome: "Hélio", info: "Limpeza de Sofá", texto: "Foram atenciosos e realizaram o serviço com muito cuidado." },
+  { nome: "Jéssica", info: "Limpeza de Sofá", texto: "Meu sofá estava precisando muito da lavagem! O profissional fez um trabalho incrível." },
+  { nome: "Simone", info: "Limpeza de Colchão", texto: "Pontuais, educados e o colchão ficou novo e cheiroso." }
+];
 
 const SERVICOS = [
-    { id:"limp-teatro", top:false, imp:false, cat:"Corporativo", nome:"Limpeza de Poltronas de Teatro (por assento)", desc:"Higienização profunda e sanitização de poltronas estofadas de teatro e auditório.", tempo:"15 min", preco:45, img:"midia/real/studio-escritorio.png" },
-  { id:"limp-cinema", top:false, imp:false, cat:"Corporativo", nome:"Limpeza de Poltronas de Cinema (por assento)", desc:"Extração profunda e remoção de odores e manchas em poltronas de cinema.", tempo:"15 min", preco:45, img:"midia/real/studio-escritorio.png" },
-  { id:"limp-persiana", top:false, imp:false, cat:"Tapetes e Carpetes", nome:"Limpeza de Persiana (por m²)", desc:"Higienização técnica de persianas verticais, horizontais, rolô ou romana.", tempo:"40 min", preco:69, img:"midia/real/studio-tapete.png" },
-  { id:"limp-cortina", top:false, imp:false, cat:"Tapetes e Carpetes", nome:"Limpeza de Cortina (por m²)", desc:"Higienização e revitalização de cortinas de tecido, voil ou blackout.", tempo:"50 min", preco:79, img:"midia/real/studio-tapete.png" },
-  { id:"imp-teatro", top:false, imp:true, cat:"Impermeabilização", nome:"Impermeabilização de Poltrona de Teatro (unid.)", desc:"Proteção contra líquidos e manchas para assentos de teatro e auditório.", tempo:"15 min", preco:59, img:"midia/real/studio-escritorio.png" },
-  { id:"imp-cinema", top:false, imp:true, cat:"Impermeabilização", nome:"Impermeabilização de Poltrona de Cinema (unid.)", desc:"Blindagem hidrorepelente contra derramamentos de bebidas em salas de cinema.", tempo:"15 min", preco:59, img:"midia/real/studio-escritorio.png" },
-  { id:"imp-persiana", top:false, imp:true, cat:"Impermeabilização", nome:"Impermeabilização de Persiana (por m²)", desc:"Proteção repelente contra umidade e poeira para persianas em tecido.", tempo:"30 min", preco:89, img:"midia/real/studio-tapete.png" },
-  { id:"imp-cortina", top:false, imp:true, cat:"Impermeabilização", nome:"Impermeabilização de Cortina (por m²)", desc:"Blindagem contra manchas e umidade sem alterar o caimento do tecido.", tempo:"40 min", preco:99, img:"midia/real/studio-tapete.png" },
-  { id:"limp-sofa", top:true, imp:false, cat:"Sofás e Estofados", nome:"Limpeza de Sofá Retrátil 2 Módulos", desc:"Higienização profunda por extração em toda a estrutura, encosto e almofadas.", tempo:"1h 30min", preco:249.90, img:"midia/real/studio-sofa-retratil.jpg" },
-  { id:"imp-sofa", top:true, imp:true, cat:"Impermeabilização", nome:"Impermeabilização de Sofá", desc:"Blindagem hidrorepelente contra líquidos e manchas sem alterar o toque.", tempo:"1h", preco:449, img:"midia/real/studio-sofa.png" },
-  { id:"limp-tapete", top:true, imp:false, cat:"Tapetes e Carpetes", nome:"Limpeza de Tapete", desc:"Limpeza técnica de tapetes de fibras naturais, sintéticas ou pelo alto.", tempo:"45 min", preco:189, img:"midia/real/studio-tapete.png" },
-  { id:"limp-poltrona", top:true, imp:false, cat:"Cadeiras e Poltronas", nome:"Limpeza de Poltrona", desc:"Poltronas fixas, decorativas ou reclináveis (valor por unidade).", tempo:"40 min", preco:149, img:"midia/real/studio-poltrona-reclinavel.jpg" },
-  { id:"limp-cadeira", top:true, imp:false, cat:"Cadeiras e Poltronas", nome:"Limpeza de Cadeira", desc:"Assento e encosto de cadeiras de jantar ou escritório (por unidade).", tempo:"20 min", preco:50, img:"midia/real/studio-cadeira.jpg" },
-  { id:"imp-cadeira", top:true, imp:true, cat:"Impermeabilização", nome:"Impermeabilização de Cadeira", desc:"Proteção contra derramamentos em cadeiras estofadas (por unidade).", tempo:"15 min", preco:65, img:"midia/real/studio-cadeira.jpg" },
-  { id:"limp-colchao", top:true, imp:false, cat:"Colchões e Cama", nome:"Limpeza de Colchão", desc:"Extração e sanitização frente e verso eliminando ácaros e manchas.", tempo:"1h", preco:249, img:"midia/real/studio-colchao.png" },
-  { id:"limp-ar", top:true, imp:false, cat:"Itens Especiais", nome:"Limpeza de Ar Condicionado", desc:"Higienização técnica de filtros, serpentina e bandeja.", tempo:"1h", preco:179, img:"midia/real/studio-ar.png" },
-  { id:"limp-auto", top:true, imp:false, cat:"Automotivo e Frota", nome:"Limpeza de Automóvel", desc:"Higienização profunda de bancos e interior de veículos.", tempo:"2h 30min", preco:299, img:"midia/real/carro.jpg" },
-  { id:"limp-prot", imp:false, cat:"Colchões e Cama", nome:"Limpeza de Protetor Acolchoado", desc:"Higienização e sanitização antiácaro de protetor acolchoado.", tempo:"35 min", preco:89, img:"midia/real/studio-colchao.png" },
-  { id:"limp-embarc", imp:false, cat:"Automotivo e Frota", nome:"Limpeza de Embarcação", desc:"Estofados náuticos, lanchas e cabines.", tempo:"3h", preco:590, img:"midia/real/lancha.jpg" },
-  { id:"limp-aero", imp:false, cat:"Automotivo e Frota", nome:"Limpeza de Aeronave", desc:"Higienização técnica de poltronas e carpetes executivos.", tempo:"3h", preco:890, img:"midia/real/aviao.jpg" },
-  { id:"limp-van", imp:false, cat:"Automotivo e Frota", nome:"Limpeza de Van", desc:"Higienização completa de bancos e interior de vans.", tempo:"3h", preco:449, img:"midia/real/van.jpg" },
-  { id:"limp-box", imp:false, cat:"Colchões e Cama", nome:"Limpeza de Box", desc:"Higienização externa de base box solteiro, casal ou queen.", tempo:"40 min", preco:139, img:"midia/real/studio-colchao.png" },
-  { id:"limp-cabec", imp:false, cat:"Colchões e Cama", nome:"Limpeza de Cabeceira", desc:"Limpeza profunda de cabeceiras estofadas.", tempo:"50 min", preco:169, img:"midia/real/studio-colchao.png" },
-  { id:"limp-long", imp:false, cat:"Cadeiras e Poltronas", nome:"Limpeza de Longarina", desc:"Assentos corporativos ou de recepção.", tempo:"1h", preco:149, img:"midia/real/studio-escritorio.png" },
-  { id:"limp-espuma", imp:false, cat:"Itens Especiais", nome:"Limpeza de Espuma Acústica", desc:"Higienização cuidadosa de painéis acústicos.", tempo:"1h 30min", preco:249, img:"midia/real/studio-tapete.png" },
-  { id:"limp-recam", imp:false, cat:"Sofás e Estofados", nome:"Limpeza de Récamier", desc:"Limpeza profunda de récamier ou calçadeira estofada.", tempo:"40 min", preco:149, img:"midia/real/studio-poltrona.png" },
-  { id:"limp-canto", imp:false, cat:"Sofás e Estofados", nome:"Limpeza de Canto Alemão", desc:"Higienização completa de assentos e encostos sob medida.", tempo:"1h 30min", preco:259, img:"midia/real/studio-sofa.png" },
-  { id:"limp-fant", imp:false, cat:"Itens Especiais", nome:"Limpeza de Fantasia Estofada", desc:"Higienização e sanitização de fantasias e mascotes.", tempo:"1h", preco:159, img:"midia/real/pet.jpg" },
-  { id:"limp-parede", imp:false, cat:"Tapetes e Carpetes", nome:"Limpeza de Parede ou Teto Acarpetado", desc:"Extração técnica para revestimentos acarpetados.", tempo:"2h", preco:349, img:"midia/real/studio-tapete.png" },
-  { id:"limp-trav", imp:false, cat:"Colchões e Cama", nome:"Limpeza de Travesseiro", desc:"Sanitização profunda e eliminação de ácaros.", tempo:"25 min", preco:45, img:"midia/real/studio-colchao.png" },
-  { id:"limp-banq", imp:false, cat:"Cadeiras e Poltronas", nome:"Limpeza de Banqueta", desc:"Higienização de banquetas estofadas.", tempo:"20 min", preco:45, img:"midia/real/studio-cadeira.jpg" },
-  { id:"limp-chaise", imp:false, cat:"Cadeiras e Poltronas", nome:"Limpeza de Chaise Longue", desc:"Higienização completa de chaise estofada.", tempo:"50 min", preco:179, img:"midia/real/studio-poltrona-reclinavel.jpg" },
-  { id:"limp-onib", imp:false, cat:"Automotivo e Frota", nome:"Limpeza de Ônibus", desc:"Higienização profissional de poltronas de frota.", tempo:"4h", preco:790, img:"midia/real/van.jpg" },
-  { id:"limp-futt", imp:false, cat:"Sofás e Estofados", nome:"Limpeza de Futton", desc:"Higienização completa de futton ou almofadão.", tempo:"45 min", preco:139, img:"midia/real/studio-poltrona.png" },
-  { id:"limp-igreja", imp:false, cat:"Cadeiras e Poltronas", nome:"Limpeza de Banco de Igreja", desc:"Higienização de bancos estofados por peça.", tempo:"45 min", preco:129, img:"midia/real/studio-escritorio.png" },
-  { id:"limp-moises", imp:false, cat:"Itens Especiais", nome:"Limpeza de Moisés", desc:"Sanitização hipoalergênica segura para moisés.", tempo:"40 min", preco:119, img:"midia/real/bebe.jpg" },
-  { id:"limp-diva", imp:false, cat:"Sofás e Estofados", nome:"Limpeza de Divã", desc:"Higienização profunda de divã estofado.", tempo:"50 min", preco:189, img:"midia/real/studio-poltrona.png" },
-  { id:"limp-namor", imp:false, cat:"Sofás e Estofados", nome:"Limpeza de Namoradeira", desc:"Higienização profunda de namoradeira estofada.", tempo:"50 min", preco:189, img:"midia/real/studio-sofa.png" },
-  { id:"limp-pet", imp:false, cat:"Itens Especiais", nome:"Limpeza de Cama para Pet", desc:"Higienização e eliminação de odores e ácaros.", tempo:"30 min", preco:69, img:"midia/real/studio-poltrona.png" },
-  { id:"limp-pillow", imp:false, cat:"Colchões e Cama", nome:"Limpeza de Pillow Top", desc:"Extração profunda e sanitização de pillow top.", tempo:"45 min", preco:149, img:"midia/real/studio-colchao.png" },
-  { id:"limp-puff", imp:false, cat:"Sofás e Estofados", nome:"Limpeza de Puff", desc:"Puff decorativo pequeno, médio ou baú.", tempo:"30 min", preco:79, img:"midia/real/studio-poltrona.png" },
-  { id:"limp-carp", imp:false, cat:"Tapetes e Carpetes", nome:"Limpeza de Carpete", desc:"Extração profunda para carpetes residenciais ou comerciais.", tempo:"1h 30min", preco:289, img:"midia/real/studio-tapete.png" },
-  { id:"limp-carr", imp:false, cat:"Itens Especiais", nome:"Limpeza de Carrinho de Bebê", desc:"Sanitização hipoalergênica completa de carrinho de bebê.", tempo:"45 min", preco:129, img:"midia/real/bebe.jpg" },
-  { id:"limp-almof", imp:false, cat:"Sofás e Estofados", nome:"Limpeza de Almofada", desc:"Higienização por unidade de almofada.", tempo:"15 min", preco:35, img:"midia/real/studio-colchao.png" },
-  { id:"limp-bebe", imp:false, cat:"Itens Especiais", nome:"Limpeza de Bebê Conforto", desc:"Sanitização segura para bebê conforto.", tempo:"40 min", preco:109, img:"midia/real/bebe.jpg" },
-  { id:"imp-polt", imp:true, cat:"Impermeabilização", nome:"Impermeabilização de Poltrona", desc:"Blindagem contra líquidos para poltronas.", tempo:"40 min", preco:229, img:"midia/real/studio-poltrona-reclinavel.jpg" },
-  { id:"imp-aero", imp:true, cat:"Impermeabilização", nome:"Impermeabilização de Aeronave", desc:"Proteção técnica certificada para aeronaves.", tempo:"2h", preco:1290, img:"midia/real/aviao.jpg" },
-  { id:"imp-almof", imp:true, cat:"Impermeabilização", nome:"Impermeabilização de Almofada", desc:"Proteção hidrorepelente por unidade.", tempo:"15 min", preco:49, img:"midia/real/studio-colchao.png" },
-  { id:"imp-auto", imp:true, cat:"Impermeabilização", nome:"Impermeabilização de Automóvel", desc:"Proteção dos bancos do veículo contra líquidos.", tempo:"1h 30min", preco:389, img:"midia/real/carro.jpg" },
-  { id:"imp-canto", imp:true, cat:"Impermeabilização", nome:"Impermeabilização de Canto Alemão", desc:"Blindagem completa para canto alemão.", tempo:"1h", preco:369, img:"midia/real/studio-sofa.png" },
-  { id:"imp-pet", imp:true, cat:"Impermeabilização", nome:"Impermeabilização de Cama para Pet", desc:"Proteção repelente contra líquidos.", tempo:"25 min", preco:99, img:"midia/real/studio-poltrona.png" },
-  { id:"imp-igreja", imp:true, cat:"Impermeabilização", nome:"Impermeabilização de Banco de Igreja", desc:"Blindagem contra manchas por banco.", tempo:"30 min", preco:189, img:"midia/real/studio-escritorio.png" },
-  { id:"imp-cabec", imp:true, cat:"Impermeabilização", nome:"Impermeabilização de Cabeceira", desc:"Proteção para cabeceiras estofadas.", tempo:"40 min", preco:239, img:"midia/real/studio-colchao.png" },
-  { id:"imp-banq", imp:true, cat:"Impermeabilização", nome:"Impermeabilização de Banqueta", desc:"Proteção para banquetas estofadas.", tempo:"15 min", preco:65, img:"midia/real/studio-cadeira.jpg" },
-  { id:"imp-box", imp:true, cat:"Impermeabilização", nome:"Impermeabilização de Box", desc:"Proteção lateral para base box.", tempo:"30 min", preco:199, img:"midia/real/studio-colchao.png" },
-  { id:"imp-colchao", imp:true, cat:"Impermeabilização", nome:"Impermeabilização de Colchão", desc:"Proteção hidrorepelente para colchões.", tempo:"1h", preco:319, img:"midia/real/studio-colchao.png" },
-  { id:"imp-embarc", imp:true, cat:"Impermeabilização", nome:"Impermeabilização de Embarcação", desc:"Proteção náutica contra umidade e manchas.", tempo:"2h", preco:790, img:"midia/real/lancha.jpg" },
-  { id:"imp-futt", imp:true, cat:"Impermeabilização", nome:"Impermeabilização de Futton", desc:"Proteção contra líquidos para futton.", tempo:"35 min", preco:199, img:"midia/real/studio-poltrona.png" },
-  { id:"imp-long", imp:true, cat:"Impermeabilização", nome:"Impermeabilização de Longarina", desc:"Proteção para longarinas corporativas.", tempo:"45 min", preco:219, img:"midia/real/studio-escritorio.png" },
-  { id:"imp-diva", imp:true, cat:"Impermeabilização", nome:"Impermeabilização de Divã", desc:"Proteção hidrorepelente para divã.", tempo:"40 min", preco:269, img:"midia/real/studio-poltrona.png" },
-  { id:"imp-espuma", imp:true, cat:"Impermeabilização", nome:"Impermeabilização de Espuma Acústica", desc:"Proteção repelente para painéis acústicos.", tempo:"1h", preco:329, img:"midia/real/studio-tapete.png" },
-  { id:"imp-fant", imp:true, cat:"Impermeabilização", nome:"Impermeabilização de Fantasia Estofada", desc:"Proteção contra suor e líquidos.", tempo:"40 min", preco:219, img:"midia/real/pet.jpg" },
-  { id:"imp-chaise", imp:true, cat:"Impermeabilização", nome:"Impermeabilização de Chaise Longue", desc:"Proteção contra manchas para chaise.", tempo:"40 min", preco:249, img:"midia/real/studio-poltrona-reclinavel.jpg" },
-  { id:"imp-moises", imp:true, cat:"Impermeabilização", nome:"Impermeabilização de Moisés", desc:"Proteção atóxica contra líquidos.", tempo:"30 min", preco:169, img:"midia/real/bebe.jpg" },
-  { id:"imp-pillow", imp:true, cat:"Impermeabilização", nome:"Impermeabilização de Pillow Top", desc:"Proteção hidrorepelente para pillow top.", tempo:"35 min", preco:209, img:"midia/real/studio-colchao.png" },
-  { id:"imp-puff", imp:true, cat:"Impermeabilização", nome:"Impermeabilização de Puff", desc:"Proteção contra líquidos para puff.", tempo:"25 min", preco:119, img:"midia/real/studio-poltrona.png" },
-  { id:"imp-van", imp:true, cat:"Impermeabilização", nome:"Impermeabilização de Van", desc:"Proteção dos bancos de vans.", tempo:"2h", preco:590, img:"midia/real/van.jpg" },
-  { id:"imp-recam", imp:true, cat:"Impermeabilização", nome:"Impermeabilização de Récamier", desc:"Proteção hidrorepelente para récamier.", tempo:"35 min", preco:219, img:"midia/real/studio-poltrona.png" },
-  { id:"imp-prot", imp:true, cat:"Impermeabilização", nome:"Impermeabilização de Protetor Acolchoado", desc:"Proteção repelente para protetor acolchoado.", tempo:"30 min", preco:129, img:"midia/real/studio-colchao.png" },
-  { id:"imp-parede", imp:true, cat:"Impermeabilização", nome:"Impermeabilização de Parede ou Teto Acarpetado", desc:"Proteção para revestimentos acarpetados.", tempo:"1h 30min", preco:459, img:"midia/real/studio-tapete.png" },
-  { id:"imp-namor", imp:true, cat:"Impermeabilização", nome:"Impermeabilização de Namoradeira", desc:"Proteção hidrorepelente para namoradeira.", tempo:"40 min", preco:269, img:"midia/real/studio-sofa.png" },
-  { id:"imp-onib", imp:true, cat:"Impermeabilização", nome:"Impermeabilização de Ônibus", desc:"Proteção completa de poltronas de ônibus.", tempo:"3h", preco:1190, img:"midia/real/van.jpg" }
+  // PRINCIPAIS EM DESTAQUE
+  { id:"limp-sofa", tipoCfg:"sofa", top:true, imp:false, cat:"Sofás e Estofados", nome:"Limpeza de Sofá Retrátil", desc:"Tecnologia de ponta e extração a vácuo para remover sujeiras, ácaros e odores sem danificar o tecido. Resultado: estofado limpo, renovado e seco em poucas horas.", tempo:"1h 30min", preco:338.60, img:"midia/real/studio-sofa-retratil.jpg" },
+  { id:"limp-colchao", tipoCfg:"colchao", top:true, imp:false, cat:"Colchões e Cama", nome:"Limpeza de Colchão (Solteiro, Padrão, Queen e King)", desc:"Extração profunda e sanitização frente e verso eliminando ácaros, fungos e manchas.", tempo:"1h", preco:249.00, img:"midia/real/studio-colchao.png" },
+  { id:"limp-cadeira", tipoCfg:"cadeira", top:true, imp:false, cat:"Cadeiras e Poltronas", nome:"Limpeza de Cadeira Estofada", desc:"Higienização completa de cadeiras estofadas (opção Assento e Encosto ou Só Assento).", tempo:"20 min", preco:55.00, img:"midia/real/studio-cadeira.jpg" },
+
+  // DEMAIS SERVIÇOS DO CATÁLOGO
+  { id:"limp-poltrona", tipoCfg:"padrao", top:true, imp:false, cat:"Cadeiras e Poltronas", nome:"Limpeza de Poltrona", desc:"Poltronas fixas, decorativas ou reclináveis (valor por unidade).", tempo:"40 min", preco:169.00, img:"midia/real/studio-poltrona-reclinavel.jpg" },
+  { id:"limp-tapete", tipoCfg:"padrao", top:true, imp:false, cat:"Tapetes e Carpetes", nome:"Limpeza de Tapete", desc:"Limpeza técnica de tapetes de fibras naturais, sintéticas ou pelo alto.", tempo:"45 min", preco:199.00, img:"midia/real/studio-tapete.png" },
+  { id:"limp-ar", tipoCfg:"padrao", top:true, imp:false, cat:"Itens Especiais", nome:"Limpeza de Ar Condicionado", desc:"Higienização técnica de filtros, serpentina e bandeja.", tempo:"1h", preco:189.00, img:"midia/real/studio-ar.png" },
+  { id:"limp-auto", tipoCfg:"padrao", top:true, imp:false, cat:"Automotivo e Frota", nome:"Limpeza de Automóvel", desc:"Higienização profunda de bancos e interior de veículos.", tempo:"2h 30min", preco:319.00, img:"midia/real/carro.jpg" },
+  { id:"corp-esc", tipoCfg:"padrao", top:true, imp:false, cat:"Corporativo", nome:"Higienização Corporativa (Escritório / CNPJ)", desc:"Cadeiras ergonômicas, poltronas de recepção e estofados empresariais.", tempo:"2h", preco:299.00, img:"midia/real/studio-escritorio.png" },
+  { id:"limp-teatro", tipoCfg:"padrao", top:false, imp:false, cat:"Corporativo", nome:"Limpeza de Poltronas de Teatro (por assento)", desc:"Higienização profunda de poltronas estofadas de teatro e auditório.", tempo:"15 min", preco:49.00, img:"midia/real/studio-escritorio.png" },
+  { id:"limp-cinema", tipoCfg:"padrao", top:false, imp:false, cat:"Corporativo", nome:"Limpeza de Poltronas de Cinema (por assento)", desc:"Extração profunda e remoção de odores em salas de cinema.", tempo:"15 min", preco:49.00, img:"midia/real/studio-escritorio.png" },
+  { id:"limp-persiana", tipoCfg:"padrao", top:false, imp:false, cat:"Tapetes e Carpetes", nome:"Limpeza de Persiana (por m²)", desc:"Higienização técnica de persianas rolô, romana, vertical ou horizontal.", tempo:"40 min", preco:75.00, img:"midia/real/studio-tapete.png" },
+  { id:"limp-cortina", tipoCfg:"padrao", top:false, imp:false, cat:"Tapetes e Carpetes", nome:"Limpeza de Cortina (por m²)", desc:"Higienização e revitalização de cortinas de tecido, voil ou blackout.", tempo:"50 min", preco:85.00, img:"midia/real/studio-tapete.png" },
+  { id:"limp-box", tipoCfg:"padrao", top:false, imp:false, cat:"Colchões e Cama", nome:"Limpeza de Base Box", desc:"Higienização externa de base box solteiro, casal ou queen.", tempo:"40 min", preco:149.00, img:"midia/real/studio-colchao.png" },
+  { id:"limp-cabec", tipoCfg:"padrao", top:false, imp:false, cat:"Colchões e Cama", nome:"Limpeza de Cabeceira Estofada", desc:"Limpeza profunda de cabeceiras em tecido, linho ou suede.", tempo:"50 min", preco:179.00, img:"midia/real/studio-colchao.png" },
+  { id:"limp-canto", tipoCfg:"sofa", top:false, imp:false, cat:"Sofás e Estofados", nome:"Limpeza de Canto Alemão", desc:"Higienização completa de assentos e encostos sob medida.", tempo:"1h 30min", preco:279.00, img:"midia/real/studio-sofa.png" },
+  { id:"limp-recam", tipoCfg:"padrao", top:false, imp:false, cat:"Sofás e Estofados", nome:"Limpeza de Récamier / Divã", desc:"Limpeza profunda de récamier, divã ou calçadeira estofada.", tempo:"40 min", preco:159.00, img:"midia/real/studio-poltrona-reclinavel.jpg" },
+  { id:"limp-puff", tipoCfg:"padrao", top:false, imp:false, cat:"Sofás e Estofados", nome:"Limpeza de Puff", desc:"Puff decorativo pequeno, médio ou baú.", tempo:"30 min", preco:85.00, img:"midia/real/studio-poltrona.png" },
+  { id:"limp-bebe", tipoCfg:"padrao", top:false, imp:false, cat:"Itens Especiais", nome:"Limpeza de Bebê Conforto / Carrinho", desc:"Sanitização hipoalergênica segura para bebês.", tempo:"40 min", preco:119.00, img:"midia/real/bebe.jpg" }
 ];
 
 const norm = s => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const podeVerPreco = () => userLogado && (tipoConta === "Pessoa Física" ? !!dadosCep : !!empresa);
-const brl = v => (Math.round(v * FATORES[regiao] * 100) / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const formatBRL = v => (Math.round(v * 100) / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const brlRegiao = v => formatBRL(v * FATORES[regiao]);
 
 async function initAuth() {
   if (!window.supabase || !window.HERBO_CFG) return;
@@ -142,9 +99,9 @@ function atualizarBarraLocal() {
     tit.textContent = "📍 Pessoa Física — Informe seu CEP para liberar os valores da sua região:";
     inp.id = "cep-pf"; inp.placeholder = "00000-000"; inp.maxLength = 9; inp.value = dadosCep?.cep || "";
     btn.textContent = "Confirmar CEP"; btn.onclick = validarCepPF;
-    st.id = "cep-st"; if (dadosCep) st.textContent = "✓ " + dadosCep.end;
+    st.id = "cep-st"; if (dadosCep) st.textContent = "✓ " + dadosCep.end + (dadosCep.nobre ? " (Tabela São Paulo)" : " (Região ABC — 20% de desconto aplicado)");
   } else {
-    regiao = "padrao";
+    regiao = empresa?.abc ? "padrao" : "nobre";
     tit.textContent = "🏢 Empresas — Informe o CNPJ para liberar a contratação:";
     inp.id = "cnpj-inp"; inp.placeholder = "00.000.000/0000-00"; inp.maxLength = 18; inp.value = empresa?.cnpj || "";
     btn.textContent = "Consultar CNPJ"; btn.onclick = consultarCnpj;
@@ -162,11 +119,12 @@ window.validarCepPF = async () => {
     const r = await fetch(["https:/","viacep.com.br","ws",c,"json",""].join("/"));
     const d = await r.json();
     if (d.erro) { st.textContent = "CEP não encontrado."; return; }
-    const isNobre = norm(d.localidade) === "sao paulo" || BAIRROS_NOBRES.some(b => norm(d.bairro).includes(b));
+    const ehAbc = CIDADES_ABC.includes(norm(d.localidade));
+    const isNobre = !ehAbc;
     regiao = isNobre ? "nobre" : "padrao";
     dadosCep = { cep: c, end: d.logradouro + " - " + d.bairro + ", " + d.localidade + "/" + d.uf, nobre: isNobre };
     localStorage.setItem("herbo_cep_pf", JSON.stringify(dadosCep));
-    st.textContent = "✓ " + dadosCep.end;
+    st.textContent = "✓ " + dadosCep.end + (isNobre ? " (Tabela São Paulo)" : " (Região ABC — 20% de desconto aplicado)");
     if (userLogado && sb) await sb.from("perfis").update({ endereco: dadosCep.end, tipo_conta: "Pessoa Física" }).eq("id", userLogado.id);
     renderServicos();
   } catch (e) { st.textContent = "Erro ao consultar CEP."; }
@@ -183,8 +141,11 @@ window.consultarCnpj = async () => {
       const d = await r.json();
       const razao = d.razao_social || d.nome_fantasia || d.estabelecimento?.nome_fantasia;
       if (razao) {
+        const cidade = d.estabelecimento?.cidade?.nome || d.municipio || "";
+        const ehAbc = CIDADES_ABC.includes(norm(cidade));
+        regiao = ehAbc ? "padrao" : "nobre";
         const end = d.estabelecimento ? (d.estabelecimento.logradouro + ", " + d.estabelecimento.numero) : (d.logradouro + ", " + d.numero + " - " + d.municipio);
-        empresa = { cnpj: c, razao, end };
+        empresa = { cnpj: c, razao, end, abc: ehAbc };
         localStorage.setItem("herbo_empresa", JSON.stringify(empresa));
         st.textContent = "✓ " + razao + " | 📍 " + end;
         renderServicos();
@@ -228,14 +189,9 @@ function renderServicos() {
   });
 
   filtrados.forEach(s => {
-    const q = qtds[s.id] || 1;
-    const card = document.createElement("div"); card.className = "card"; card.style.position = "relative";
-    if (s.imp) {
-      const selo = document.createElement("span");
-      selo.style.cssText = "position:absolute;top:10px;right:10px;background:#dcf3e4;border:1px solid #b5dec4;border-radius:8px;padding:3px 7px;font-size:.8rem;font-weight:700;color:#147a43;";
-      selo.textContent = "🛡️";
-      card.appendChild(selo);
-    }
+    const card = document.createElement("div"); card.className = "card"; card.style.cursor = "pointer";
+    card.onclick = () => abrirDetalhesServico(s);
+
     const img = document.createElement("img"); img.src = s.img; img.alt = s.nome;
     const body = document.createElement("div"); body.className = "card-body";
     const tit = document.createElement("div"); tit.className = "card-title"; tit.textContent = s.nome + " ⭐ 5";
@@ -243,41 +199,288 @@ function renderServicos() {
     const tm = document.createElement("div"); tm.className = "card-time"; tm.textContent = "🕒 Duração estimada: " + s.tempo;
     body.append(tit, desc, tm);
 
-    if (!userLogado) {
-      const lock = document.createElement("div");
-      lock.style.cssText = "background:#f1f7f3;border:1px dashed #b9d6c4;border-radius:9px;padding:10px;text-align:center;font-size:.83rem;font-weight:700;color:#147a43;margin-bottom:10px;";
-      lock.textContent = "🔒 Faça login com Google para ver o valor";
-      const btn = document.createElement("button"); btn.className = "btn-green"; btn.style.width = "100%"; btn.textContent = "Entrar com Google"; btn.onclick = loginGoogle;
-      body.append(lock, btn);
-    } else if (!liberado) {
-      const warn = document.createElement("div");
-      warn.style.cssText = "background:#fff8eb;border:1px dashed #e6c68a;border-radius:9px;padding:10px;text-align:center;font-size:.83rem;font-weight:700;color:#8a5a00;";
-      warn.textContent = tipoConta === "Pessoa Física" ? "📍 Informe seu CEP acima para ver o valor" : "🏢 Consulte o CNPJ acima para ver o valor";
-      body.appendChild(warn);
-    } else {
-      const prow = document.createElement("div"); prow.className = "card-price-row";
-      const pr = document.createElement("span"); pr.className = "price"; pr.textContent = brl(s.preco);
-      const qbox = document.createElement("div"); qbox.className = "qty";
-      const bm = document.createElement("button"); bm.textContent = "-"; bm.onclick = () => { qtds[s.id] = Math.max(1, (qtds[s.id] || 1) - 1); sp.textContent = qtds[s.id]; };
-      const sp = document.createElement("span"); sp.textContent = q;
-      const bp = document.createElement("button"); bp.textContent = "+"; bp.onclick = () => { qtds[s.id] = (qtds[s.id] || 1) + 1; sp.textContent = qtds[s.id]; };
-      qbox.append(bm, sp, bp); prow.append(pr, qbox);
-      const add = document.createElement("button"); add.className = "btn-green"; add.style.width = "100%"; add.textContent = "+ Adicionar ao carrinho";
-      add.onclick = () => addCart(s.id);
-      body.append(prow, add);
-    }
+    const btnVer = document.createElement("button");
+    btnVer.className = "btn-green";
+    btnVer.style.width = "100%";
+    btnVer.textContent = liberado ? ("A partir de " + brlRegiao(s.preco) + " • Configurar →") : "Ver detalhes e valores →";
+    body.appendChild(btnVer);
+
     card.append(img, body);
     grid.appendChild(card);
   });
 }
 
-window.addCart = id => {
-  const s = SERVICOS.find(x => x.id === id), unit = Math.round(s.preco * FATORES[regiao] * 100) / 100, q = qtds[id] || 1;
-  const ex = carrinho.find(i => i.id === id && i.regiao === regiao);
-  if (ex) ex.qtd += q; else carrinho.push({ id: s.id, nome: s.nome, preco: unit, qtd: q, regiao });
-  localStorage.setItem("herbo_carrinho", JSON.stringify(carrinho));
-  document.getElementById("cart-count").textContent = carrinho.reduce((a, b) => a + b.qtd, 0);
-  abrirCarrinho();
+function garantirModal() {
+  let bg = document.getElementById("hc-modal-bg");
+  if (!bg) {
+    bg = document.createElement("div");
+    bg.id = "hc-modal-bg";
+    bg.style.cssText = "position:fixed;inset:0;background:rgba(15,28,21,.6);z-index:995;display:none;align-items:center;justify-content:center;padding:16px;overflow-y:auto;";
+    bg.onclick = e => { if (e.target === bg) bg.style.display = "none"; };
+    document.body.appendChild(bg);
+  }
+  return bg;
+}
+
+window.abrirDetalhesServico = (s) => {
+  const bg = garantirModal();
+  bg.textContent = "";
+  bg.style.display = "flex";
+
+  const box = document.createElement("div");
+  box.style.cssText = "background:#fff;border-radius:18px;max-width:860px;width:100%;max-height:90vh;overflow-y:auto;padding:24px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.25);";
+
+  const close = document.createElement("button");
+  close.textContent = "✕";
+  close.style.cssText = "position:sticky;top:0;float:right;background:#f1f7f3;border:none;border-radius:999px;width:34px;height:34px;font-weight:800;cursor:pointer;color:#147a43;";
+  close.onclick = () => { bg.style.display = "none"; };
+  box.appendChild(close);
+
+  const topGrid = document.createElement("div");
+  topGrid.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:start;";
+
+  const img = document.createElement("img");
+  img.src = s.img;
+  img.style.cssText = "width:100%;height:260px;object-fit:cover;border-radius:14px;background:#0b0b0b;";
+
+  const info = document.createElement("div");
+  const crumb = document.createElement("div");
+  crumb.style.cssText = "font-size:.8rem;color:#566a5f;margin-bottom:6px;";
+  crumb.textContent = "Início / " + s.cat + " / " + s.nome;
+
+  const h2 = document.createElement("h2");
+  h2.style.cssText = "font-size:1.45rem;color:#12261c;margin-bottom:6px;";
+  h2.textContent = s.nome + " ⭐ 5";
+
+  const pDesc = document.createElement("p");
+  pDesc.style.cssText = "font-size:.9rem;color:#566a5f;line-height:1.5;margin-bottom:14px;";
+  pDesc.textContent = s.desc + " Garantia de 7 dias: ou você ama o resultado, ou devolvemos seu dinheiro.";
+
+  const benTit = document.createElement("strong");
+  benTit.style.cssText = "display:block;font-size:.9rem;color:#12261c;margin-bottom:8px;";
+  benTit.textContent = "Benefícios inclusos neste serviço:";
+
+  const benList = document.createElement("div");
+  benList.style.cssText = "display:flex;flex-direction:column;gap:6px;font-size:.84rem;color:#2c4236;margin-bottom:18px;";
+  [
+    "✓ Pagamento em até 12x no crédito ou Pix",
+    "✓ Taxa de serviço gratuita",
+    "✓ Taxa de deslocamento gratuita",
+    "✓ Pós-venda online 24h",
+    "✓ 7 dias de garantia"
+  ].forEach(b => {
+    const item = document.createElement("div");
+    item.textContent = b;
+    benList.appendChild(item);
+  });
+
+  const btnAvancar = document.createElement("button");
+  btnAvancar.className = "btn-green";
+  btnAvancar.style.cssText = "width:100%;padding:13px;font-size:1rem;";
+  if (!userLogado) {
+    btnAvancar.textContent = "🔒 Entrar com Google para ver valores";
+    btnAvancar.onclick = () => { bg.style.display = "none"; loginGoogle(); };
+  } else if (!podeVerPreco()) {
+    btnAvancar.textContent = tipoConta === "Pessoa Física" ? "📍 Informe seu CEP no topo para ver valores" : "🏢 Consulte o CNPJ no topo para ver valores";
+    btnAvancar.onclick = () => { bg.style.display = "none"; window.scrollTo({ top: 0, behavior: "smooth" }); };
+  } else {
+    btnAvancar.textContent = "Ver valores e personalizar →";
+    btnAvancar.onclick = () => abrirConfiguradorServico(s);
+  }
+
+  info.append(crumb, h2, pDesc, benTit, benList, btnAvancar);
+  topGrid.append(img, info);
+  box.appendChild(topGrid);
+
+  const revTit = document.createElement("strong");
+  revTit.style.cssText = "display:block;margin-top:22px;margin-bottom:10px;font-size:.92rem;color:#12261c;";
+  revTit.textContent = "Quem já utilizou este serviço:";
+  const revRow = document.createElement("div");
+  revRow.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;";
+  AVALIACOES_EXEMPLO.forEach(av => {
+    const c = document.createElement("div");
+    c.style.cssText = "border:1px solid #e2ede6;border-radius:12px;padding:10px;background:#fafdfb;font-size:.8rem;";
+    const nm = document.createElement("strong"); nm.style.color = "#147a43"; nm.textContent = "👤 " + av.nome + " ⭐ 5";
+    const sub = document.createElement("div"); sub.style.cssText = "color:#566a5f;font-size:.75rem;margin:3px 0;"; sub.textContent = av.info;
+    const tx = document.createElement("div"); tx.style.color = "#2c4236"; tx.textContent = av.texto;
+    c.append(nm, sub, tx);
+    revRow.appendChild(c);
+  });
+  box.append(revTit, revRow);
+  bg.appendChild(box);
+};
+
+window.abrirConfiguradorServico = (s) => {
+  const bg = garantirModal();
+  bg.textContent = "";
+  bg.style.display = "flex";
+
+  const box = document.createElement("div");
+  box.style.cssText = "background:#fff;border-radius:18px;max-width:520px;width:100%;max-height:92vh;overflow-y:auto;padding:22px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.25);";
+
+  const topBar = document.createElement("div");
+  topBar.style.cssText = "display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e6efe9;padding-bottom:12px;margin-bottom:14px;";
+  const backBtn = document.createElement("button");
+  backBtn.textContent = "← Voltar";
+  backBtn.style.cssText = "background:none;border:none;color:#147a43;font-weight:700;cursor:pointer;font-size:.9rem;";
+  backBtn.onclick = () => abrirDetalhesServico(s);
+  const title = document.createElement("strong");
+  title.style.fontSize = "1.05rem";
+  title.textContent = s.nome;
+  const closeBtn = document.createElement("button");
+  closeBtn.textContent = "✕";
+  closeBtn.style.cssText = "background:#f1f7f3;border:none;border-radius:999px;width:30px;height:30px;font-weight:800;cursor:pointer;color:#147a43;";
+  closeBtn.onclick = () => { bg.style.display = "none"; };
+  topBar.append(backBtn, title, closeBtn);
+  box.appendChild(topBar);
+
+  const cfg = {
+    lugares: 2,
+    modelo: "Sofá Retrátil",
+    material: "Tecido",
+    colchaoTam: "Solteiro",
+    colchaoLados: "Frente e Verso",
+    cadeiraTipo: "Assento e Encosto",
+    frequencia: "Única vez",
+    tipoServico: "Limpeza",
+    limpezaPet: false,
+    qtd: 1
+  };
+
+  function criarGrupoPills(titulo, opcoes, getter, setter) {
+    const wrap = document.createElement("div");
+    wrap.style.marginBottom = "14px";
+    const lbl = document.createElement("strong");
+    lbl.style.cssText = "display:block;font-size:.88rem;color:#12261c;margin-bottom:8px;";
+    lbl.textContent = titulo;
+    const row = document.createElement("div");
+    row.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;";
+
+    function renderPills() {
+      row.textContent = "";
+      opcoes.forEach(op => {
+        const val = typeof op === "object" ? op.v : op;
+        const txt = typeof op === "object" ? op.l : op;
+        const ativo = getter() === val;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = txt;
+        b.style.cssText = ativo
+          ? "padding:7px 14px;border-radius:999px;border:1.5px solid #147a43;background:#147a43;color:#fff;font-weight:700;font-size:.82rem;cursor:pointer;"
+          : "padding:7px 14px;border-radius:999px;border:1.5px solid #d5e5dc;background:#fff;color:#2c4236;font-weight:600;font-size:.82rem;cursor:pointer;";
+        b.onclick = () => { setter(val); renderPills(); atualizarTotal(); };
+        row.appendChild(b);
+      });
+    }
+    renderPills();
+    wrap.append(lbl, row);
+    box.appendChild(wrap);
+  }
+
+  if (s.tipoCfg === "sofa") {
+    const listaLugares = Array.from({ length: 11 }, (_, idx) => idx + 2);
+    criarGrupoPills("Qual o número de pessoas sentadas? (aprox. 60 cm por lugar)", listaLugares, () => cfg.lugares, v => cfg.lugares = v);
+    criarGrupoPills("Qual o modelo?", ["Sofá Retrátil", "Sofá Comum", "Sofá de Canto", "Sofá com Chaise", "Sofá-Cama"], () => cfg.modelo, v => cfg.modelo = v);
+    criarGrupoPills("Qual o material?", ["Tecido", "Couro"], () => cfg.material, v => cfg.material = v);
+  } else if (s.tipoCfg === "colchao") {
+    criarGrupoPills("Qual o tamanho do colchão?", ["Solteiro", "Padrão (Casal)", "Queen", "King"], () => cfg.colchaoTam, v => cfg.colchaoTam = v);
+    criarGrupoPills("Quais lados higienizar?", ["Frente e Verso", "Apenas um lado"], () => cfg.colchaoLados, v => cfg.colchaoLados = v);
+  } else if (s.tipoCfg === "cadeira") {
+    criarGrupoPills("Qual o estofamento da cadeira?", ["Assento e Encosto", "Só Assento"], () => cfg.cadeiraTipo, v => cfg.cadeiraTipo = v);
+    criarGrupoPills("Qual o material?", ["Tecido", "Couro / Courino"], () => cfg.material, v => cfg.material = v);
+  }
+
+  criarGrupoPills("Você quer realizar o serviço com qual frequência?", ["Única vez", "Semestral (-15%)", "Anual (-10%)"], () => cfg.frequencia, v => cfg.frequencia = v);
+
+  const infoFreq = document.createElement("div");
+  infoFreq.style.cssText = "background:#f2faf5;border:1px solid #cde5d6;border-radius:12px;padding:10px 12px;font-size:.8rem;color:#1e4631;margin-bottom:14px;line-height:1.45;";
+  infoFreq.textContent = "✓ Semestral: 15% de desconto agora, 17,5% na 1ª renovação e 20% na 2ª renovação. Cancelamento gratuito até 24h antes.";
+  box.appendChild(infoFreq);
+
+  criarGrupoPills("Quais serviços você quer realizar?", ["Limpeza", "Impermeabilização", "Limpeza e Impermeabilização"], () => cfg.tipoServico, v => cfg.tipoServico = v);
+
+  const petRow = document.createElement("label");
+  petRow.style.cssText = "display:flex;align-items:center;justify-content:space-between;border:1px solid #dcebe2;border-radius:12px;padding:10px 12px;margin-bottom:16px;cursor:pointer;font-size:.86rem;font-weight:700;color:#12261c;";
+  const petTxt = document.createElement("span");
+  petTxt.textContent = "🐾 Adicional Limpeza Pet (remoção profunda de pelos e odores)";
+  const petChk = document.createElement("input");
+  petChk.type = "checkbox";
+  petChk.onchange = e => { cfg.limpezaPet = e.target.checked; atualizarTotal(); };
+  petRow.append(petTxt, petChk);
+  box.appendChild(petRow);
+
+  const foot = document.createElement("div");
+  foot.style.cssText = "display:flex;gap:12px;align-items:center;border-top:1px solid #e6efe9;padding-top:14px;";
+
+  const qBox = document.createElement("div");
+  qBox.className = "qty";
+  const bMenos = document.createElement("button"); bMenos.textContent = "-";
+  const spQtd = document.createElement("span"); spQtd.textContent = "1";
+  const bMais = document.createElement("button"); bMais.textContent = "+";
+  bMenos.onclick = () => { cfg.qtd = Math.max(1, cfg.qtd - 1); spQtd.textContent = cfg.qtd; atualizarTotal(); };
+  bMais.onclick = () => { cfg.qtd += 1; spQtd.textContent = cfg.qtd; atualizarTotal(); };
+  qBox.append(bMenos, spQtd, bMais);
+
+  const btnAdd = document.createElement("button");
+  btnAdd.className = "btn-green";
+  btnAdd.style.cssText = "flex:1;padding:13px;font-size:.98rem;";
+
+  function calcularPrecoUnitarioSP() {
+    let base = s.preco;
+
+    if (s.tipoCfg === "sofa") {
+      base = 338.60 + (cfg.lugares - 2) * 65.00;
+      if (cfg.modelo === "Sofá Comum") base -= 30.00;
+      if (cfg.modelo === "Sofá de Canto") base += 60.00;
+      if (cfg.modelo === "Sofá com Chaise") base += 45.00;
+      if (cfg.modelo === "Sofá-Cama") base += 40.00;
+      if (cfg.material === "Couro") base += 40.00;
+    } else if (s.tipoCfg === "colchao") {
+      const tabelaColchao = { "Solteiro": 199.00, "Padrão (Casal)": 249.00, "Queen": 299.00, "King": 349.00 };
+      base = tabelaColchao[cfg.colchaoTam] || 249.00;
+      if (cfg.colchaoLados === "Apenas um lado") base = base * 0.75;
+    } else if (s.tipoCfg === "cadeira") {
+      base = cfg.cadeiraTipo === "Só Assento" ? 39.00 : 55.00;
+      if (cfg.material === "Couro / Courino") base += 10.00;
+    }
+
+    if (cfg.tipoServico === "Impermeabilização") base = base * 1.45;
+    else if (cfg.tipoServico === "Limpeza e Impermeabilização") base = base * 2.15;
+
+    if (cfg.limpezaPet) base += 39.90;
+
+    if (cfg.frequencia === "Semestral (-15%)") base = base * 0.85;
+    else if (cfg.frequencia === "Anual (-10%)") base = base * 0.90;
+
+    return base;
+  }
+
+  function atualizarTotal() {
+    const unitFinal = Math.round(calcularPrecoUnitarioSP() * FATORES[regiao] * 100) / 100;
+    const totalFinal = unitFinal * cfg.qtd;
+    btnAdd.textContent = "Adicionar • " + formatBRL(totalFinal);
+  }
+
+  btnAdd.onclick = () => {
+    const unitFinal = Math.round(calcularPrecoUnitarioSP() * FATORES[regiao] * 100) / 100;
+    let detalhes = new Array(cfg.tipoServico, cfg.frequencia);
+    if (s.tipoCfg === "sofa") detalhes.unshift(cfg.lugares + " lugares", cfg.modelo, cfg.material);
+    if (s.tipoCfg === "colchao") detalhes.unshift(cfg.colchaoTam, cfg.colchaoLados);
+    if (s.tipoCfg === "cadeira") detalhes.unshift(cfg.cadeiraTipo, cfg.material);
+    if (cfg.limpezaPet) detalhes.push("+ Limpeza Pet");
+
+    const nomeCompleto = s.nome + " (" + detalhes.join(" • ") + ")";
+    carrinho.push({ id: s.id + "-" + Date.now(), nome: nomeCompleto, preco: unitFinal, qtd: cfg.qtd, regiao });
+    localStorage.setItem("herbo_carrinho", JSON.stringify(carrinho));
+    document.getElementById("cart-count").textContent = carrinho.reduce((a, b) => a + b.qtd, 0);
+    bg.style.display = "none";
+    abrirCarrinho();
+  };
+
+  atualizarTotal();
+  foot.append(qBox, btnAdd);
+  box.appendChild(foot);
+  bg.appendChild(box);
 };
 
 window.abrirCarrinho = async () => {
@@ -289,20 +492,20 @@ window.abrirCarrinho = async () => {
   } else {
     carrinho.forEach((it, i) => {
       tot += it.preco * it.qtd;
-      const row = document.createElement("div"); row.style.cssText = "border:1px solid #e2ede6;border-radius:10px;padding:10px;display:flex;justify-content:space-between;align-items:center;";
-      const info = document.createElement("div"); info.textContent = it.qtd + "x " + it.nome + " — " + (liberado ? (it.preco * it.qtd).toLocaleString("pt-BR",{style:"currency",currency:"BRL"}) : "🔒 Oculto");
-      const rm = document.createElement("button"); rm.textContent = "Remover"; rm.style.cssText = "background:none;border:none;color:#c0392b;font-weight:700;cursor:pointer;";
+      const row = document.createElement("div"); row.style.cssText = "border:1px solid #e2ede6;border-radius:10px;padding:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;";
+      const info = document.createElement("div"); info.style.fontSize = ".85rem"; info.textContent = it.qtd + "x " + it.nome + " — " + (liberado ? formatBRL(it.preco * it.qtd) : "🔒 Oculto");
+      const rm = document.createElement("button"); rm.textContent = "Remover"; rm.style.cssText = "background:none;border:none;color:#c0392b;font-weight:700;cursor:pointer;flex-shrink:0;";
       rm.onclick = () => { carrinho.splice(i, 1); localStorage.setItem("herbo_carrinho", JSON.stringify(carrinho)); document.getElementById("cart-count").textContent = carrinho.reduce((a, b) => a + b.qtd, 0); abrirCarrinho(); };
       row.append(info, rm); list.appendChild(row);
     });
 
     if (liberado) {
-      const amanha = new Date(Date.now() + 86400000).toISOString().split("T")[0];
+      const amanha = new Date(Date.now() + 86400000).toISOString().split("T").shift();
       const agBox = document.createElement("div"); agBox.style.cssText = "background:#f4faf6;border:1px solid #cbe0d3;border-radius:12px;padding:12px;margin-top:8px;";
       const agTit = document.createElement("strong"); agTit.style.cssText = "color:#147a43;font-size:.88rem;display:block;margin-bottom:8px;"; agTit.textContent = "📅 Escolha Data e Horário (Seg a Dom • Comercial e Noturno):";
       const dtInp = document.createElement("input"); dtInp.type = "date"; dtInp.id = "ag-data"; dtInp.className = "cnpj-inp"; dtInp.style.cssText = "width:100%;margin-bottom:8px;"; dtInp.min = amanha; dtInp.value = amanha; dtInp.onchange = carregarHorariosLivres;
       const hrSel = document.createElement("select"); hrSel.id = "ag-hora"; hrSel.className = "cnpj-inp"; hrSel.style.cssText = "width:100%;margin-bottom:8px;";
-            const nmInp = document.createElement("input"); nmInp.type = "text"; nmInp.id = "ag-nome"; nmInp.className = "cnpj-inp"; nmInp.style.cssText = "width:100%;margin-bottom:8px;"; nmInp.placeholder = "👤 Nome Completo do Responsável (Obrigatório)"; nmInp.required = true;
+      const nmInp = document.createElement("input"); nmInp.type = "text"; nmInp.id = "ag-nome"; nmInp.className = "cnpj-inp"; nmInp.style.cssText = "width:100%;margin-bottom:8px;"; nmInp.placeholder = "👤 Nome Completo do Responsável (Obrigatório)"; nmInp.required = true;
       nmInp.value = tipoConta === "Pessoa Física" ? (userLogado?.user_metadata?.full_name || "") : "";
       const cpInp = document.createElement("input"); cpInp.type = "text"; cpInp.id = "ag-comp"; cpInp.className = "cnpj-inp"; cpInp.style.cssText = "width:100%;margin-bottom:8px;"; cpInp.placeholder = "🏠 Número / Bloco / Apartamento";
       const waInp = document.createElement("input"); waInp.type = "tel"; waInp.id = "ag-whats"; waInp.className = "cnpj-inp"; waInp.style.width = "100%"; waInp.placeholder = "📱 WhatsApp com DDD (Obrigatório)"; waInp.maxLength = 15; waInp.required = true;
@@ -318,7 +521,7 @@ window.abrirCarrinho = async () => {
     }
   }
 
-  document.getElementById("cart-total").textContent = liberado ? tot.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}) : "🔒 Oculto";
+  document.getElementById("cart-total").textContent = liberado ? formatBRL(tot) : "🔒 Oculto";
   const act = document.getElementById("cart-action"); act.textContent = "";
   if (carrinho.length > 0) {
     const go = document.createElement("button"); go.className = "btn-green"; go.style.cssText = "width:100%;padding:12px;";
@@ -357,14 +560,8 @@ window.finalizarPedidoAsaas = async (total) => {
   const whatsFmt = document.getElementById("ag-whats")?.value || "";
 
   if (!dt || !hr) return alert("Selecione a data e o horário desejado.");
-  if (nomeResp.length < 3) {
-    document.getElementById("ag-nome")?.focus();
-    return alert("Por favor, informe o seu Nome Completo antes de concluir.");
-  }
-  if (whatsRaw.length < 10) {
-    document.getElementById("ag-whats")?.focus();
-    return alert("Por favor, informe um número de WhatsApp válido com DDD before de concluir.");
-  }
+  if (nomeResp.length < 3) { document.getElementById("ag-nome")?.focus(); return alert("Por favor, informe o seu Nome Completo antes de concluir."); }
+  if (whatsRaw.length < 10) { document.getElementById("ag-whats")?.focus(); return alert("Por favor, informe um número de WhatsApp válido com DDD antes de concluir."); }
 
   const endFinal = (tipoConta === "Pessoa Física" ? dadosCep.end : empresa.end) + (comp ? " • " + comp : "") + " | WhatsApp: " + whatsFmt;
   const nomeFinal = tipoConta === "Pessoa Física" ? nomeResp : empresa.razao + " (Resp: " + nomeResp + ")";
@@ -381,7 +578,7 @@ window.finalizarPedidoAsaas = async (total) => {
     cliente_documento: docFinal,
     cliente_endereco: endFinal,
     itens: carrinho,
-    valor_total: total,
+    valor_total: Math.round(total * 100) / 100,
     data_agendada: dt,
     horario_agendado: hr,
     status_pagamento: "AGUARDANDO_ASAAS"
@@ -391,17 +588,17 @@ window.finalizarPedidoAsaas = async (total) => {
 
   try {
     const { data: fnData } = await sb.functions.invoke("criar-cobranca-asaas", {
-      body: { pedido_id: pedido.id, nome: pedido.cliente_nome, email: pedido.cliente_email, valor: total }
+      body: { pedido_id: pedido.id, nome: pedido.cliente_nome, email: pedido.cliente_email, valor: Math.round(total * 100) / 100 }
     });
     if (fnData?.invoiceUrl) {
-      carrinho = new Array(); localStorage.setItem("herbo_carrinho", "[]");
+      carrinho = new Array(); localStorage.setItem("herbo_carrinho", "");
       window.location.href = fnData.invoiceUrl;
       return;
     }
   } catch (e) {}
 
-  carrinho = new Array(); localStorage.setItem("herbo_carrinho", "[]");
-  alert("✅ Pedido e horário (" + dt + " às " + hr + ") registrados! Assim que ativar sua chave do Asaas, o link Pix/Cartão abrirá automaticamente.");
+  carrinho = new Array(); localStorage.setItem("herbo_carrinho", "");
+  alert("✅ Pedido e horário (" + dt + " às " + hr + ") registrados com sucesso!");
   location.reload();
 };
 
