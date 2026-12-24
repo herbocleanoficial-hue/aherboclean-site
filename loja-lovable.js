@@ -715,6 +715,7 @@ window.abrirCarrinho = async () => {
     const hrSel = document.createElement("select"); hrSel.id = "ag-hora"; hrSel.className = "cnpj-inp"; hrSel.style.cssText = "width:100%;margin-bottom:8px;";
     const nmInp = document.createElement("input"); nmInp.type = "text"; nmInp.id = "ag-nome"; nmInp.className = "cnpj-inp"; nmInp.style.cssText = "width:100%;margin-bottom:8px;"; nmInp.placeholder = "👤 Nome Completo do Responsável (Obrigatório)"; nmInp.required = true;
     const cpfInp = document.createElement("input"); cpfInp.type = "text"; cpfInp.id = "ag-cpf"; cpfInp.className = "cnpj-inp"; cpfInp.style.cssText = "width:100%;margin-bottom:8px;"; cpfInp.placeholder = tipoConta === "Pessoa Física" ? "🪪 CPF para Nota e Pagamento (Obrigatório)" : "🏢 CNPJ: " + (empresa?.cnpj || ""); cpfInp.maxLength = 14; if (tipoConta === "Empresas" && empresa?.cnpj) { cpfInp.value = empresa.cnpj; cpfInp.readOnly = true; }
+    const cpfInp = document.createElement("input"); cpfInp.type = "text"; cpfInp.id = "ag-cpf"; cpfInp.className = "cnpj-inp"; cpfInp.style.cssText = "width:100%;margin-bottom:8px;"; cpfInp.placeholder = tipoConta === "Pessoa Física" ? "🪪 CPF para Nota e Pagamento (Obrigatório)" : "🏢 CNPJ: " + (empresa?.cnpj || ""); cpfInp.maxLength = 14; if (tipoConta === "Empresas" && empresa?.cnpj) { cpfInp.value = empresa.cnpj; cpfInp.readOnly = true; }
     nmInp.value = tipoConta === "Pessoa Física" ? (userLogado?.user_metadata?.full_name || "") : "";
     const cpInp = document.createElement("input"); cpInp.type = "text"; cpInp.id = "ag-comp"; cpInp.className = "cnpj-inp"; cpInp.style.cssText = "width:100%;margin-bottom:8px;"; cpInp.placeholder = "🏠 Número / Bloco / Apartamento";
     const waInp = document.createElement("input"); waInp.type = "tel"; waInp.id = "ag-whats"; waInp.className = "cnpj-inp"; waInp.style.width = "100%"; waInp.placeholder = "📱 WhatsApp com DDD (Obrigatório)"; waInp.maxLength = 15; waInp.required = true;
@@ -779,12 +780,12 @@ window.finalizarPedidoAsaas = async (total) => {
   const hr = document.getElementById("ag-hora")?.value;
   const nomeResp = (document.getElementById("ag-nome")?.value || "").trim();
   const comp = (document.getElementById("ag-comp")?.value || "").trim();
-  const cpfRaw = (document.getElementById("ag-cpf")?.value || "").replace(/\D/g, ""); const whatsRaw = (document.getElementById("ag-whats")?.value || "").replace(/\D/g, "");
+  const cpfRaw = (document.getElementById("ag-cpf")?.value || "").replace(/\D/g, ""); const cpfRaw = (document.getElementById("ag-cpf")?.value || "").replace(/\D/g, ""); const whatsRaw = (document.getElementById("ag-whats")?.value || "").replace(/\D/g, "");
   const whatsFmt = document.getElementById("ag-whats")?.value || "";
 
   if (!dt || !hr) return alert("Selecione a data e o horário desejado.");
   if (nomeResp.length < 3) { document.getElementById("ag-nome")?.focus(); return alert("Por favor, informe o seu Nome Completo antes de concluir."); }
-  if (cpfRaw.length !== 11 && cpfRaw.length !== 14) { document.getElementById("ag-cpf")?.focus(); return alert("Por favor, informe um CPF (11 dígitos) ou CNPJ válido para gerar a cobrança."); } if (whatsRaw.length < 10) { document.getElementById("ag-whats")?.focus(); return alert("Por favor, informe um número de WhatsApp válido com DDD antes de concluir."); }
+  if (cpfRaw.length !== 11 && cpfRaw.length !== 14) { document.getElementById("ag-cpf")?.focus(); return alert("Por favor, informe um CPF (11 dígitos) ou CNPJ válido para gerar a cobrança."); } if (cpfRaw.length !== 11 && cpfRaw.length !== 14) { document.getElementById("ag-cpf")?.focus(); return alert("Por favor, informe um CPF (11 dígitos) ou CNPJ válido para gerar a cobrança."); } if (whatsRaw.length < 10) { document.getElementById("ag-whats")?.focus(); return alert("Por favor, informe um número de WhatsApp válido com DDD antes de concluir."); }
 
   const endFinal = (tipoConta === "Pessoa Física" ? dadosCep.end : empresa.end) + (comp ? " • " + comp : "") + " | WhatsApp: " + whatsFmt;
   const nomeFinal = tipoConta === "Pessoa Física" ? nomeResp : empresa.razao + " (Resp: " + nomeResp + ")";

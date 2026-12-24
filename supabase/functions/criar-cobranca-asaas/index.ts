@@ -10,8 +10,8 @@ Deno.serve(async (req) => {
     const { pedido_id, nome, email, valor, cpfCnpj } = await req.json()
     const apiKey = (Deno.env.get("ASAAS_API_KEY") || "").trim()
     const baseUrl = apiKey.includes("hmlg")
-      ? ["https:/", "https://asaas.com", "api", "v3"].join("/")
-      : ["https:/", "https://asaas.com", "v3"].join("/")
+      ? "https://" + "https://asaas.com"
+      : "https://" + "https://asaas.com"
 
     const docLimpo = (cpfCnpj || "").replace(/\D/g, "")
 
