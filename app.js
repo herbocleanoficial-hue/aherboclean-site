@@ -1,4 +1,44 @@
-﻿const REGIOES = {
+﻿async function buscarEmpresaPorCnpj(cnpjLimpo) {
+  // 1ª tentativa: BrasilAPI
+  try {
+    const r1 = await fetch("https://brasilapi.com.br" + cnpjLimpo);
+    if (r1.ok) {
+      const e = await r1.json();
+      return {
+        razao: e.razao_social || e.nome_fantasia,
+        end: (e.logradouro || "") + ", " + (e.numero || "S/N") + " - " + (e.bairro || "") + ", " + (e.municipio || "") + "/" + (e.uf || "") + " - CEP: " + (e.cep || "")
+      };
+    }
+  } catch (err) {}
+
+  // 2ª tentativa: CNPJ.ws
+  try {
+    const r2 = await fetch("https://cnpj.ws" + cnpjLimpo);
+    if (r2.ok) {
+      const e = await r2.json();
+      const est = e.estabelecimento || {};
+      return {
+        razao: e.razao_social || est.nome_fantasia,
+        end: (est.tipo_logradouro || "") + " " + (est.logradouro || "") + ", " + (est.numero || "S/N") + " - " + (est.bairro || "") + ", " + (est.cidade?.nome || "") + "/" + (est.estado?.sigla || "") + " - CEP: " + (est.cep || "")
+      };
+    }
+  } catch (err) {}
+
+  // 3ª tentativa: Minha Receita
+  try {
+    const r3 = await fetch("https://minhareceita.org" + cnpjLimpo);
+    if (r3.ok) {
+      const e = await r3.json();
+      return {
+        razao: e.razao_social || e.nome_fantasia,
+        end: (e.logradouro || "") + ", " + (e.numero || "S/N") + " - " + (e.bairro || "") + ", " + (e.municipio || "") + "/" + (e.uf || "") + " - CEP: " + (e.cep || "")
+      };
+    }
+  } catch (err) {}
+
+  return null;
+}
+const REGIOES = {
   abcd: { nome: "ABC Paulista (SBC, Santo André, SCS, Diadema)", fator: 1.0 },
   capital: { nome: "São Paulo - Capital", fator: 1.1 },
   grande_sp: { nome: "Grande SP / Litoral / Interior", fator: 1.25 }
@@ -242,3 +282,4 @@ function renderBar() {
 
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciarLoja);
 else iniciarLoja();
+
