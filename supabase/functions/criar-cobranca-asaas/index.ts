@@ -8,9 +8,10 @@ Deno.serve(async (req) => {
 
   try {
     const { pedido_id, nome, email, valor } = await req.json()
-    const apiKey = Deno.env.get("ASAAS_API_KEY") || ""
-    const hostAsaas = apiKey.includes("hmlg") ? "https://asaas.com" : "https://asaas.com"
-    const baseUrl = ["https:/", hostAsaas, "v3"].join("/")
+    const apiKey = (Deno.env.get("ASAAS_API_KEY") || "").trim()
+    const baseUrl = apiKey.includes("hmlg")
+      ? ["https:/", "https://asaas.com", "api", "v3"].join("/")
+      : ["https:/", "https://asaas.com", "v3"].join("/")
 
     // 1. Busca ou cria o cliente no Asaas
     const buscaRes = await fetch(`${baseUrl}/customers?email=${encodeURIComponent(email)}`, {
@@ -46,7 +47,7 @@ Deno.serve(async (req) => {
     const cobData = await cobRes.json()
 
     if (!cobData.invoiceUrl) {
-      throw new Error(cobData.errors?.[0]?.description || "Erro ao gerar fatura no Asaas")
+      throw new Error(cobData.errors?.[0]?.description || JSON.stringify(cobData))
     }
 
     return new Response(JSON.stringify({ invoiceUrl: cobData.invoiceUrl, id: cobData.id }), {

@@ -854,7 +854,8 @@ window.abrirMeusPedidos = async () => {
   const { data: pedidos, error } = await sb
     .from("pedidos")
     .select("*")
-    .eq("user_id", userLogado.id)
+    .or(`user_id.eq.${userLogado.id},cliente_email.eq.${userLogado.email}`)
+    .neq("status_pagamento", "AGENDADO_CRM")
     .order("created_at", { ascending: false });
 
   body.textContent = "";
