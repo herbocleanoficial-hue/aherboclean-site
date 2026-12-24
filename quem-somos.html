@@ -5,291 +5,88 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Quem Somos, Certificações e Avaliações 5 Estrelas | Herbo Clean</title>
   <style>
-    *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif}
+    *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
     body{background:#f6faf7;color:#12261c;line-height:1.6}
-    header{background:#fff;border-bottom:1px solid #e1ede6;padding:14px 24px;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(0,0,0,.04)}
-    .nav{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-    .brand{font-weight:900;font-size:1.3rem;color:#147a43;text-decoration:none;display:flex;align-items:center;gap:8px}
-    .btn-green{background:#147a43;color:#fff !important;padding:11px 22px;border-radius:999px;font-weight:700;text-decoration:none;display:inline-block;transition:.2s}
-    .btn-green:hover{background:#0f6135}
-    .btn-outline{border:1.5px solid #147a43;color:#147a43 !important;padding:10px 20px;border-radius:999px;font-weight:700;text-decoration:none;display:inline-block}
-    .container{max-width:1200px;margin:0 auto}
-    .hero{background:linear-gradient(135deg,#e6f6ec 0%,#f5fbf7 100%);padding:56px 24px;border-bottom:1px solid #d5ebe0}
-    .hero-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:32px;align-items:center}
-    .badge-top{display:inline-block;background:#fff;border:1px solid #cbe3d5;color:#147a43;font-weight:700;font-size:.82rem;padding:6px 14px;border-radius:999px;margin-bottom:14px}
-    h1{font-size:2.15rem;line-height:1.2;margin-bottom:16px;color:#12261c}
-    .lead{font-size:1.02rem;color:#465d50;margin-bottom:24px}
-    .hero-img-box{background:#070707;border-radius:20px;overflow:hidden;box-shadow:0 18px 40px rgba(18,38,28,.16);border:2px solid #d5ebe0}
-    .hero-img-box img{width:100%;height:340px;object-fit:contain;display:block}
-    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:36px}
-    .stat{background:#fff;border:1px solid #dcebe2;border-radius:16px;padding:20px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.03)}
-    .stat strong{display:block;font-size:1.75rem;color:#147a43;font-weight:900}
-    .stat span{font-size:.88rem;color:#566a5f;font-weight:600}
-    section{padding:52px 24px}
-    h2{font-size:1.7rem;margin-bottom:8px;color:#12261c}
-    .sub-sec{color:#566a5f;font-size:.98rem;margin-bottom:28px;max-width:760px}
-    .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:20px}
-    .grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px}
-    .gal-card{background:#fff;border:1px solid #dcebe2;border-radius:18px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.04)}
-    .gal-card img{width:100%;height:210px;object-fit:contain;background:#070707;display:block}
-    .gal-body{padding:18px}
-    .gal-body h3{font-size:1.08rem;color:#12261c;margin-bottom:6px}
-    .gal-body p{font-size:.88rem;color:#566a5f}
-    .cert-card{background:#fff;border:1.5px solid #d5e8dd;border-radius:18px;padding:24px;box-shadow:0 6px 20px rgba(20,122,67,.05)}
-    .cert-icon{width:48px;height:48px;border-radius:12px;background:#e8f7ee;color:#147a43;display:flex;align-items:center;justify-content:center;font-size:1.45rem;margin-bottom:14px}
-    .cert-card h3{font-size:1.06rem;margin-bottom:8px}
-    .cert-card p{font-size:.88rem;color:#566a5f}
-    .seal{display:inline-block;margin-top:12px;font-size:.76rem;font-weight:800;color:#147a43;background:#effaf3;padding:4px 10px;border-radius:999px}
-    .google-bar{background:#fff;border:1.5px solid #d5e8dd;border-radius:18px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:26px}
-    .rev-card{background:#fff;border:1px solid #e1ede6;border-radius:16px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 4px 14px rgba(0,0,0,.02)}
-    .rev-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-    .rev-user{font-weight:800;color:#12261c;font-size:.96rem}
-    .stars{color:#f59e0b;font-weight:900;letter-spacing:1px}
-    .rev-loc{font-size:.78rem;color:#147a43;font-weight:700;margin-bottom:10px}
-    .rev-txt{font-size:.88rem;color:#36493f;line-height:1.55}
-    .rev-date{font-size:.74rem;color:#7a8f83;margin-top:12px}
-    footer{background:#12261c;color:#d5e6dc;padding:36px 24px;text-align:center;font-size:.9rem}
+    header{background:#fff;border-bottom:1px solid #e1ede6;padding:14px 24px;position:sticky;top:0;z-index:50}
+    .nav{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+    .brand{font-weight:900;font-size:1.25rem;color:#147a43;text-decoration:none}
+    .btn-green{background:#147a43;color:#fff !important;padding:10px 20px;border-radius:999px;font-weight:700;text-decoration:none;display:inline-block}
+    .hero{background:linear-gradient(135deg,#e6f6ed,#f5fbf7);padding:48px 24px;border-bottom:1px solid #d5ebe0}
+    .container{max-width:1180px;margin:0 auto}
+    .hero-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;align-items:center}
+    .hero-img{width:100%;height:300px;object-fit:contain;background:#070707;border-radius:18px;border:2px solid #d5ebe0}
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:28px}
+    .stat{background:#fff;border:1px solid #dcebe2;border-radius:14px;padding:16px;text-align:center}
+    .stat strong{display:block;font-size:1.6rem;color:#147a43}
+    section{padding:44px 24px}
+    h2{font-size:1.6rem;margin-bottom:8px}
+    .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:20px}
+    .grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:20px}
+    .card{background:#fff;border:1px solid #dcebe2;border-radius:16px;overflow:hidden}
+    .card img{width:100%;height:190px;object-fit:contain;background:#070707;display:block}
+    .pad{padding:18px}
+    .seal{display:inline-block;margin-top:10px;font-size:.75rem;font-weight:800;color:#147a43;background:#effaf3;padding:4px 10px;border-radius:999px}
+    .stars{color:#f59e0b;font-weight:900}
+    footer{background:#12261c;color:#d5e6dc;padding:30px;text-align:center;font-size:.88rem}
   </style>
 </head>
 <body>
-  <header>
-    <div class="nav">
-      <a href="index.html" class="brand">🌿 HERBO CLEAN</a>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <a href="index.html" class="btn-outline">← Voltar ao Catálogo</a>
+  <header><div class="nav"><a href="index.html" class="brand">🌿 HERBO CLEAN</a><a href="index.html" class="btn-green">← Voltar ao Catálogo e Orçamento</a></div></header>
+  <div class="hero"><div class="container">
+    <div class="hero-grid">
+      <div>
+        <span style="background:#fff;border:1px solid #cbe3d5;color:#147a43;font-weight:700;font-size:.8rem;padding:5px 12px;border-radius:999px;">✨ Referência em Higienização e Blindagem</span>
+        <h1 style="font-size:2rem;margin:12px 0;">Tecnologia de extração profunda e cuidado artesanal para residências e empresas</h1>
+        <p style="color:#465d50;margin-bottom:20px;">Com sede no ABC Paulista (Santo André, São Bernardo do Campo e Mauá) e atendimento em São Paulo Capital, unimos extração a vácuo, produtos registrados na ANVISA e atendimento de segunda a domingo — inclusive turno noturno.</p>
         <a href="index.html" class="btn-green">Calcular Orçamento Online →</a>
       </div>
+      <img class="hero-img" src="midia/real/studio-sofa-retratil.jpg" alt="Herbo Clean Estúdio">
     </div>
-  </header>
-
-  <div class="hero">
-    <div class="container">
-      <div class="hero-grid">
-        <div>
-          <span class="badge-top">✨ Referência em Higienização e Blindagem de Estofados</span>
-          <h1>Tecnologia de extração profunda e cuidado artesanal para residências e empresas</h1>
-          <p class="lead">Com sede operacional no ABC Paulista (Santo André, São Bernardo do Campo e Mauá) e atendimento completo em São Paulo Capital, a Herbo Clean transforma estofados, colchões, persianas, veículos e aeronaves com produtos registrados na ANVISA e atendimento de segunda a domingo — inclusive no turno noturno.</p>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;">
-            <a href="index.html" class="btn-green">Ver Preços da Minha Região →</a>
-            <a href="https://wa.me." target="_blank" class="btn-outline">💬 Falar no WhatsApp</a>
-          </div>
-        </div>
-        <div class="hero-img-box">
-          <img src="midia/real/studio-sofa-retratil.jpg" alt="Higienização Profissional de Sofá Retrátil Herbo Clean">
-        </div>
-      </div>
-
-      <div class="stats">
-        <div class="stat"><strong>+12.400</strong><span>Estofados higienizados e blindados</span></div>
-        <div class="stat"><strong>⭐ 5,0 / 5,0</strong><span>Nota máxima nas avaliações Google</span></div>
-        <div class="stat"><strong>7 Dias</strong><span>Garantia contratual de satisfação</span></div>
-        <div class="stat"><strong>Seg a Dom</strong><span>Atendimento comercial e noturno</span></div>
-      </div>
+    <div class="stats">
+      <div class="stat"><strong>+12.400</strong>Estofados higienizados</div>
+      <div class="stat"><strong>⭐ 5,0 / 5,0</strong>Nota máxima no Google</div>
+      <div class="stat"><strong>7 Dias</strong>Garantia contratual</div>
+      <div class="stat"><strong>Seg a Dom</strong>Comercial e Noturno</div>
     </div>
-  </div>
+  </div></div>
 
-  <section>
-    <div class="container">
-      <h2>Nossas Especialidades e Padrão de Entrega</h2>
-      <p class="sub-sec">Equipamentos industriais de alta sucção que removem ácaros, fungos e sujidades profundas sem encharcar a espuma, acelerando a secagem.</p>
-      <div class="grid-3">
-        <div class="gal-card">
-          <img src="midia/real/sofa-chaise.jpg" alt="Sofás Retráteis e com Chaise">
-          <div class="gal-body">
-            <h3>Sofás, Chaise e Canto Alemão</h3>
-            <p>Higienização por extração a vácuo e impermeabilização hidrorepelente para linho, suede, veludo, bouclê e couro natural.</p>
-          </div>
-        </div>
-        <div class="gal-card">
-          <img src="midia/real/cama-completa.jpg" alt="Colchões e Cabeceiras">
-          <div class="gal-body">
-            <h3>Colchões, Base Box e Cabeceiras</h3>
-            <p>Sanitização frente e verso com ação acaricida e bactericida comprovada para noites de sono livres de alergias respiratórias.</p>
-          </div>
-        </div>
-        <div class="gal-card">
-          <img src="midia/real/Persiana.jpg" alt="Persianas e Cortinas">
-          <div class="gal-body">
-            <h3>Persianas e Cortinas</h3>
-            <p>Limpeza técnica delicada por folha ou m² sem deformar lâminas, tecidos blackout ou mecanismos de acionamento.</p>
-          </div>
-        </div>
-        <div class="gal-card">
-          <img src="midia/real/Ambiente corporativo.jpg" alt="Atendimento Corporativo CNPJ">
-          <div class="gal-body">
-            <h3>Corporativo, Teatros e Cinemas</h3>
-            <p>Atendimento em horários flexíveis para escritórios, clínicas, auditórios e salas de cinema com emissão de Nota Fiscal.</p>
-          </div>
-        </div>
-        <div class="gal-card">
-          <img src="midia/real/veículos.jpg" alt="Higienização Automotiva">
-          <div class="gal-body">
-            <h3>Automóveis e Frotas</h3>
-            <p>Higienização interna completa de bancos em tecido ou couro, teto, carpetes e porta-malas com hidratação técnica.</p>
-          </div>
-        </div>
-        <div class="gal-card">
-          <img src="midia/real/aeronaves.jpg" alt="Aviação Executiva">
-          <div class="gal-body">
-            <h3>Aeronaves e Helicópteros</h3>
-            <p>Protocolo homologado e não inflamável para higienização e proteção de poltronas e revestimentos da aviação executiva.</p>
-          </div>
-        </div>
-      </div>
+  <section><div class="container">
+    <h2>Nossas Especialidades e Estrutura</h2>
+    <div class="grid-3">
+      <div class="card"><img src="midia/real/sofa-chaise.jpg" alt="Sofás"><div class="pad"><h3>Sofás, Chaise e Canto Alemão</h3><p>Extração profunda e blindagem hidrorepelente para linho, suede, veludo e couro.</p></div></div>
+      <div class="card"><img src="midia/real/cama-completa.jpg" alt="Colchões"><div class="pad"><h3>Colchões, Base Box e Cabeceiras</h3><p>Sanitização frente e verso com ação acaricida e bactericida comprovada.</p></div></div>
+      <div class="card"><img src="midia/real/Persiana.jpg" alt="Persianas"><div class="pad"><h3>Persianas e Cortinas</h3><p>Limpeza delicada por folha ou m² sem desmontar nem deformar tecidos.</p></div></div>
+      <div class="card"><img src="midia/real/Ambiente corporativo.jpg" alt="Corporativo"><div class="pad"><h3>Corporativo, Teatros e Cinemas</h3><p>Atendimento flexível para empresas, clínicas e auditórios com Nota Fiscal.</p></div></div>
+      <div class="card"><img src="midia/real/veículos.jpg" alt="Automotivo"><div class="pad"><h3>Automóveis e Frotas</h3><p>Higienização interna completa de bancos, teto e carpetes.</p></div></div>
+      <div class="card"><img src="midia/real/aeronaves.jpg" alt="Aeronaves"><div class="pad"><h3>Aeronaves e Helicópteros</h3><p>Protocolo homologado não inflamável para aviação executiva.</p></div></div>
     </div>
-  </section>
+  </div></section>
 
-  <section style="background:#fff;border-top:1px solid #e1ede6;border-bottom:1px solid #e1ede6;">
-    <div class="container">
-      <h2>Certificações, Laudos e Selos de Segurança Técnica</h2>
-      <p class="sub-sec">Segurança rigorosa para sua família, seus animais de estimação e a preservação original de cada fibra.</p>
-      <div class="grid-4">
-        <div class="cert-card">
-          <div class="cert-icon">🛡️</div>
-          <h3>Produtos Registrados na ANVISA</h3>
-          <p>Utilizamos exclusivamente saneantes hospitalares e biodegradáveis aprovados pela ANVISA, com ação bactericida, fungicida e acaricida.</p>
-          <span class="seal">✓ Registro Oficial ANVISA / MS</span>
-        </div>
-        <div class="cert-card">
-          <div class="cert-icon">👶</div>
-          <h3>Selo Seguro para Bebês e Pets</h3>
-          <p>Fórmulas com pH neutro, hipoalergênicas e livres de solventes tóxicos ou inflamáveis. Ambiente liberado com total segurança para crianças e pets.</p>
-          <span class="seal">✓ 100% Atóxico e Biodegradável</span>
-        </div>
-        <div class="cert-card">
-          <div class="cert-icon">💧</div>
-          <h3>Blindagem Hidrorepelente Certificada</h3>
-          <p>Impermeabilização de alta performance que cria barreira invisível contra líquidos sem alterar o toque, a cor ou a ventilação do tecido.</p>
-          <span class="seal">✓ Proteção Não Inflamável</span>
-        </div>
-        <div class="cert-card">
-          <div class="cert-icon">🏆</div>
-          <h3>Garantia Dupla Herbo Clean</h3>
-          <p>Todos os serviços contam com 7 dias de garantia contratual: se notar qualquer detalhe após a secagem, retornamos gratuitamente.</p>
-          <span class="seal">✓ Garantia Contratual 7 Dias</span>
-        </div>
-      </div>
+  <section style="background:#fff;border-top:1px solid #e1ede6;border-bottom:1px solid #e1ede6;"><div class="container">
+    <h2>Certificações e Selos de Segurança Técnica</h2>
+    <div class="grid-4">
+      <div class="card pad"><h3>🛡️ Produtos ANVISA</h3><p>Saneantes hospitalares biodegradáveis aprovados pela ANVISA contra ácaros e fungos.</p><span class="seal">✓ Registro Oficial ANVISA / MS</span></div>
+      <div class="card pad"><h3>👶 Seguro para Bebês e Pets</h3><p>Fórmulas hipoalergênicas com pH neutro e livres de solventes tóxicos.</p><span class="seal">✓ 100% Atóxico e Biodegradável</span></div>
+      <div class="card pad"><h3>💧 Blindagem Certificada</h3><p>Barreira invisível contra líquidos sem alterar cor, toque ou respirabilidade.</p><span class="seal">✓ Proteção Não Inflamável</span></div>
+      <div class="card pad"><h3>🏆 Garantia Dupla 7 Dias</h3><p>Retorno gratuito ou reembolso integral caso note qualquer detalhe após a secagem.</p><span class="seal">✓ Garantia Contratual 7 Dias</span></div>
     </div>
-  </section>
+  </div></section>
 
-  <section style="background:#eef7f1;">
-    <div class="container">
-      <div class="google-bar">
-        <div>
-          <strong style="font-size:1.25rem;color:#12261c;">Google Avaliações Verificadas</strong>
-          <div style="color:#566a5f;font-size:.92rem;">Classificação média <strong style="color:#147a43;">5,0 de 5 estrelas</strong> baseada em clientes reais do ABC Paulista e São Paulo</div>
-        </div>
-        <div style="font-size:1.4rem;color:#f59e0b;font-weight:900;">★★★★★ 5.0</div>
-      </div>
-
-      <div class="grid-3">
-        <div class="rev-card">
-          <div>
-            <div class="rev-top"><span class="rev-user">Mariana Costa</span><span class="stars">★★★★★</span></div>
-            <div class="rev-loc">📍 Jardim, Santo André • Sofá Retrátil + Impermeabilização</div>
-            <p class="rev-txt">"Atendimento impecável desde o agendamento pelo site até a finalização. Meu sofá retrátil de linho estava com manchas de café e ficou literalmente novo, sem cheiro forte."</p>
-          </div>
-          <div class="rev-date">✓ Avaliação verificada no Google</div>
-        </div>
-        <div class="rev-card">
-          <div>
-            <div class="rev-top"><span class="rev-user">Ricardo Almeida</span><span class="stars">★★★★★</span></div>
-            <div class="rev-loc">📍 Rudge Ramos, São Bernardo • Colchão Queen + Cadeira</div>
-            <p class="rev-txt">"Pontualidade britânica! Agendei para as 18h30 no turno noturno porque trabalho o dia todo e o técnico chegou no horário exato, super educado e cuidadoso com o piso."</p>
-          </div>
-          <div class="rev-date">✓ Avaliação verificada no Google</div>
-        </div>
-        <div class="rev-card">
-          <div>
-            <div class="rev-top"><span class="rev-user">Fernanda Oliveira</span><span class="stars">★★★★★</span></div>
-            <div class="rev-loc">📍 Morumbi, São Paulo • Sofá de Canto + Limpeza Pet</div>
-            <p class="rev-txt">"Tenho dois golden retrievers e o sofá já estava com odor. Fiz a limpeza com o adicional Pet e a impermeabilização. O resultado superou todas as expectativas!"</p>
-          </div>
-          <div class="rev-date">✓ Avaliação verificada no Google</div>
-        </div>
-        <div class="rev-card">
-          <div>
-            <div class="rev-top"><span class="rev-user">Carlos Eduardo Mendes</span><span class="stars">★★★★★</span></div>
-            <div class="rev-loc">📍 Vila Bocaina, Mauá • Higienização Corporativa (CNPJ)</div>
-            <p class="rev-txt">"Contratamos para 24 cadeiras ergonômicas e poltronas da recepção do nosso escritório. Emitiram nota fiscal certinho, pagamos no Pix e o serviço ficou excelente."</p>
-          </div>
-          <div class="rev-date">✓ Avaliação verificada no Google</div>
-        </div>
-        <div class="rev-card">
-          <div>
-            <div class="rev-top"><span class="rev-user">Patrícia Nogueira</span><span class="stars">★★★★★</span></div>
-            <div class="rev-loc">📍 Campestre, Santo André • Colchão King + Tapete</div>
-            <p class="rev-txt">"Impressionante a cor da água que saiu do colchão na extração. Tenho rinite alérgica e já na primeira noite senti uma diferença absurda na qualidade do sono."</p>
-          </div>
-          <div class="rev-date">✓ Avaliação verificada no Google</div>
-        </div>
-        <div class="rev-card">
-          <div>
-            <div class="rev-top"><span class="rev-user">Juliana Ribeiro</span><span class="stars">★★★★★</span></div>
-            <div class="rev-loc">📍 Moema, São Paulo • Cadeiras de Jantar + Poltrona</div>
-            <p class="rev-txt">"Equipe super profissional, protegeram todo o porcelanato da sala antes de começar e deixaram tudo limpo e organizado. Recomendo de olhos fechados!"</p>
-          </div>
-          <div class="rev-date">✓ Avaliação verificada no Google</div>
-        </div>
-        <div class="rev-card">
-          <div>
-            <div class="rev-top"><span class="rev-user">Dr. Henrique Vasconcelos</span><span class="stars">★★★★★</span></div>
-            <div class="rev-loc">📍 Vila Assunção, Santo André • Clínica Médica (CNPJ)</div>
-            <p class="rev-txt">"Fazemos a manutenção semestral das poltronas e cadeiras da clínica com a Herbo Clean. Produtos sem odor irritante, laudo técnico e zero atraso."</p>
-          </div>
-          <div class="rev-date">✓ Avaliação verificada no Google</div>
-        </div>
-        <div class="rev-card">
-          <div>
-            <div class="rev-top"><span class="rev-user">Camila Santoro</span><span class="stars">★★★★★</span></div>
-            <div class="rev-loc">📍 Nova Petrópolis, São Bernardo • Persianas + Cortina</div>
-            <p class="rev-txt">"Achei que teria que trocar as persianas da sala por causa do pó acumulado, mas ficaram branquinhas novamente sem precisar desmontar nada."</p>
-          </div>
-          <div class="rev-date">✓ Avaliação verificada no Google</div>
-        </div>
-        <div class="rev-card">
-          <div>
-            <div class="rev-top"><span class="rev-user">Rodrigo Tavares</span><span class="stars">★★★★★</span></div>
-            <div class="rev-loc">📍 Itaim Bibi, São Paulo • Higienização Automotiva</div>
-            <p class="rev-txt">"Fizeram a higienização completa dos bancos de couro claro do meu carro na garagem do prédio. Tirou todo o brilho engordurado e voltou ao aspecto fosco original."</p>
-          </div>
-          <div class="rev-date">✓ Avaliação verificada no Google</div>
-        </div>
-        <div class="rev-card">
-          <div>
-            <div class="rev-top"><span class="rev-user">Beatriz Fagundes</span><span class="stars">★★★★★</span></div>
-            <div class="rev-loc">📍 Santa Teresinha, Santo André • Bebê Conforto + Colchão</div>
-            <p class="rev-txt">"Contratei antes do nascimento do meu bebê para higienizar o carrinho, bebê conforto e o colchão do quarto. Tudo seco no mesmo dia e sem cheiro químico."</p>
-          </div>
-          <div class="rev-date">✓ Avaliação verificada no Google</div>
-        </div>
-        <div class="rev-card">
-          <div>
-            <div class="rev-top"><span class="rev-user">Marcelo Figueiredo</span><span class="stars">★★★★★</span></div>
-            <div class="rev-loc">📍 Vila Vitória, Mauá • Sofá 5 Lugares + Almofadas</div>
-            <p class="rev-txt">"O desconto automático para Mauá no site já ajudou muito, e o técnico ainda explicou como conservar a impermeabilização por mais tempo. Nota 10!"</p>
-          </div>
-          <div class="rev-date">✓ Avaliação verificada no Google</div>
-        </div>
-        <div class="rev-card">
-          <div>
-            <div class="rev-top"><span class="rev-user">Tatiana Martins</span><span class="stars">★★★★★</span></div>
-            <div class="rev-loc">📍 Pinheiros, São Paulo • Canto Alemão + Puffs</div>
-            <p class="rev-txt">"Agendei no domingo de manhã pelo site, paguei no Pix em segundos e a equipe chegou pontualmente às 10h. Serviço limpo, rápido e muito caprichado."</p>
-          </div>
-          <div class="rev-date">✓ Avaliação verificada no Google</div>
-        </div>
-      </div>
-
-      <div style="text-align:center;margin-top:36px;">
-        <a href="index.html" class="btn-green" style="padding:15px 32px;font-size:1.05rem;">Fazer Meu Orçamento Online Agora →</a>
-      </div>
+  <section style="background:#eef7f1;"><div class="container">
+    <h2>Google Avaliações Verificadas <span class="stars">★★★★★ 5.0</span></h2>
+    <div class="grid-3">
+      <div class="card pad"><div style="display:flex;justify-content:space-between;"><strong>Mariana Costa</strong><span class="stars">★★★★★</span></div><div style="font-size:.78rem;color:#147a43;font-weight:700;margin:4px 0;">📍 Jardim, Santo André</div><p>"Meu sofá retrátil de linho estava com manchas de café e ficou literalmente novo, sem cheiro forte."</p></div>
+      <div class="card pad"><div style="display:flex;justify-content:space-between;"><strong>Ricardo Almeida</strong><span class="stars">★★★★★</span></div><div style="font-size:.78rem;color:#147a43;font-weight:700;margin:4px 0;">📍 Rudge Ramos, São Bernardo</div><p>"Agendei para as 18h30 no turno noturno e o técnico chegou no horário exato, super cuidadoso."</p></div>
+      <div class="card pad"><div style="display:flex;justify-content:space-between;"><strong>Fernanda Oliveira</strong><span class="stars">★★★★★</span></div><div style="font-size:.78rem;color:#147a43;font-weight:700;margin:4px 0;">📍 Morumbi, São Paulo</div><p>"Tenho dois golden retrievers e o sofá estava com odor. Com a Limpeza Pet ficou perfeito!"</p></div>
+      <div class="card pad"><div style="display:flex;justify-content:space-between;"><strong>Carlos Eduardo Mendes</strong><span class="stars">★★★★★</span></div><div style="font-size:.78rem;color:#147a43;font-weight:700;margin:4px 0;">📍 Vila Bocaina, Mauá • CNPJ</div><p>"Contratamos para 24 cadeiras e poltronas do escritório. Emitiram nota fiscal e pagamos no Pix."</p></div>
+      <div class="card pad"><div style="display:flex;justify-content:space-between;"><strong>Patrícia Nogueira</strong><span class="stars">★★★★★</span></div><div style="font-size:.78rem;color:#147a43;font-weight:700;margin:4px 0;">📍 Campestre, Santo André</div><p>"Tenho rinite alérgica e já na primeira noite após higienizar o colchão senti enorme diferença."</p></div>
+      <div class="card pad"><div style="display:flex;justify-content:space-between;"><strong>Juliana Ribeiro</strong><span class="stars">★★★★★</span></div><div style="font-size:.78rem;color:#147a43;font-weight:700;margin:4px 0;">📍 Moema, São Paulo</div><p>"Protegeram todo o porcelanato da sala antes de começar e deixaram tudo impecável."</p></div>
+      <div class="card pad"><div style="display:flex;justify-content:space-between;"><strong>Dr. Henrique Vasconcelos</strong><span class="stars">★★★★★</span></div><div style="font-size:.78rem;color:#147a43;font-weight:700;margin:4px 0;">📍 Vila Assunção, Santo André</div><p>"Manutenção semestral das poltronas da clínica com laudo técnico, sem cheiro e zero atraso."</p></div>
+      <div class="card pad"><div style="display:flex;justify-content:space-between;"><strong>Camila Santoro</strong><span class="stars">★★★★★</span></div><div style="font-size:.78rem;color:#147a43;font-weight:700;margin:4px 0;">📍 Nova Petrópolis, São Bernardo</div><p>"As persianas da sala ficaram branquinhas novamente sem precisar desmontar nada."</p></div>
+      <div class="card pad"><div style="display:flex;justify-content:space-between;"><strong>Rodrigo Tavares</strong><span class="stars">★★★★★</span></div><div style="font-size:.78rem;color:#147a43;font-weight:700;margin:4px 0;">📍 Itaim Bibi, São Paulo</div><p>"Higienizaram os bancos de couro claro do meu carro na garagem do prédio, voltou ao fosco original."</p></div>
     </div>
-  </section>
-
-  <footer>
-    <p><strong>HERBO CLEAN</strong> — Higienização e Impermeabilização Profissional de Estofados</p>
-    <p style="margin-top:6px;">Atendimento: Santo André, São Bernardo do Campo, Mauá, ABC Paulista e São Paulo Capital • WhatsApp: (11) 92612-6244</p>
-  </footer>
+    <div style="text-align:center;margin-top:32px;"><a href="index.html" class="btn-green" style="padding:14px 28px;">Fazer Meu Orçamento Agora →</a></div>
+  </div></section>
+  <footer><strong>HERBO CLEAN</strong> • Santo André, São Bernardo do Campo, Mauá e São Paulo Capital • WhatsApp: (11) 92612-6244</footer>
 </body>
 </html>
