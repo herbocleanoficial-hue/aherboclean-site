@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox='0 0 300 200'><defs>
+  <radialGradient id='sh' cx='50%' cy='50%' r='50%'><stop offset='0%' stop-color='#1e293b' stop-opacity='0.22'/><stop offset='100%' stop-color='#1e293b' stop-opacity='0'/></radialGradient>
+  <linearGradient id='gTop' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#6ee7b7'/><stop offset='100%' stop-color='#22c55e'/></linearGradient>
+  <linearGradient id='gLeft' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#22c55e'/><stop offset='100%' stop-color='#15803d'/></linearGradient>
+  <linearGradient id='gRight' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#16a34a'/><stop offset='100%' stop-color='#14532d'/></linearGradient>
+  <linearGradient id='bTop' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#fdfbf7'/><stop offset='100%' stop-color='#efe6d8'/></linearGradient>
+  <linearGradient id='bLeft' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#e7dccb'/><stop offset='100%' stop-color='#d2c2aa'/></linearGradient>
+  <linearGradient id='bRight' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#cbb99e'/><stop offset='100%' stop-color='#b09b7e'/></linearGradient>
+  <linearGradient id='dTop' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#475569'/><stop offset='100%' stop-color='#334155'/></linearGradient>
+  <linearGradient id='dSide' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#1e293b'/><stop offset='100%' stop-color='#0f172a'/></linearGradient>
+</defs><ellipse cx='150' cy='160' rx='92' ry='18' fill='url(#sh)'/><g transform='translate(44,32)'><polygon points='20,74 110,34 190,66 100,106' fill='url(#gTop)'/><polygon points='20,74 100,106 100,122 20,90' fill='url(#gLeft)'/><polygon points='100,106 190,66 190,82 100,122' fill='url(#gRight)'/><polygon points='124,18 190,44 190,66 124,40' fill='url(#gLeft)'/></g></svg>

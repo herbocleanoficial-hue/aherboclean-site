@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox='0 0 300 200'><defs>
+  <radialGradient id='sh' cx='50%' cy='50%' r='50%'><stop offset='0%' stop-color='#1e293b' stop-opacity='0.22'/><stop offset='100%' stop-color='#1e293b' stop-opacity='0'/></radialGradient>
+  <linearGradient id='gTop' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#6ee7b7'/><stop offset='100%' stop-color='#22c55e'/></linearGradient>
+  <linearGradient id='gLeft' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#22c55e'/><stop offset='100%' stop-color='#15803d'/></linearGradient>
+  <linearGradient id='gRight' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#16a34a'/><stop offset='100%' stop-color='#14532d'/></linearGradient>
+  <linearGradient id='bTop' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#fdfbf7'/><stop offset='100%' stop-color='#efe6d8'/></linearGradient>
+  <linearGradient id='bLeft' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#e7dccb'/><stop offset='100%' stop-color='#d2c2aa'/></linearGradient>
+  <linearGradient id='bRight' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#cbb99e'/><stop offset='100%' stop-color='#b09b7e'/></linearGradient>
+  <linearGradient id='dTop' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#475569'/><stop offset='100%' stop-color='#334155'/></linearGradient>
+  <linearGradient id='dSide' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#1e293b'/><stop offset='100%' stop-color='#0f172a'/></linearGradient>
+</defs><ellipse cx='150' cy='168' rx='68' ry='15' fill='url(#sh)'/><g transform='translate(86,14)'><polygon points='28,124 96,124 112,146 12,146' fill='url(#dSide)'/><rect x='50' y='106' width='26' height='22' fill='#0f172a'/><polygon points='18,92 88,80 110,102 40,114' fill='url(#dTop)'/><polygon points='18,92 40,114 40,124 18,102' fill='url(#dSide)'/><polygon points='18,24 68,14 88,80 38,90' fill='url(#dTop)'/><line x1='52' y1='18' x2='68' y2='82' stroke='#4ade80' stroke-width='3.5'/><rect x='30' y='0' width='28' height='18' rx='5' fill='url(#dSide)'/></g></svg>
