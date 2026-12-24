@@ -7,7 +7,7 @@ const qtds = {}, FATORES = { padrao: 1.0, nobre: 1.25 };
 const BAIRROS_NOBRES = ["jardim paulista","jardim america","jardim europa","jardim paulistano","itaim bibi","vila nova conceicao","moema","pinheiros","alto de pinheiros","higienopolis","pacaembu","perdizes","vila madalena","brooklin","campo belo","morumbi","panamby","alphaville","tambore","chacara klabin","analia franco","jardim do mar","nova petropolis","jardim","santa paula","barcelona"];
 const CATS = ["Todos","Sofás","Colchões","Cadeiras","Poltronas","Tapetes","Bancos automotivos","Impermeabilização"];
 const SERVICOS = [
-  { id:"cad", cat:"Cadeiras", nome:"Higienização de cadeira estofada", desc:"Assento e encosto por unidade.", tempo:"20 min", preco:35, img:"midia/cadeiras-e-poltronas-11-depois.jpg" },
+  { id:"cad", cat:"Cadeiras", nome:"Higienização de cadeira estofada", desc:"Assento e encosto por unidade.", tempo:"20 min", preco:35, img:"midia/card-cadeiras.jpg" },
   { id:"tap5", cat:"Tapetes", nome:"Higienização de tapete até 5 m²", desc:"Fibras naturais ou sintéticas.", tempo:"45 min", preco:149, img:"midia/tapetes.jpg" },
   { id:"col1", cat:"Colchões", nome:"Higienização de colchão de solteiro", desc:"Extração nos dois lados.", tempo:"45 min", preco:149, img:"midia/colchoes.jpg" },
   { id:"aut1", cat:"Bancos automotivos", nome:"Higienização de bancos de carro", desc:"Tecido ou couro com hidratação.", tempo:"2h", preco:249, img:"midia/automotivo.jpg" },
@@ -156,6 +156,7 @@ renderCats();
 atualizarBarraLocal();
 renderServicos();
 initAuth();
+
 
 
 
