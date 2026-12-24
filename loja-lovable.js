@@ -91,6 +91,11 @@ async function initAuth() {
     if (user.email.toLowerCase() === window.HERBO_CFG.admin.toLowerCase()) {
       const a = document.createElement("a"); a.href = "admin.html"; a.className = "btn-green"; a.textContent = "👑 Painel Admin"; authArea.appendChild(a);
     }
+    const btnPed = document.createElement("button");
+    btnPed.className = "btn-outline";
+    btnPed.textContent = "📦 Meus Pedidos";
+    btnPed.onclick = abrirMeusPedidos;
+    authArea.appendChild(btnPed);
     const b = document.createElement("button"); b.className = "btn-outline"; b.textContent = "👤 " + user.email.split("@").shift() + " (Sair)"; b.onclick = sairGoogle; authArea.appendChild(b);
     await sb.from("perfis").upsert({ id: user.id, email: user.email, nome: user.user_metadata?.full_name || user.email, tipo_conta: tipoConta, endereco: dadosCep?.end || empresa?.end || null, cnpj: empresa?.cnpj || null, razao_social: empresa?.razao || null });
   }
@@ -817,6 +822,96 @@ window.finalizarPedidoAsaas = async (total) => {
   carrinho = new Array(); localStorage.setItem("herbo_carrinho", "");
   alert("✅ Pedido e horário (" + dt + " às " + hr + ") registrados com sucesso!");
   location.reload();
+};
+
+window.abrirMeusPedidos = async () => {
+  if (!sb || !userLogado) return loginGoogle();
+  const bg = garantirModal();
+  bg.textContent = "";
+  bg.style.display = "flex";
+
+  const box = document.createElement("div");
+  box.style.cssText = "background:#fff;border-radius:18px;max-width:680px;width:100%;max-height:90vh;overflow-y:auto;padding:24px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.28);";
+
+  const top = document.createElement("div");
+  top.style.cssText = "display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e6efe9;padding-bottom:12px;margin-bottom:16px;";
+  const tit = document.createElement("h3");
+  tit.style.cssText = "font-size:1.25rem;color:#12261c;margin:0;";
+  tit.textContent = "📦 Meus Pedidos e Agendamentos";
+  const close = document.createElement("button");
+  close.textContent = "✕";
+  close.style.cssText = "background:#f1f7f3;border:none;border-radius:999px;width:32px;height:32px;font-weight:800;cursor:pointer;color:#147a43;";
+  close.onclick = () => { bg.style.display = "none"; };
+  top.append(tit, close);
+  box.appendChild(top);
+
+  const body = document.createElement("div");
+  body.style.cssText = "display:flex;flex-direction:column;gap:12px;";
+  body.textContent = "Carregando seus pedidos...";
+  box.appendChild(body);
+  bg.appendChild(box);
+
+  const { data: pedidos, error } = await sb
+    .from("pedidos")
+    .select("*")
+    .eq("user_id", userLogado.id)
+    .order("created_at", { ascending: false });
+
+  body.textContent = "";
+  if (error || !pedidos || pedidos.length === 0) {
+    const vazio = document.createElement("p");
+    vazio.style.cssText = "text-align:center;color:#566a5f;padding:24px 0;";
+    vazio.textContent = "Você ainda não possui pedidos registrados nesta conta.";
+    body.appendChild(vazio);
+    return;
+  }
+
+  pedidos.forEach(p => {
+    const card = document.createElement("div");
+    card.style.cssText = "border:1px solid #dcebe2;border-radius:14px;padding:14px;background:#fafdfb;";
+
+    const head = document.createElement("div");
+    head.style.cssText = "display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;";
+    const dtTxt = document.createElement("strong");
+    dtTxt.style.color = "#147a43";
+    const dataFmt = p.data_agendada ? p.data_agendada.split("-").reverse().join("/") : "—";
+    dtTxt.textContent = "📅 Agendado: " + dataFmt + " às " + (p.horario_agendado || "");
+
+    const badge = document.createElement("span");
+    const pago = p.status_pagamento === "PAGO" || p.status_pagamento === "CONFIRMED";
+    badge.style.cssText = pago
+      ? "background:#dcfce7;color:#166534;padding:4px 10px;border-radius:999px;font-size:.76rem;font-weight:800;"
+      : "background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:999px;font-size:.76rem;font-weight:800;";
+    badge.textContent = pago ? "✅ Pagamento Confirmado" : "⏳ Aguardando Pagamento";
+    head.append(dtTxt, badge);
+
+    const itensTxt = document.createElement("div");
+    itensTxt.style.cssText = "font-size:.86rem;color:#12261c;margin-bottom:6px;line-height:1.4;";
+    itensTxt.textContent = Array.isArray(p.itens)
+      ? p.itens.map(i => i.qtd + "x " + i.nome).join(" • ")
+      : "Serviço Herbo Clean";
+
+    const endTxt = document.createElement("div");
+    endTxt.style.cssText = "font-size:.8rem;color:#566a5f;margin-bottom:10px;";
+    endTxt.textContent = "📍 " + (p.cliente_endereco || "");
+
+    const foot = document.createElement("div");
+    foot.style.cssText = "display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e6efe9;padding-top:8px;";
+    const val = document.createElement("strong");
+    val.style.fontSize = ".96rem";
+    val.textContent = "Total: " + formatBRL(Number(p.valor_total || 0));
+
+    const waBtn = document.createElement("a");
+    waBtn.href = ["https:/", "wa.me", "5511926126244?text=" + encodeURIComponent("Olá! Gostaria de acompanhar meu pedido agendado para " + dataFmt + " às " + p.horario_agendado)].join("/");
+    waBtn.target = "_blank";
+    waBtn.rel = "noopener noreferrer";
+    waBtn.style.cssText = "color:#147a43;font-weight:700;font-size:.82rem;text-decoration:none;";
+    waBtn.textContent = "💬 Falar no WhatsApp →";
+
+    foot.append(val, waBtn);
+    card.append(head, itensTxt, endTxt, foot);
+    body.appendChild(card);
+  });
 };
 
 window.fecharCarrinho = () => document.getElementById("drawer-bg").classList.remove("open");
