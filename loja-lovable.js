@@ -1130,3 +1130,106 @@ window.abrirTrabalheConosco = () => {
   box.append(top, sub, inpNome, inpWhats, inpCidade, selArea, selDisp, txtExp, btnEnv);
   bg.appendChild(box);
 };
+
+window.abrirConsultaTicket = () => {
+  const bg = garantirModal();
+  bg.textContent = "";
+  bg.style.display = "flex";
+
+  const box = document.createElement("div");
+  box.style.cssText = "background:#fff;border-radius:18px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;padding:24px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.28);";
+
+  const top = document.createElement("div");
+  top.style.cssText = "display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e6efe9;padding-bottom:12px;margin-bottom:14px;";
+  const tit = document.createElement("h3");
+  tit.style.cssText = "font-size:1.25rem;color:#12261c;margin:0;";
+  tit.textContent = "🎫 Rastrear Pedido pelo Ticket";
+  const close = document.createElement("button");
+  close.textContent = "✕";
+  close.style.cssText = "background:#f1f7f3;border:none;border-radius:999px;width:32px;height:32px;font-weight:800;cursor:pointer;color:#147a43;";
+  close.onclick = () => { bg.style.display = "none"; };
+  top.append(tit, close);
+
+  const sub = document.createElement("p");
+  sub.style.cssText = "font-size:.86rem;color:#566a5f;margin-bottom:14px;";
+  sub.textContent = "Digite o código do seu Ticket (ex: TKT-482910) recebido após a confirmação do pagamento:";
+
+  const row = document.createElement("div");
+  row.style.cssText = "display:flex;gap:8px;margin-bottom:16px;";
+  const inp = document.createElement("input");
+  inp.placeholder = "Ex: #TKT-482910";
+  inp.className = "cnpj-inp";
+  inp.style.cssText = "flex:1;text-transform:uppercase;font-weight:700;";
+  const btn = document.createElement("button");
+  btn.className = "btn-green";
+  btn.textContent = "Buscar";
+  row.append(inp, btn);
+
+  const resBox = document.createElement("div");
+
+  btn.onclick = async () => {
+    const cod = inp.value.trim();
+    if (cod.length < 4) return alert("Informe o código do Ticket.");
+    resBox.textContent = "Consultando ticket...";
+    if (!sb && window.supabase && window.HERBO_CFG) {
+      sb = window.supabase.createClient(window.HERBO_CFG.url, window.HERBO_CFG.key);
+    }
+    const { data, error } = await sb.rpc("consultar_ticket_publico", { codigo_ticket: cod });
+    resBox.textContent = "";
+    const item = Array.isArray(data) ? data[0] : data;
+    if (error || !item) {
+      const errP = document.createElement("p");
+      errP.style.cssText = "color:#b91c1c;font-weight:700;font-size:.88rem;text-align:center;padding:12px;background:#fef2f2;border-radius:10px;";
+      errP.textContent = "Ticket não encontrado. Verifique o código informado (ex: TKT-XXXXXX).";
+      resBox.appendChild(errP);
+      return;
+    }
+
+    const card = document.createElement("div");
+    card.style.cssText = "border:1.5px solid #86efac;border-radius:14px;padding:16px;background:#f7fcf9;";
+    const dataFmt = item.data_agendada ? item.data_agendada.split("-").reverse().join("/") : "—";
+    const h = document.createElement("div");
+    h.style.cssText = "font-weight:800;color:#147a43;font-size:1rem;margin-bottom:6px;";
+    h.textContent = "🎫 #" + item.ticket + " • Olá, " + item.primeiro_nome + "!";
+
+    const dt = document.createElement("div");
+    dt.style.cssText = "font-size:.88rem;color:#12261c;font-weight:700;margin-bottom:8px;";
+    dt.textContent = "📅 Atendimento Agendado: " + dataFmt + " às " + (item.horario_agendado || "");
+
+    const sv = document.createElement("div");
+    sv.style.cssText = "font-size:.84rem;color:#475d51;margin-bottom:12px;";
+    sv.textContent = "🧼 Serviços: " + (Array.isArray(item.itens) ? item.itens.map(i => i.qtd + "x " + i.nome).join(" • ") : "Serviço Herbo Clean");
+
+    const etapas = [
+      { k: "CONFIRMADO", tit: "1. Agendamento Confirmado" },
+      { k: "ESCALADO", tit: "2. Equipe Escalada" },
+      { k: "A_CAMINHO", tit: "3. Técnico a Caminho" },
+      { k: "CONCLUIDO", tit: "4. Serviço Concluído" }
+    ];
+    const atualIdx = Math.max(0, etapas.findIndex(e => e.k === (item.etapa_servico || "CONFIRMADO")));
+    const tlWrap = document.createElement("div");
+    tlWrap.style.cssText = "display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px;";
+    etapas.forEach((et, idx) => {
+      const feito = idx <= atualIdx;
+      const step = document.createElement("div");
+      step.style.cssText = feito
+        ? "background:#dcfce7;color:#166534;border:1px solid #86efac;border-radius:8px;padding:8px;text-align:center;font-size:.78rem;font-weight:800;"
+        : "background:#fff;color:#7a8f83;border:1px solid #e1ebe5;border-radius:8px;padding:8px;text-align:center;font-size:.78rem;font-weight:600;";
+      step.textContent = (feito ? "✓ " : "○ ") + et.tit;
+      tlWrap.appendChild(step);
+    });
+
+    const wa = document.createElement("a");
+    wa.href = "https://wa.me" + encodeURIComponent("Olá! Gostaria de falar sobre o meu Ticket #" + item.ticket);
+    wa.target = "_blank";
+    wa.style.cssText = "display:block;text-align:center;color:#147a43;font-weight:700;font-size:.84rem;text-decoration:none;margin-top:6px;";
+    wa.textContent = "💬 Dúvidas sobre este atendimento? Chamar no WhatsApp →";
+
+    card.append(h, dt, sv, tlWrap, wa);
+    resBox.appendChild(card);
+  };
+
+  box.append(top, sub, row, resBox);
+  bg.appendChild(box);
+  setTimeout(() => inp.focus(), 50);
+};
