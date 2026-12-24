@@ -40,7 +40,7 @@ async function iniciarAuth() {
         const area = document.getElementById("auth-area");
         area.innerHTML = (isAdm ? '<a href="admin.html" class="btn-green">👑 Painel Admin</a> ' : '') +
           '<button class="btn-outline" onclick="sairGoogle()">👤 ' + (user.user_metadata?.full_name || user.email).split(" ")[0] + ' (Sair)</button>';
-        await sb.from("perfis").upsert({ id: user.id, email: user.email, nome: user.user_metadata?.full_name || user.email, tipo_conta: tipoConta, cnpj: empresa?.cnpj || null, razao_social: empresa?.razao || null, endereco: empresa?.end || null });
+        renderizarServicos(); await sb.from("perfis").upsert({ id: user.id, email: user.email, nome: user.user_metadata?.full_name || user.email, tipo_conta: tipoConta, cnpj: empresa?.cnpj || null, razao_social: empresa?.razao || null, endereco: empresa?.end || null });
       }
     }
   } catch (e) {}
@@ -97,6 +97,9 @@ function renderizarServicos() {
   const lista = catAtual === "Todos" ? SERVICOS : SERVICOS.filter(s => s.cat === catAtual);
   grid.innerHTML = lista.map(s => {
     const q = qtds[s.id] || 1;
+    if (!userLogado) {
+      return '<div class="card"><img src="' + s.img + '" alt="' + s.nome + '"><div class="card-body"><div class="card-title">' + s.nome + '</div><div class="card-desc">' + s.desc + '</div><div class="card-time">🕒 Duração estimada: ' + s.tempo + '</div><div style="background:#f1f7f3;border:1px dashed #b9d6c4;border-radius:9px;padding:10px;text-align:center;font-size:.84rem;font-weight:700;color:#147a43;margin-bottom:10px;">🔒 Faça login com Google para ver o valor</div><button class="btn-green" style="width:100%" onclick="loginGoogle()">Entrar com Google</button></div></div>';
+    }
     return '<div class="card"><img src="' + s.img + '" alt="' + s.nome + '"><div class="card-body"><div class="card-title">' + s.nome + '</div><div class="card-desc">' + s.desc + '</div><div class="card-time">🕒 Duração estimada: ' + s.tempo + '</div><div class="card-price-row"><span class="price">' + brl(s.preco) + '</span><div class="qty"><button onclick="altQtd(\'' + s.id + '\',-1)">-</button><span id="q-' + s.id + '">' + q + '</span><button onclick="altQtd(\'' + s.id + '\',1)">+</button></div></div><button class="btn-green" style="width:100%" onclick="addCart(\'' + s.id + '\')">+ Adicionar ao carrinho</button></div></div>';
   }).join("");
 }
@@ -123,11 +126,11 @@ window.abrirCarrinho = () => {
     list.innerHTML = '<p style="color:#566a5f;text-align:center;margin-top:40px;">Seu carrinho está vazio.</p>';
   } else {
     list.innerHTML = carrinho.map((it, i) => {
-      tot += it.preco * it.qtd;
+      tot += it.preco * it.qtd; if (!userLogado) return "<div style=\"border:1px solid #e2ede6;border-radius:10px;padding:10px;\"><b>" + it.nome + "</b><br><small>🔒 Faça login para ver o valor</small></div>";
       return '<div style="border:1px solid #e2ede6;border-radius:10px;padding:10px;display:flex;justify-content:space-between;align-items:center;"><div><b>' + it.nome + '</b><br><small>' + it.qtd + 'x ' + it.preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) + '</small></div><button onclick="remCart(' + i + ')" style="background:none;border:none;color:#c0392b;font-weight:700;cursor:pointer;">Remover</button></div>';
     }).join("");
   }
-  document.getElementById("cart-total").textContent = tot.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  document.getElementById("cart-total").textContent = userLogado ? tot.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) : "🔒 Oculto";
   const act = document.getElementById("cart-action");
   if (carrinho.length === 0) act.innerHTML = "";
   else if (!userLogado) act.innerHTML = '<button class="btn-green" style="width:100%;padding:12px;" onclick="loginGoogle()">🔒 Entrar com Google para Comprar</button>';
