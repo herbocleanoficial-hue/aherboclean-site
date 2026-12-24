@@ -949,7 +949,7 @@ window.abrirMeusPedidos = async () => {
     const val = document.createElement("strong");
     val.textContent = "Total: " + formatBRL(Number(p.valor_total || 0));
     const waBtn = document.createElement("a");
-    waBtn.href = "https://wa.me" + encodeURIComponent("Olá! Gostaria de acompanhar meu pedido " + numPedido + " agendado para " + dataFmt + " às " + p.horario_agendado);
+    waBtn.href = "https://wa.me" + encodeURIComponent("Não estou conseguindo realizar o pagamento (Pedido " + numPedido + ")");
     waBtn.target = "_blank";
     waBtn.style.cssText = "color:#147a43;font-weight:700;font-size:.82rem;text-decoration:none;";
     waBtn.textContent = "💬 WhatsApp →";
