@@ -122,7 +122,7 @@ function atualizarBarraLocal() {
   const st = document.createElement("div"); st.style.cssText = "margin-top:8px;font-weight:700;font-size:.88rem;";
 
   if (tipoConta === "Pessoa Física") {
-    if (dadosCep) { const ehAbcSalvo = CIDADES_ABC.some(c => norm(dadosCep.end).includes(c)); dadosCep.nobre = !ehAbcSalvo; } regiao = dadosCep?.nobre ? "nobre" : "padrao";
+    if (dadosCep) { const ehAbcSalvo = CIDADES_ABC.some(c => norm(dadosCep.end).includes(c)); dadosCep.nobre = !ehAbcSalvo; } if (dadosCep) { const ehAbcSalvo = CIDADES_ABC.some(c => norm(dadosCep.end).includes(c)); dadosCep.nobre = !ehAbcSalvo; } regiao = dadosCep?.nobre ? "nobre" : "padrao";
     tit.textContent = "📍 Pessoa Física — Local de atendimento:";
     inp.id = "cep-pf"; inp.placeholder = "00000-000"; inp.maxLength = 9; inp.value = dadosCep?.cep || "";
     btn.textContent = "Confirmar CEP"; btn.onclick = validarCepPF;
