@@ -122,7 +122,7 @@ function atualizarBarraLocal() {
   const st = document.createElement("div"); st.style.cssText = "margin-top:8px;font-weight:700;font-size:.88rem;";
 
   if (tipoConta === "Pessoa Física") {
-    regiao = dadosCep?.nobre ? "nobre" : "padrao";
+    if (dadosCep) { const ehAbcSalvo = CIDADES_ABC.some(c => norm(dadosCep.end).includes(c)); dadosCep.nobre = !ehAbcSalvo; } regiao = dadosCep?.nobre ? "nobre" : "padrao";
     tit.textContent = "📍 Pessoa Física — Local de atendimento:";
     inp.id = "cep-pf"; inp.placeholder = "00000-000"; inp.maxLength = 9; inp.value = dadosCep?.cep || "";
     btn.textContent = "Confirmar CEP"; btn.onclick = validarCepPF;
@@ -708,7 +708,7 @@ window.abrirCarrinho = async () => {
     const agTit = document.createElement("strong"); agTit.style.cssText = "color:#147a43;font-size:.88rem;display:block;margin-bottom:8px;"; agTit.textContent = "📅 Escolha Data e Horário (Seg a Dom • Comercial e Noturno):";
     const dtInp = document.createElement("input"); dtInp.type = "date"; dtInp.id = "ag-data"; dtInp.className = "cnpj-inp"; dtInp.style.cssText = "width:100%;margin-bottom:8px;"; dtInp.min = amanha; dtInp.value = amanha; dtInp.onchange = carregarHorariosLivres;
     const hrSel = document.createElement("select"); hrSel.id = "ag-hora"; hrSel.className = "cnpj-inp"; hrSel.style.cssText = "width:100%;margin-bottom:8px;";
-    const nmInp = document.createElement("input"); nmInp.type = "text"; nmInp.id = "ag-nome"; nmInp.className = "cnpj-inp"; nmInp.style.cssText = "width:100%;margin-bottom:8px;"; nmInp.placeholder = "👤 Nome Completo do Responsável (Obrigatório)"; nmInp.required = true;
+    const cpfInp = document.createElement("input"); cpfInp.type = "text"; cpfInp.id = "ag-cpf"; cpfInp.className = "cnpj-inp"; cpfInp.style.cssText = "width:100%;margin-bottom:8px;"; cpfInp.placeholder = "🪪 CPF (11 dígitos) ou CNPJ para Pagamento"; cpfInp.maxLength = 14; const nmInp = document.createElement("input"); nmInp.type = "text"; nmInp.id = "ag-nome"; nmInp.className = "cnpj-inp"; nmInp.style.cssText = "width:100%;margin-bottom:8px;"; nmInp.placeholder = "👤 Nome Completo do Responsável (Obrigatório)"; nmInp.required = true;
     nmInp.value = tipoConta === "Pessoa Física" ? (userLogado?.user_metadata?.full_name || "") : "";
     const cpInp = document.createElement("input"); cpInp.type = "text"; cpInp.id = "ag-comp"; cpInp.className = "cnpj-inp"; cpInp.style.cssText = "width:100%;margin-bottom:8px;"; cpInp.placeholder = "🏠 Número / Bloco / Apartamento";
     const waInp = document.createElement("input"); waInp.type = "tel"; waInp.id = "ag-whats"; waInp.className = "cnpj-inp"; waInp.style.width = "100%"; waInp.placeholder = "📱 WhatsApp com DDD (Obrigatório)"; waInp.maxLength = 15; waInp.required = true;
@@ -718,7 +718,7 @@ window.abrirCarrinho = async () => {
       else if (v.length > 2) e.target.value = "(" + v.slice(0,2) + ") " + v.slice(2);
       else e.target.value = v;
     };
-    agWrap.append(agTit, dtInp, hrSel, nmInp, cpInp, waInp);
+    agWrap.append(agTit, dtInp, hrSel, nmInp, cpfInp, cpInp, waInp);
     list.appendChild(agWrap);
   }
 
@@ -805,7 +805,7 @@ window.finalizarPedidoAsaas = async (total) => {
 
   try {
     const { data: fnData } = await sb.functions.invoke("criar-cobranca-asaas", {
-      body: { pedido_id: pedido.id, nome: pedido.cliente_nome, email: pedido.cliente_email, valor: Math.round(total * 100) / 100 }
+      body: { pedido_id: pedido.id, nome: pedido.cliente_nome, email: pedido.cliente_email, valor: Math.round(total * 100) / 100, cpfCnpj: (document.getElementById("ag-cpf")?.value || "").replace(/\D/g, "") }
     });
     if (fnData?.invoiceUrl) {
       carrinho = new Array(); localStorage.setItem("herbo_carrinho", "");

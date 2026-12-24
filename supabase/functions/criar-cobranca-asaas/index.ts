@@ -1,73 +1,39 @@
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-}
-
+const corsHeaders = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type" }
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders })
-
   try {
     const { pedido_id, nome, email, valor, cpfCnpj } = await req.json()
     const apiKey = (Deno.env.get("ASAAS_API_KEY") || "").trim()
-    const baseUrl = apiKey.includes("hmlg")
-      ? ["https:/", "https://asaas.com", "api", "v3"].join("/")
-      : ["https:/", "https://asaas.com", "v3"].join("/")
-
+    const sub = apiKey.includes("hmlg") ? "api-sandbox" : "api"
+    const baseUrl = ["https:/", sub + ".asaas.com", "v3"].join("/")
     const docLimpo = (cpfCnpj || "").replace(/\D/g, "")
 
-    const buscaRes = await fetch(`${baseUrl}/customers?email=${encodeURIComponent(email)}`, {
-      headers: { "access_token": apiKey }
-    })
+    const buscaRes = await fetch(`${baseUrl}/customers?email=${encodeURIComponent(email)}`, { headers: { "access_token": apiKey } })
     const buscaData = await buscaRes.json()
     let customerId = buscaData.data?.[0]?.id
 
     if (!customerId) {
-      const payloadCliente: Record<string, string> = { name: nome, email: email }
-      if (docLimpo.length === 11 || docLimpo.length === 14) payloadCliente.cpfCnpj = docLimpo
-      const novoCliente = await fetch(`${baseUrl}/customers`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "access_token": apiKey },
-        body: JSON.stringify(payloadCliente)
-      })
-      const clienteData = await novoCliente.json()
-      if (!clienteData.id) {
-        throw new Error(clienteData.errors?.[0]?.description || "Erro ao cadastrar cliente no Asaas")
-      }
-      customerId = clienteData.id
+      const payload: Record<string, string> = { name: nome, email: email }
+      if (docLimpo.length === 11 || docLimpo.length === 14) payload.cpfCnpj = docLimpo
+      const novo = await fetch(`${baseUrl}/customers`, { method: "POST", headers: { "Content-Type": "application/json", "access_token": apiKey }, body: JSON.stringify(payload) })
+      const cli = await novo.json()
+      if (!cli.id) throw new Error(cli.errors?.[0]?.description || "Erro ao criar cliente no Asaas")
+      customerId = cli.id
     } else if (docLimpo.length === 11 || docLimpo.length === 14) {
-      await fetch(`${baseUrl}/customers/${customerId}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "access_token": apiKey },
-        body: JSON.stringify({ cpfCnpj: docLimpo })
-      })
+      await fetch(`${baseUrl}/customers/${customerId}`, { method: "POST", headers: { "Content-Type": "application/json", "access_token": apiKey }, body: JSON.stringify({ cpfCnpj: docLimpo }) })
     }
 
-    const vencimento = new Date(Date.now() + 86400000).toISOString().split("T")[0]
+    const venc = new Date(Date.now() + 86400000).toISOString().split("T")[0]
     const cobRes = await fetch(`${baseUrl}/payments`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "access_token": apiKey },
-      body: JSON.stringify({
-        customer: customerId,
-        billingType: "UNDEFINED",
-        value: Number(valor),
-        dueDate: vencimento,
-        description: `Serviço Herbo Clean - Pedido #HC-${String(pedido_id).slice(0,6).toUpperCase()}`,
-        externalReference: String(pedido_id)
-      })
+      body: JSON.stringify({ customer: customerId, billingType: "UNDEFINED", value: Number(valor), dueDate: venc, description: `Herbo Clean #HC-${String(pedido_id).slice(0,6).toUpperCase()}`, externalReference: String(pedido_id) })
     })
-    const cobData = await cobRes.json()
+    const cob = await cobRes.json()
+    if (!cob.invoiceUrl) throw new Error(cob.errors?.[0]?.description || "Erro ao gerar fatura no Asaas")
 
-    if (!cobData.invoiceUrl) {
-      throw new Error(cobData.errors?.[0]?.description || "Erro ao gerar fatura no Asaas")
-    }
-
-    return new Response(JSON.stringify({ invoiceUrl: cobData.invoiceUrl, id: cobData.id }), {
-      headers: { ...corsHeaders, "Content-Type": "application/json" }
-    })
+    return new Response(JSON.stringify({ invoiceUrl: cob.invoiceUrl, id: cob.id }), { headers: { ...corsHeaders, "Content-Type": "application/json" } })
   } catch (err) {
-    return new Response(JSON.stringify({ error: err.message }), {
-      status: 200,
-      headers: { ...corsHeaders, "Content-Type": "application/json" }
-    })
+    return new Response(JSON.stringify({ error: err.message }), { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } })
   }
 })
