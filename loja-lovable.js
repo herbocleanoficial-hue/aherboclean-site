@@ -774,7 +774,20 @@ if (btnCartTop && !document.getElementById("btn-meus-ped")) {
     list.appendChild(agWrap);
   }
 
-  const totalFinal = cupomAtivo ? Math.round(tot * 0.90 * 100) / 100 : tot;
+  const subtotalDesc = cupomAtivo ? Math.round(tot * 0.90 * 100) / 100 : tot;
+    const taxaDeslocamento = (carrinho.length > 0 && subtotalDesc < 120) ? 55 : 0;
+    const totalFinal = Math.round((subtotalDesc + taxaDeslocamento) * 100) / 100;
+
+    if (carrinho.length > 0 && liberado) {
+      const txBox = document.createElement("div");
+      txBox.style.cssText = taxaDeslocamento > 0
+        ? "background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:8px 12px;font-size:.82rem;display:flex;justify-content:space-between;align-items:center;"
+        : "background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:10px;padding:8px 12px;font-size:.82rem;display:flex;justify-content:space-between;align-items:center;";
+      txBox.innerHTML = taxaDeslocamento > 0
+        ? "<span>🚗 <strong>Taxa de deslocamento</strong><br><small>Grátis para serviços a partir de R$ 120,00</small></span><strong>+ " + formatBRL(taxaDeslocamento) + "</strong>"
+        : "<span>🚗 <strong>Taxa de deslocamento</strong><br><small>Isento para serviços a partir de R$ 120,00</small></span><strong>GRÁTIS</strong>";
+      list.appendChild(txBox);
+    }
   document.getElementById("cart-total").textContent = liberado ? ("1x de " + formatBRL(totalFinal)) : "🔒 Oculto";
   const act = document.getElementById("cart-action"); act.textContent = "";
   if (carrinho.length > 0) {
@@ -855,7 +868,11 @@ window.finalizarPedidoAsaas = async (total) => {
       cliente_email: userLogado.email,
       cliente_documento: cpfCnpjLimpo + " • " + docFinal,
       cliente_endereco: endFinal,
-      itens: carrinho,
+      itens: (Math.round(total * 100) / 100) > carrinho.reduce((a, b) => a + (b.preco * b.qtd), 0) && !cupomAtivo
+        ? [...carrinho, { id: "taxa-deslocamento", nome: "Taxa de Deslocamento", detalhe: "Pedidos abaixo de R$ 120,00", qtd: 1, preco: 55 }]
+        : (cupomAtivo && Math.round(total * 100) / 100 >= 55 && Math.round((carrinho.reduce((a, b) => a + (b.preco * b.qtd), 0) * 0.90) * 100) / 100 < 120
+          ? [...carrinho, { id: "taxa-deslocamento", nome: "Taxa de Deslocamento", detalhe: "Pedidos abaixo de R$ 120,00", qtd: 1, preco: 55 }]
+          : carrinho),
       valor_total: Math.round(total * 100) / 100,
       data_agendada: dt,
       horario_agendado: hr,
