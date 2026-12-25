@@ -840,35 +840,53 @@ window.finalizarPedidoAsaas = async (total) => {
     await sb.from("perfis").update({ nome: nomeFinal, whatsapp: whatsFmt, endereco: endFinal }).eq("id", userLogado.id);
   }
 
-  const { data: pedido, error } = await sb.from("pedidos").insert({
-    user_id: userLogado.id,
-    cliente_nome: nomeFinal,
-    cliente_email: userLogado.email,
-    cliente_documento: docFinal,
-    cliente_endereco: endFinal,
-    itens: carrinho,
-    valor_total: Math.round(total * 100) / 100,
-    data_agendada: dt,
-    horario_agendado: hr,
-    status_pagamento: "AGUARDANDO_ASAAS"
-  }).select().single();
+  const cpfCnpjLimpo = (document.getElementById("ag-cpf")?.value || "").replace(/\D/g, "");
+    if (cpfCnpjLimpo.length !== 11 && cpfCnpjLimpo.length !== 14) {
+      document.getElementById("ag-cpf")?.focus();
+      return alert("Por favor, informe um CPF (11 dígitos) ou CNPJ (14 dígitos) válido para gerar o pagamento.");
+    }
 
-  if (error) return alert("Erro ao registrar pedido: " + error.message);
+    const btnPagar = document.querySelector("#cart-action .btn-green");
+    if (btnPagar) { btnPagar.disabled = true; btnPagar.textContent = "Gerando cobrança Asaas..."; }
 
-  try {
-    const { data: fnData } = await sb.functions.invoke("criar-cobranca-asaas", {
-      body: { pedido_id: pedido.id, nome: pedido.cliente_nome, email: pedido.cliente_email, valor: Math.round(total * 100) / 100, cpfCnpj: (document.getElementById("ag-cpf")?.value || "").replace(/\D/g, "") }
+    const { data: pedido, error } = await sb.from("pedidos").insert({
+      user_id: userLogado.id,
+      cliente_nome: nomeFinal,
+      cliente_email: userLogado.email,
+      cliente_documento: cpfCnpjLimpo + " • " + docFinal,
+      cliente_endereco: endFinal,
+      itens: carrinho,
+      valor_total: Math.round(total * 100) / 100,
+      data_agendada: dt,
+      horario_agendado: hr,
+      status_pagamento: "AGUARDANDO_ASAAS"
+    }).select().single();
+
+    if (error) {
+      if (btnPagar) { btnPagar.disabled = false; btnPagar.textContent = "Pagar Agora (Asaas) e Confirmar Agenda →"; }
+      return alert("Erro ao registrar pedido: " + error.message);
+    }
+
+    const { data: fnData, error: fnErr } = await sb.functions.invoke("criar-cobranca-asaas", {
+      body: {
+        pedido_id: pedido.id,
+        nome: pedido.cliente_nome,
+        email: pedido.cliente_email,
+        valor: Math.round(total * 100) / 100,
+        cpfCnpj: cpfCnpjLimpo
+      }
     });
+
     if (fnData?.invoiceUrl) {
-      carrinho = new Array(); localStorage.setItem("herbo_carrinho", "");
+      carrinho = new Array();
+      localStorage.setItem("herbo_carrinho", "");
+      alert("✅ Pedido registrado! Clique em OK para ir automaticamente para a página de pagamento.");
       window.location.href = fnData.invoiceUrl;
       return;
     }
-  } catch (e) {}
 
-  carrinho = new Array(); localStorage.setItem("herbo_carrinho", "");
-  alert("✅ Pedido e horário (" + dt + " às " + hr + ") registrados com sucesso!");
-  location.reload();
+    if (btnPagar) { btnPagar.disabled = false; btnPagar.textContent = "Pagar Agora (Asaas) e Confirmar Agenda →"; }
+    alert("⚠️ Não foi possível gerar o link de pagamento no Asaas: " + (fnData?.error || fnErr?.message || "Verifique a chave de API do Asaas no Supabase."));
 };
 
 window.fecharCarrinho = () => document.getElementById("drawer-bg").classList.remove("open");
