@@ -1,4 +1,4 @@
-let regiao = "padrao", tipoConta = "Pessoa Física", catAtual = "Mais agendados", buscaTexto = "", userLogado = null, sb = null;
+﻿let regiao = "padrao", tipoConta = "Pessoa Física", catAtual = "Mais agendados", buscaTexto = "", userLogado = null, sb = null;
 let dadosCep = JSON.parse(localStorage.getItem("herbo_cep_pf") || "null");
 let empresa = JSON.parse(localStorage.getItem("herbo_empresa") || "null");
 let carrinho = JSON.parse(localStorage.getItem("herbo_carrinho") || "[]");
@@ -833,6 +833,23 @@ window.carregarHorariosLivres = async () => {
   });
 };
 
+window.dispararConversaoCompra = (pedidoId, valor) => {
+  try {
+    if (!pedidoId) return;
+    const chave = "gads_conv_" + pedidoId;
+    if (localStorage.getItem(chave)) return;
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "conversion", {
+        send_to: "AW-18627323342/CfQLCLXT6dQdEM7LmbJF",
+        value: Number(valor) || 1.0,
+        currency: "BRL",
+        transaction_id: String(pedidoId)
+      });
+      localStorage.setItem(chave, "1");
+    }
+  } catch (e) { console.warn("Erro tag conversao:", e); }
+};
+
 window.finalizarPedidoAsaas = async (total) => {
   const dt = document.getElementById("ag-data")?.value;
   const hr = document.getElementById("ag-hora")?.value;
@@ -897,7 +914,7 @@ window.finalizarPedidoAsaas = async (total) => {
     if (fnData?.invoiceUrl) {
       carrinho = new Array();
       localStorage.setItem("herbo_carrinho", "");
-      alert("✅ Pedido registrado! Clique em OK para ir automaticamente para a página de pagamento.");
+      window.dispararConversaoCompra(pedido.id, Math.round(total * 100) / 100); alert("✅ Pedido registrado! Clique em OK para ir automaticamente para a página de pagamento.");
       window.location.href = fnData.invoiceUrl;
       return;
     }
@@ -987,7 +1004,7 @@ window.abrirMeusPedidos = async () => {
     badge.style.cssText = pago ? "background:#dcfce7;color:#166534;padding:4px 10px;border-radius:999px;font-size:.76rem;font-weight:800;" : "background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:999px;font-size:.76rem;font-weight:800;";
     badge.textContent = pago ? "✅ Pagamento Confirmado" : "⏳ Aguardando Pagamento";
     head.append(numSpan, badge);
-    if (pago) {
+    if (pago) { window.dispararConversaoCompra(p.id, p.valor_total);
       const codTicket = p.ticket_numero || ("TKT-" + String(p.id).replace(/-/g, "").slice(0, 6).toUpperCase());
       const tktBox = document.createElement("div");
       tktBox.style.cssText = "background:#ecfdf5;border:1.5px dashed #16a34a;border-radius:10px;padding:8px 12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;";
