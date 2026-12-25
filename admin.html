@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
@@ -68,6 +68,8 @@
           <option value="AGENDADO_CRM">📘 Agendado CRM</option>
           <option value="CANCELADO">❌ Cancelados</option>
         </select>
+        <input type="month" id="filtroMes" title="Filtrar por Mês" style="padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px; background: #fff; color: #374151;">
+        <button type="button" class="btn" id="btnTodosMeses" style="background: #f3f4f6; color: #374151; border: 1px solid #d1d5db;">Todos os Meses</button>
         <button class="btn btn-g" onclick="carregarTudo()">🔄 Atualizar Dados</button>
       </div>
       <table>
@@ -106,5 +108,79 @@
     </div>
   </div>
   <script src="admin-lovable.js"></script>
+<script>
+(function() {
+  const inputMes = document.getElementById('filtroMes');
+  const btnTodos = document.getElementById('btnTodosMeses');
+  if (!inputMes) return;
+
+  function parseValorBRL(texto) {
+    const limpo = texto.replace(/[^\d,]/g, '').replace(',', '.');
+    return parseFloat(limpo) || 0;
+  }
+
+  function formatarBRL(valor) {
+    return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+
+  function filtrarPorMes() {
+    const mesEscolhido = inputMes.value; // Formato YYYY-MM
+    const linhas = document.querySelectorAll('table tbody tr');
+    let totalPago = 0;
+    let totalAguardando = 0;
+    let totalAgendamentos = 0;
+
+    linhas.forEach(tr => {
+      // Ignora se a linha já estiver oculta pelo filtro de texto ou status
+      if (tr.dataset.ocultoOutros === '1') return;
+
+      const textoLinha = tr.innerText || '';
+      const matchData = textoLinha.match(/\b(\d{4}-\d{2})-\d{2}\b/);
+      const mesLinha = matchData ? matchData[1] : '';
+
+      const visivel = !mesEscolhido || mesLinha === mesEscolhido;
+      tr.style.display = visivel ? '' : 'none';
+
+      if (visivel && matchData) {
+        totalAgendamentos++;
+        const matchValor = textoLinha.match(/R\$\s*[\d\.,]+/);
+        const valor = matchValor ? parseValorBRL(matchValor[0]) : 0;
+
+        if (textoLinha.includes('PAGO')) {
+          totalPago += valor;
+        } else if (textoLinha.includes('AGUARDANDO')) {
+          totalAguardando += valor;
+        }
+      }
+    });
+
+    // Atualiza os cards .kpi usando a estrutura exata do admin.html
+    const kpiPago = document.getElementById('kpi-pago');
+    if (kpiPago) kpiPago.innerText = formatarBRL(totalPago);
+
+    document.querySelectorAll('.kpi').forEach(card => {
+      const titulo = card.querySelector('span')?.innerText || '';
+      const valorEl = card.querySelector('strong');
+      if (!valorEl) return;
+
+      if (titulo.includes('Aguardando')) valorEl.innerText = formatarBRL(totalAguardando);
+      if (titulo.includes('Total de Agendamentos')) valorEl.innerText = totalAgendamentos;
+    });
+  }
+
+  inputMes.addEventListener('change', filtrarPorMes);
+  btnTodos.addEventListener('click', () => {
+    inputMes.value = '';
+    filtrarPorMes();
+  });
+
+  // Reaplica o filtro sempre que carregarTudo() atualizar a tabela
+  const tbody = document.querySelector('table tbody');
+  if (tbody) {
+    const observer = new MutationObserver(() => filtrarPorMes());
+    observer.observe(tbody, { childList: true });
+  }
+})();
+</script>
 </body>
 </html>
