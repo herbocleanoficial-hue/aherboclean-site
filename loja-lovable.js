@@ -56,28 +56,28 @@ const AVALIACOES_SERVICO = [
 ];
 
 const SERVICOS = [
-  { id:"limp-sofa", tipoCfg:"sofa", top:true, cat:"Sofás e Estofados", nome:"Sofá", tituloCard:"Limpeza de Sofá Retrátil", desc:"Tecnologia de ponta e extração a vácuo para remover sujeiras, ácaros e odores sem danificar o tecido. Resultado: estofado limpo, renovado e seco em poucas horas.", tempo:"1h 30min", precoLimp:338.60, precoImp:425.00, img:"midia/real/studio-sofa-retratil.jpg" },
-  { id:"limp-colchao", tipoCfg:"colchao", top:true, cat:"Colchões e Cama", nome:"Colchão", tituloCard:"Limpeza de Colchão (Solteiro, Padrão, Queen e King)", desc:"Extração profunda e sanitização frente e verso eliminando ácaros, fungos e manchas.", tempo:"1h", precoLimp:249.00, precoImp:319.00, img:"midia/real/studio-colchao.png" },
-  { id:"limp-travesseiro", tipoCfg:"padrao", top:true, cat:"Colchões e Cama", nome:"Travesseiro", tituloCard:"Limpeza de Travesseiro (por unidade)", desc:"Higienização profunda e sanitização antiácaros para travesseiros de pluma, viscoelástico ou fibra.", tempo:"15 min", precoLimp:2.50, precoImp:4.00, img:"midia/real/almofadas.jpg" },
-  { id:"limp-cadeira", tipoCfg:"cadeira", top:true, cat:"Cadeiras e Poltronas", nome:"Cadeira Estofada", tituloCard:"Limpeza de Cadeira Estofada", desc:"Higienização completa de cadeiras estofadas (Assento e Encosto ou Só Assento).", tempo:"20 min", precoLimp:55.00, precoImp:75.00, img:"midia/real/studio-cadeira.jpg" },
-  { id:"limp-persiana", tipoCfg:"padrao", top:true, cat:"Tapetes e Carpetes", nome:"Persiana (por folha)", tituloCard:"Limpeza de Persiana (por folha)", desc:"Higienização técnica e remoção de ácaros em persianas rolô, romana, vertical ou horizontal (valor por folha).", tempo:"40 min", precoLimp:115.00, precoImp:145.00, img:"midia/real/Persiana.jpg" },
-  { id:"limp-poltrona", tipoCfg:"padrao", top:true, cat:"Cadeiras e Poltronas", nome:"Poltrona", tituloCard:"Limpeza de Poltrona", desc:"Poltronas fixas, decorativas ou reclináveis (valor por unidade).", tempo:"40 min", precoLimp:169.00, precoImp:229.00, img:"midia/real/studio-poltrona-reclinavel.jpg" },
-  { id:"limp-tapete", tipoCfg:"padrao", top:true, cat:"Tapetes e Carpetes", nome:"Tapete", tituloCard:"Limpeza de Tapete", desc:"Limpeza técnica de tapetes de fibras naturais, sintéticas ou pelo alto.", tempo:"45 min", precoLimp:199.00, precoImp:259.00, img:"midia/real/studio-tapete.png" },
-  { id:"limp-ar", tipoCfg:"padrao", top:true, cat:"Itens Especiais", nome:"Ar Condicionado", tituloCard:"Limpeza de Ar Condicionado", desc:"Higienização técnica de filtros, serpentina e bandeja.", tempo:"1h", precoLimp:189.00, precoImp:189.00, img:"midia/real/studio-ar.png" },
-  { id:"limp-auto", tipoCfg:"padrao", top:true, cat:"Automotivo e Frota", nome:"Automóvel", tituloCard:"Limpeza de Automóvel", desc:"Higienização profunda de bancos e interior de veículos.", tempo:"2h 30min", precoLimp:319.00, precoImp:399.00, img:"midia/real/veículos.jpg" },
-  { id:"corp-esc", tipoCfg:"padrao", top:true, cat:"Corporativo", nome:"Escritório / CNPJ", tituloCard:"Higienização Corporativa (Escritório / CNPJ)", desc:"Cadeiras ergonômicas, poltronas de recepção e estofados empresariais.", tempo:"2h", precoLimp:299.00, precoImp:389.00, img:"midia/real/Ambiente corporativo.jpg" },
-  { id:"limp-aeronave", tipoCfg:"padrao", top:false, cat:"Automotivo e Frota", nome:"Aeronaves / Jatos", tituloCard:"Higienização de Aeronaves e Helicópteros", desc:"Limpeza técnica especializada e blindagem de poltronas em couro ou tecido para aviação executiva.", tempo:"3h", precoLimp:890.00, precoImp:1150.00, img:"midia/real/aeronaves.jpg" },
-  { id:"limp-teatro", tipoCfg:"padrao", top:false, cat:"Corporativo", nome:"Poltrona de Teatro", tituloCard:"Limpeza de Poltronas de Teatro (por assento)", desc:"Higienização profunda de poltronas estofadas de teatro e auditório.", tempo:"15 min", precoLimp:49.00, precoImp:65.00, img:"midia/real/teatro e cinema.jpg" },
-  { id:"limp-cinema", tipoCfg:"padrao", top:false, cat:"Corporativo", nome:"Poltrona de Cinema", tituloCard:"Limpeza de Poltronas de Cinema (por assento)", desc:"Extração profunda e remoção de odores em salas de cinema.", tempo:"15 min", precoLimp:49.00, precoImp:65.00, img:"midia/real/sala de cinema.jpg" },
-  { id:"limp-cortina", tipoCfg:"padrao", top:false, cat:"Tapetes e Carpetes", nome:"Cortina (por m²)", tituloCard:"Limpeza de Cortina (por m²)", desc:"Higienização e revitalização de cortinas de tecido, voil ou blackout.", tempo:"50 min", precoLimp:85.00, precoImp:105.00, img:"midia/real/cortinas.jpg" },
-  { id:"limp-box", tipoCfg:"padrao", top:false, cat:"Colchões e Cama", nome:"Base Box", tituloCard:"Limpeza de Base Box", desc:"Higienização externa de base box solteiro, casal ou queen.", tempo:"40 min", precoLimp:149.00, precoImp:199.00, img:"midia/real/base-box.jpg" },
-  { id:"limp-cabec", tipoCfg:"padrao", top:false, cat:"Colchões e Cama", nome:"Cabeceira Estofada", tituloCard:"Limpeza de Cabeceira Estofada", desc:"Limpeza profunda de cabeceiras em tecido, linho ou suede.", tempo:"50 min", precoLimp:179.00, precoImp:239.00, img:"midia/real/cabeceira.jpg" },
-  { id:"limp-canto", tipoCfg:"sofa", top:false, cat:"Sofás e Estofados", nome:"Canto Alemão", tituloCard:"Limpeza de Canto Alemão", desc:"Higienização completa de assentos e encostos sob medida.", tempo:"1h 30min", precoLimp:279.00, precoImp:369.00, img:"midia/real/canto alemão.jpg" },
-  { id:"limp-recam", tipoCfg:"padrao", top:false, cat:"Sofás e Estofados", nome:"Récamier / Divã", tituloCard:"Limpeza de Récamier / Divã", desc:"Limpeza profunda de récamier, divã ou calçadeira estofada.", tempo:"40 min", precoLimp:159.00, precoImp:219.00, img:"midia/real/recaimer.jpg" },
-  { id:"limp-puff", tipoCfg:"padrao", top:false, cat:"Sofás e Estofados", nome:"Puff", tituloCard:"Limpeza de Puff", desc:"Puff decorativo pequeno, médio ou baú.", tempo:"30 min", precoLimp:85.00, precoImp:119.00, img:"midia/real/puffs.jpg" },
-  { id:"limp-almofadas", tipoCfg:"padrao", top:false, cat:"Sofás e Estofados", nome:"Almofadas (por unidade)", tituloCard:"Limpeza de Almofadas Estofadas", desc:"Higienização profunda e impermeabilização de almofadas decorativas ou de encosto.", tempo:"20 min", precoLimp:35.00, precoImp:49.00, img:"midia/real/almofadas.jpg" },
-  { id:"limp-chaise", tipoCfg:"sofa", top:false, cat:"Sofás e Estofados", nome:"Sofá com Chaise", tituloCard:"Limpeza de Sofá com Chaise", desc:"Higienização completa de sofás em L ou com chaise prolongada.", tempo:"1h 40min", precoLimp:359.00, precoImp:449.00, img:"midia/real/sofá com chaise.jpg" },
-  { id:"limp-bebe", tipoCfg:"padrao", top:false, cat:"Itens Especiais", nome:"Bebê Conforto / Carrinho", tituloCard:"Limpeza de Bebê Conforto / Carrinho", desc:"Sanitização hipoalergênica segura para bebês.", tempo:"40 min", precoLimp:119.00, precoImp:169.00, img:"midia/real/bebe-conforto.jpg" }
+  { id:"limp-sofa", tipoCfg:"sofa", top:true, cat:"Sofás e Estofados", nome:"Sofá", tituloCard:"Limpeza de Sofá Retrátil", desc:"Tecnologia de ponta e extração a vácuo para remover sujeiras, ácaros e odores sem danificar o tecido. Resultado: estofado limpo, renovado e seco em poucas horas.", tempo:"1h 30min", precoLimp:338.60, precoImp:424.90, img:"midia/real/studio-sofa-retratil.jpg" },
+  { id:"limp-colchao", tipoCfg:"colchao", top:true, cat:"Colchões e Cama", nome:"Colchão", tituloCard:"Limpeza de Colchão (Solteiro, Padrão, Queen e King)", desc:"Extração profunda e sanitização frente e verso eliminando ácaros, fungos e manchas.", tempo:"1h", precoLimp:137.8125, precoImp:318.90, img:"midia/real/studio-colchao.png" },
+  { id:"limp-travesseiro", tipoCfg:"padrao", top:true, cat:"Colchões e Cama", nome:"Travesseiro", tituloCard:"Limpeza de Travesseiro (por unidade)", desc:"Higienização profunda e sanitização antiácaros para travesseiros de pluma, viscoelástico ou fibra.", tempo:"15 min", precoLimp:14.90, precoImp:22.40, img:"midia/real/almofadas.jpg" },
+  { id:"limp-cadeira", tipoCfg:"cadeira", top:true, cat:"Cadeiras e Poltronas", nome:"Cadeira Estofada", tituloCard:"Limpeza de Cadeira Estofada", desc:"Higienização completa de cadeiras estofadas (Assento e Encosto ou Só Assento).", tempo:"20 min", precoLimp:54.85, precoImp:74.90, img:"midia/real/studio-cadeira.jpg" },
+  { id:"limp-persiana", tipoCfg:"padrao", top:true, cat:"Tapetes e Carpetes", nome:"Persiana (por folha)", tituloCard:"Limpeza de Persiana (por folha)", desc:"Higienização técnica e remoção de ácaros em persianas rolô, romana, vertical ou horizontal (valor por folha).", tempo:"40 min", precoLimp:114.75, precoImp:144.80, img:"midia/real/Persiana.jpg" },
+  { id:"limp-poltrona", tipoCfg:"padrao", top:true, cat:"Cadeiras e Poltronas", nome:"Poltrona", tituloCard:"Limpeza de Poltrona", desc:"Poltronas fixas, decorativas ou reclináveis (valor por unidade).", tempo:"40 min", precoLimp:168.75, precoImp:228.90, img:"midia/real/studio-poltrona-reclinavel.jpg" },
+  { id:"limp-tapete", tipoCfg:"padrao", top:true, cat:"Tapetes e Carpetes", nome:"Tapete", tituloCard:"Limpeza de Tapete", desc:"Limpeza técnica de tapetes de fibras naturais, sintéticas ou pelo alto.", tempo:"45 min", precoLimp:198.65, precoImp:258.85, img:"midia/real/studio-tapete.png" },
+  { id:"limp-ar", tipoCfg:"padrao", top:true, cat:"Itens Especiais", nome:"Ar Condicionado", tituloCard:"Limpeza de Ar Condicionado", desc:"Higienização técnica de filtros, serpentina e bandeja.", tempo:"1h", precoLimp:188.90, precoImp:188.90, img:"midia/real/studio-ar.png" },
+  { id:"limp-auto", tipoCfg:"padrao", top:true, cat:"Automotivo e Frota", nome:"Automóvel", tituloCard:"Limpeza de Automóvel", desc:"Higienização profunda de bancos e interior de veículos.", tempo:"2h 30min", precoLimp:318.90, precoImp:398.90, img:"midia/real/veículos.jpg" },
+  { id:"corp-esc", tipoCfg:"padrao", top:true, cat:"Corporativo", nome:"Escritório / CNPJ", tituloCard:"Higienização Corporativa (Escritório / CNPJ)", desc:"Cadeiras ergonômicas, poltronas de recepção e estofados empresariais.", tempo:"2h", precoLimp:298.90, precoImp:388.90, img:"midia/real/Ambiente corporativo.jpg" },
+  { id:"limp-aeronave", tipoCfg:"padrao", top:false, cat:"Automotivo e Frota", nome:"Aeronaves / Jatos", tituloCard:"Higienização de Aeronaves e Helicópteros", desc:"Limpeza técnica especializada e blindagem de poltronas em couro ou tecido para aviação executiva.", tempo:"3h", precoLimp:889.85, precoImp:1149.85, img:"midia/real/aeronaves.jpg" },
+  { id:"limp-teatro", tipoCfg:"padrao", top:false, cat:"Corporativo", nome:"Poltrona de Teatro", tituloCard:"Limpeza de Poltronas de Teatro (por assento)", desc:"Higienização profunda de poltronas estofadas de teatro e auditório.", tempo:"15 min", precoLimp:48.90, precoImp:64.90, img:"midia/real/teatro e cinema.jpg" },
+  { id:"limp-cinema", tipoCfg:"padrao", top:false, cat:"Corporativo", nome:"Poltrona de Cinema", tituloCard:"Limpeza de Poltronas de Cinema (por assento)", desc:"Extração profunda e remoção de odores em salas de cinema.", tempo:"15 min", precoLimp:48.90, precoImp:64.90, img:"midia/real/sala de cinema.jpg" },
+  { id:"limp-cortina", tipoCfg:"padrao", top:false, cat:"Tapetes e Carpetes", nome:"Cortina (por m²)", tituloCard:"Limpeza de Cortina (por m²)", desc:"Higienização e revitalização de cortinas de tecido, voil ou blackout.", tempo:"50 min", precoLimp:84.90, precoImp:104.90, img:"midia/real/cortinas.jpg" },
+  { id:"limp-box", tipoCfg:"padrao", top:false, cat:"Colchões e Cama", nome:"Base Box", tituloCard:"Limpeza de Base Box", desc:"Higienização externa de base box solteiro, casal ou queen.", tempo:"40 min", precoLimp:148.90, precoImp:198.90, img:"midia/real/base-box.jpg" },
+  { id:"limp-cabec", tipoCfg:"padrao", top:false, cat:"Colchões e Cama", nome:"Cabeceira Estofada", tituloCard:"Limpeza de Cabeceira Estofada", desc:"Limpeza profunda de cabeceiras em tecido, linho ou suede.", tempo:"50 min", precoLimp:178.90, precoImp:238.90, img:"midia/real/cabeceira.jpg" },
+  { id:"limp-canto", tipoCfg:"sofa", top:false, cat:"Sofás e Estofados", nome:"Canto Alemão", tituloCard:"Limpeza de Canto Alemão", desc:"Higienização completa de assentos e encostos sob medida.", tempo:"1h 30min", precoLimp:278.90, precoImp:368.90, img:"midia/real/canto alemão.jpg" },
+  { id:"limp-recam", tipoCfg:"padrao", top:false, cat:"Sofás e Estofados", nome:"Récamier / Divã", tituloCard:"Limpeza de Récamier / Divã", desc:"Limpeza profunda de récamier, divã ou calçadeira estofada.", tempo:"40 min", precoLimp:158.90, precoImp:218.90, img:"midia/real/recaimer.jpg" },
+  { id:"limp-puff", tipoCfg:"padrao", top:false, cat:"Sofás e Estofados", nome:"Puff", tituloCard:"Limpeza de Puff", desc:"Puff decorativo pequeno, médio ou baú.", tempo:"30 min", precoLimp:84.90, precoImp:118.90, img:"midia/real/puffs.jpg" },
+  { id:"limp-almofadas", tipoCfg:"padrao", top:false, cat:"Sofás e Estofados", nome:"Almofadas (por unidade)", tituloCard:"Limpeza de Almofadas Estofadas", desc:"Higienização profunda e impermeabilização de almofadas decorativas ou de encosto.", tempo:"20 min", precoLimp:34.90, precoImp:48.90, img:"midia/real/almofadas.jpg" },
+  { id:"limp-chaise", tipoCfg:"sofa", top:false, cat:"Sofás e Estofados", nome:"Sofá com Chaise", tituloCard:"Limpeza de Sofá com Chaise", desc:"Higienização completa de sofás em L ou com chaise prolongada.", tempo:"1h 40min", precoLimp:358.90, precoImp:448.75, img:"midia/real/sofá com chaise.jpg" },
+  { id:"limp-bebe", tipoCfg:"padrao", top:false, cat:"Itens Especiais", nome:"Bebê Conforto / Carrinho", tituloCard:"Limpeza de Bebê Conforto / Carrinho", desc:"Sanitização hipoalergênica segura para bebês.", tempo:"40 min", precoLimp:118.80, precoImp:168.90, img:"midia/real/bebe-conforto.jpg" }
 ];
 
 const norm = s => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -775,20 +775,49 @@ if (btnCartTop && !document.getElementById("btn-meus-ped")) {
   }
 
   const subtotalDesc = cupomAtivo ? Math.round(tot * 0.90 * 100) / 100 : tot;
-    const taxaDeslocamento = (carrinho.length > 0 && subtotalDesc < 120) ? 55 : 0;
-    const totalFinal = Math.round((subtotalDesc + taxaDeslocamento) * 100) / 100;
+    const VALOR_MINIMO = 250.00;
+    const taxaServico = (carrinho.length > 0 && subtotalDesc < VALOR_MINIMO)
+      ? Math.round((VALOR_MINIMO - subtotalDesc) * 100) / 100
+      : 0;
+    const totalFinal = Math.round((subtotalDesc + taxaServico) * 100) / 100;
+    const parcela12x = Math.round((totalFinal / 12) * 100) / 100;
+    const progressoPct = Math.min(100, (subtotalDesc / VALOR_MINIMO) * 100);
 
     if (carrinho.length > 0 && liberado) {
       const txBox = document.createElement("div");
-      txBox.style.cssText = taxaDeslocamento > 0
-        ? "background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:8px 12px;font-size:.82rem;display:flex;justify-content:space-between;align-items:center;"
-        : "background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:10px;padding:8px 12px;font-size:.82rem;display:flex;justify-content:space-between;align-items:center;";
-      txBox.innerHTML = taxaDeslocamento > 0
-        ? "<span>🚗 <strong>Taxa de deslocamento</strong><br><small>Grátis para serviços a partir de R$ 120,00</small></span><strong>+ " + formatBRL(taxaDeslocamento) + "</strong>"
-        : "<span>🚗 <strong>Taxa de deslocamento</strong><br><small>Isento para serviços a partir de R$ 120,00</small></span><strong>GRÁTIS</strong>";
+      txBox.style.cssText = "background:#141418;border:1px solid rgba(212,175,55,0.3);color:#f5f5f7;border-radius:12px;padding:12px;font-size:.84rem;";
+
+      const barraHtml = taxaServico > 0
+        ? `<div style="margin-bottom:10px;">
+             <div style="font-size:.8rem;color:#e5e7eb;margin-bottom:5px;">Adicione mais <strong style="color:#22c55e;">${formatBRL(taxaServico)}</strong> para taxa GRÁTIS</div>
+             <div style="width:100%;height:5px;background:#27272a;border-radius:99px;overflow:hidden;">
+               <div style="width:${progressoPct}%;height:100%;background:#22c55e;transition:width .3s;"></div>
+             </div>
+           </div>`
+        : "";
+
+      txBox.innerHTML = `
+        ${barraHtml}
+        <div style="display:flex;justify-content:space-between;margin-bottom:5px;color:#d4d4d8;">
+          <span>Subtotal</span>
+          <span>${formatBRL(subtotalDesc)}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:#d4d4d8;">
+          <span>Taxa de serviço</span>
+          <span style="${taxaServico === 0 ? 'color:#22c55e;font-weight:700;' : ''}">${taxaServico > 0 ? formatBRL(taxaServico) : 'Grátis'}</span>
+        </div>
+      `;
       list.appendChild(txBox);
     }
-  document.getElementById("cart-total").textContent = liberado ? ("1x de " + formatBRL(totalFinal)) : "🔒 Oculto";
+    const cartTotEl = document.getElementById("cart-total");
+    if (cartTotEl) {
+      cartTotEl.innerHTML = liberado
+        ? `<div style="text-align:right;line-height:1.25;">
+             <div style="font-weight:700;">12x de ${formatBRL(parcela12x)}</div>
+             <div style="font-size:.76rem;color:#a1a1aa;font-weight:400;">${formatBRL(totalFinal)} à vista</div>
+           </div>`
+        : "🔒 Oculto";
+    }
   const act = document.getElementById("cart-action"); act.textContent = "";
   if (carrinho.length > 0) {
     const go = document.createElement("button"); go.className = "btn-green"; go.style.cssText = "width:100%;padding:13px;border-radius:999px;font-size:.98rem;";
@@ -1366,5 +1395,8 @@ window.abrirConsultaTicket = () => {
 
   pai.appendChild(box);
 })();
+
+
+
 
 
