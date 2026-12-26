@@ -825,7 +825,31 @@ if (btnCartTop && !document.getElementById("btn-meus-ped")) {
       go.textContent = "Informe seu CEP para continuar";
       go.onclick = () => pedirCepNoModal(() => abrirCarrinho());
     } else {
-      go.textContent = "Ver disponibilidade"; go.onclick = () => { fecharCarrinho(); abrirTelaAgendamentoCheckout(totalFinal, subtotalDesc, taxaServico); }; act.appendChild(go);
+      go.textContent = "Ver disponibilidade";
+      go.onclick = () => {
+        const step = document.getElementById("hc-agenda-step");
+        if (step && step.style.display === "none") {
+          step.style.display = "block";
+          carregarHorariosLivres();
+          go.textContent = "💳 Pagar Agora e Confirmar Agenda →";
+
+          if (!document.getElementById("btn-pagar-depois")) {
+            const btnDepois = document.createElement("button");
+            btnDepois.id = "btn-pagar-depois";
+            btnDepois.type = "button";
+            btnDepois.style.cssText = "width:100%;padding:12px;border-radius:999px;font-size:.92rem;font-weight:700;margin-top:8px;background:#18181b;color:#e5c158;border:1.5px solid #e5c158;cursor:pointer;";
+            btnDepois.textContent = "🤝 Pagar Após a Finalização do Serviço";
+            btnDepois.onclick = () => finalizarPedidoPosServico(totalFinal);
+            act.appendChild(btnDepois);
+          }
+
+          step.scrollIntoView({ behavior: "smooth" });
+        } else {
+          finalizarPedidoAsaas(totalFinal);
+        }
+      };
+    }
+    act.appendChild(go);
   }
   document.getElementById("drawer-bg").classList.add("open");
 };
@@ -1446,8 +1470,6 @@ window.abrirConsultaTicket = () => {
 
   pai.appendChild(box);
 })();
-
-
 
 
 
