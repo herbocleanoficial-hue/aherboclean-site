@@ -825,12 +825,36 @@ if (btnCartTop && !document.getElementById("btn-meus-ped")) {
       go.textContent = "Informe seu CEP para continuar";
       go.onclick = () => pedirCepNoModal(() => abrirCarrinho());
     } else {
-      go.textContent = "Ver disponibilidade"; go.onclick = () => { fecharCarrinho(); abrirTelaAgendamentoCheckout(totalFinal, subtotalDesc, taxaServico); }; act.appendChild(go);
+      go.textContent = "Ver disponibilidade";
+      go.onclick = () => {
+        const step = document.getElementById("hc-agenda-step");
+        if (step && step.style.display === "none") {
+          step.style.display = "block";
+          carregarHorariosLivres();
+          go.textContent = "💳 Pagar Agora e Confirmar Agenda →";
+
+          if (!document.getElementById("btn-pagar-depois")) {
+            const btnDepois = document.createElement("button");
+            btnDepois.id = "btn-pagar-depois";
+            btnDepois.type = "button";
+            btnDepois.style.cssText = "width:100%;padding:12px;border-radius:999px;font-size:.92rem;font-weight:700;margin-top:8px;background:#18181b;color:#e5c158;border:1.5px solid #e5c158;cursor:pointer;";
+            btnDepois.textContent = "🤝 Pagar Após a Finalização do Serviço";
+            btnDepois.onclick = () => finalizarPedidoPosServico(totalFinal);
+            act.appendChild(btnDepois);
+          }
+
+          step.scrollIntoView({ behavior: "smooth" });
+        } else {
+          finalizarPedidoAsaas(totalFinal);
+        }
+      };
+    }
+    act.appendChild(go);
   }
   document.getElementById("drawer-bg").classList.add("open");
 };
 
-window.abrirTelaAgendamentoCheckout = (totalFinal, subtotalDesc, taxaServico) => { let m = document.getElementById("hc-chk"); if (m) m.remove(); const amanha = new Date(Date.now() + 86400000).toISOString().split("T")[0]; const nSrv = carrinho.map(i => i.nome + (i.qtd > 1 ? " (" + i.qtd + "x)" : "")).join(", "); const nSalvo = tipoConta === "Pessoa Física" ? (userLogado?.user_metadata?.full_name || "") : (empresa?.razao || ""); const ds = ["DOM","SEG","TER","QUA","QUI","SEX","SÁB"]; let strip = ""; for (let i = 1; i <= 18; i++) { const d = new Date(Date.now() + i * 86400000), iso = d.toISOString().split("T")[0], w = d.getDay(), dom = w === 0; strip += `<button type="button" class="hc-dpill" data-d="${iso}" data-dom="${dom?1:0}" style="min-width:46px;padding:7px 4px;border-radius:10px;background:${dom?"rgba(239,68,68,.18)":(i===1?"rgba(34,197,94,.18)":"#18181b")};border:${dom?"1px solid rgba(239,68,68,.45)":(i===1?"2px solid #22c55e":"1px solid #3f3f46")};color:${dom?"#fca5a5":"#f5f5f7"};cursor:pointer;text-align:center;flex-shrink:0;"><div style="font-size:.65rem;font-weight:700">${ds[w]}</div><div style="font-size:.95rem;font-weight:800">${d.getDate()}</div></button>`; } m = document.createElement("div"); m.id = "hc-chk"; m.style.cssText = "position:fixed;inset:0;background:#0b0b0e;color:#f5f5f7;z-index:99999;overflow-y:auto;padding:20px 16px 40px;font-family:inherit;"; const p12 = formatBRL(Math.round((totalFinal/12)*100)/100); m.innerHTML = `<div style="max-width:740px;margin:0 auto;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;"><button id="hc-vlt" type="button" style="background:#18181b;color:#e5c158;border:1px solid rgba(212,175,55,.4);padding:8px 16px;border-radius:999px;font-weight:700;cursor:pointer;">‹ Voltar</button><div style="font-weight:800;color:#e5c158;border:1.5px solid #e5c158;padding:4px 12px;border-radius:6px;">HERBOCLEAN</div><div style="width:70px"></div></div><div style="display:flex;align-items:center;justify-content:space-between;max-width:460px;margin:0 auto 28px;"><div style="text-align:center"><div style="width:28px;height:28px;border-radius:50%;background:#22c55e;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 4px;">✓</div><div style="font-size:.78rem;color:#22c55e;font-weight:600;">Serviços</div></div><div style="flex:1;height:2px;background:#22c55e;margin:-16px 8px 0;"></div><div style="text-align:center"><div id="hc-d2" style="width:28px;height:28px;border-radius:50%;background:#22c55e;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 4px;">2</div><div style="font-size:.78rem;color:#22c55e;font-weight:700;">Agendamento</div></div><div id="hc-l2" style="flex:1;height:2px;background:#3f3f46;margin:-16px 8px 0;"></div><div style="text-align:center"><div id="hc-d3" style="width:28px;height:28px;border-radius:50%;background:#27272a;color:#a1a1aa;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 4px;">3</div><div id="hc-t3" style="font-size:.78rem;color:#a1a1aa;">Pagamento</div></div></div><div id="hc-e2"><h2 style="font-size:1.4rem;font-weight:800;margin:0 0 4px;">Agendamento dos serviços</h2><p style="color:#a1a1aa;font-size:.88rem;margin:0 0 18px;">Escolha a data e horário para cada serviço contratado.</p><div style="background:#141418;border:1px solid rgba(212,175,55,.35);border-radius:14px;padding:18px;margin-bottom:18px;"><div style="display:flex;justify-content:space-between;align-items:flex-start;"><div><strong style="font-size:1rem;display:block;margin-bottom:4px;">${nSrv}</strong><div id="hc-rtxt" style="font-size:.86rem;color:#d4d4d8;margin-bottom:6px;">Carregando horários...</div><button type="button" id="hc-alt" style="background:none;border:none;padding:0;color:#22c55e;font-weight:700;font-size:.86rem;text-decoration:underline;cursor:pointer;">Alterar data</button></div><div style="width:26px;height:26px;border-radius:50%;background:#22c55e;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;">✓</div></div><div id="hc-dp" style="display:none;margin-top:16px;padding-top:16px;border-top:1px solid #27272a;"><div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;">${strip}</div><div style="text-align:center;font-size:.75rem;color:#a1a1aa;margin:8px 0 12px;">ou escolha outra data</div><label style="display:block;font-weight:700;font-size:.86rem;margin-bottom:6px;">Qualquer data futura</label><input type="date" id="ag-data" min="${amanha}" value="${amanha}" style="width:100%;padding:11px;border-radius:10px;border:1px solid #3f3f46;background:#18181b;color:#f5f5f7;margin-bottom:14px;"><label style="display:block;font-weight:700;font-size:.86rem;margin-bottom:8px;">Horário preferido</label><select id="ag-hora" style="display:none"></select><div id="hc-hcards" style="display:grid;gap:8px;margin-bottom:16px;"></div><div style="display:flex;justify-content:flex-end;"><button type="button" id="hc-salv" style="background:#22c55e;color:#fff;border:none;padding:10px 26px;border-radius:999px;font-weight:700;cursor:pointer;">Salvar data</button></div></div></div><div style="margin-bottom:22px;"><label style="display:block;font-weight:700;font-size:.9rem;margin-bottom:8px;">Alguma observação para o agendamento?</label><textarea id="ag-obs" rows="3" placeholder="Ex: Rede elétrica 220v. Tocar no vizinho para abrir..." style="width:100%;padding:12px;border-radius:12px;border:1px solid #3f3f46;background:#141418;color:#f5f5f7;"></textarea></div><div style="display:flex;justify-content:flex-end;"><button type="button" id="hc-avc" style="background:#22c55e;color:#fff;border:none;padding:13px 36px;border-radius:999px;font-weight:700;cursor:pointer;">Avançar</button></div></div><div id="hc-e3" style="display:none;"><h2 style="font-size:1.4rem;font-weight:800;margin:0 0 16px;">Dados e Pagamento</h2><div style="background:#141418;border:1px solid rgba(212,175,55,.3);border-radius:14px;padding:16px;margin-bottom:16px;display:grid;gap:10px;"><input id="ag-nome" value="${nSalvo}" placeholder="👤 Nome Completo (Obrigatório)" style="width:100%;padding:11px;border-radius:8px;border:1px solid #3f3f46;background:#18181b;color:#f5f5f7;"><input id="ag-cpf" maxlength="14" placeholder="🪪 CPF ou CNPJ (Obrigatório para Pagamento Online)" style="width:100%;padding:11px;border-radius:8px;border:1px solid #3f3f46;background:#18181b;color:#f5f5f7;"><input id="ag-comp" placeholder="🏠 Número / Bloco / Apto" style="width:100%;padding:11px;border-radius:8px;border:1px solid #3f3f46;background:#18181b;color:#f5f5f7;"><input id="ag-whats" maxlength="15" placeholder="📱 WhatsApp com DDD" style="width:100%;padding:11px;border-radius:8px;border:1px solid #3f3f46;background:#18181b;color:#f5f5f7;"></div><div style="background:#141418;border:1px solid #27272a;border-radius:14px;padding:16px;margin-bottom:18px;"><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span>Subtotal</span><span>${formatBRL(subtotalDesc)}</span></div><div style="display:flex;justify-content:space-between;margin-bottom:10px;"><span>Taxa de serviço</span><span style="${taxaServico===0?"color:#22c55e;font-weight:700":""}">${taxaServico>0?formatBRL(taxaServico):"Grátis"}</span></div><div style="display:flex;justify-content:space-between;border-top:1px solid #27272a;padding-top:10px;"><strong>Total</strong><div style="text-align:right;"><div style="font-weight:800;color:#e5c158;">12x de ${p12}</div><div style="font-size:.8rem;color:#a1a1aa;">ou ${formatBRL(totalFinal)} à vista</div></div></div></div><div id="cart-action" style="display:grid;gap:10px;"><button type="button" class="btn-green" id="hc-pag1" style="width:100%;padding:14px;border-radius:999px;font-weight:700;">💳 Pagar Agora (Pix / Cartão) →</button><button type="button" id="btn-pagar-depois" style="width:100%;padding:13px;border-radius:999px;font-weight:700;background:#18181b;color:#e5c158;border:1.5px solid #e5c158;cursor:pointer;">🤝 Pagar Após a Finalização do Serviço</button></div></div></div>`; document.body.appendChild(m); const dtEl=document.getElementById("ag-data"),hrEl=document.getElementById("ag-hora"),hc=document.getElementById("hc-hcards"),rt=document.getElementById("hc-rtxt"),dp=document.getElementById("hc-dp"),ba=document.getElementById("hc-alt"); function rCards(){hc.innerHTML="";Array.from(hrEl.options).forEach(o=>{const s=hrEl.value===o.value&&!o.disabled,b=document.createElement("button");b.type="button";b.disabled=o.disabled;const pt=o.textContent.split("—");b.style.cssText=o.disabled?"width:100%;padding:12px;border-radius:10px;border:1px solid #27272a;background:#121215;color:#71717a;opacity:.6;":(s?"width:100%;padding:12px;border-radius:10px;border:1.5px solid #22c55e;background:rgba(34,197,94,.14);color:#f5f5f7;cursor:pointer;":"width:100%;padding:12px;border-radius:10px;border:1px solid #3f3f46;background:#18181b;color:#f5f5f7;cursor:pointer;");b.innerHTML=`<div style="font-weight:700">${pt[0].trim()}</div><div style="font-size:.76rem;color:#a1a1aa">${(pt[1]||"").trim()}</div>`;b.onclick=()=>{hrEl.value=o.value;rCards();uTxt();};hc.appendChild(b);});} function uTxt(){if(!dtEl.value)return;const p=dtEl.value.split("-"),o=hrEl.options[hrEl.selectedIndex];rt.textContent="Dia "+p[2]+"/"+p[1]+" - "+(o?o.textContent.split("—")[0].trim():"A definir");} m.querySelectorAll(".hc-dpill").forEach(pl=>{pl.onclick=async()=>{dtEl.value=pl.dataset.d;m.querySelectorAll(".hc-dpill").forEach(x=>x.style.border=x.dataset.d===dtEl.value?"2px solid #22c55e":(x.dataset.dom==="1"?"1px solid rgba(239,68,68,.45)":"1px solid #3f3f46"));await carregarHorariosLivres();rCards();uTxt();};}); dtEl.onchange=async()=>{await carregarHorariosLivres();rCards();uTxt();}; ba.onclick=()=>{dp.style.display="block";ba.style.display="none";}; document.getElementById("hc-salv").onclick=()=>{uTxt();dp.style.display="none";ba.style.display="inline-block";}; carregarHorariosLivres().then(()=>{rCards();uTxt();}); document.getElementById("hc-vlt").onclick=()=>{if(document.getElementById("hc-e3").style.display==="block"){document.getElementById("hc-e3").style.display="none";document.getElementById("hc-e2").style.display="block";document.getElementById("hc-l2").style.background="#3f3f46";document.getElementById("hc-d3").style.background="#27272a";}else{m.remove();abrirCarrinho();}}; document.getElementById("hc-avc").onclick=()=>{if(!dtEl.value||!hrEl.value)return alert("Selecione data e horário.");const obs=document.getElementById("ag-obs").value.trim(),cp=document.getElementById("ag-comp");if(obs&&!cp.value.includes("Obs:"))cp.value=(cp.value?cp.value+" | ":"")+"Obs: "+obs;document.getElementById("hc-e2").style.display="none";document.getElementById("hc-e3").style.display="block";document.getElementById("hc-d2").textContent="✓";document.getElementById("hc-l2").style.background="#22c55e";document.getElementById("hc-d3").style.background="#22c55e";document.getElementById("hc-d3").style.color="#fff";document.getElementById("hc-t3").style.color="#22c55e";}; document.getElementById("hc-pag1").onclick=()=>finalizarPedidoAsaas(totalFinal); document.getElementById("btn-pagar-depois").onclick=async()=>{await finalizarPedidoPosServico(totalFinal);if(carrinho.length===0)m.remove();}; }; window.carregarHorariosLivres = async () => {
+window.carregarHorariosLivres = async () => {
   const dt = document.getElementById("ag-data")?.value;
   const sel = document.getElementById("ag-hora");
   if (!dt || !sel) return;
@@ -899,16 +923,16 @@ window.finalizarPedidoPosServico = async (total) => {
       : [...carrinho];
 
     const { data: pedido, error } = await sb.from("pedidos").insert({
-      user_id: userLogado.id,
+      user_id: userLogado?.id || null,
       cliente_nome: nomeFinal,
-      cliente_email: userLogado.email,
+      cliente_email: userLogado?.email || "",
       cliente_documento: docFinal,
       cliente_endereco: endFinal,
       itens: itensFinal,
-      valor_total: Math.round(total * 100) / 100,
-      data_agendada: dt,
-      horario_agendado: hr,
-      status_pagamento: "PAGAR_APOS_SERVICO"
+      valor_total: total,
+      data_agendamento: dt,
+      horario_agendamento: hr,
+      status: "PAGAR_APOS_SERVICO"
     }).select().single();
 
     if (error) throw error;
@@ -925,7 +949,7 @@ window.finalizarPedidoPosServico = async (total) => {
     fecharCarrinho();
   } catch (err) {
     console.error("Erro ao agendar:", err);
-    alert("Erro ao agendar: " + (err?.message || "Verifique seu login e tente novamente."));
+    alert("Não foi possível concluir o agendamento. Tente novamente ou fale conosco no WhatsApp.");
     if (btnDepois) { btnDepois.disabled = false; btnDepois.textContent = "🤝 Pagar Após a Finalização do Serviço"; }
   }
 };
@@ -965,14 +989,11 @@ window.finalizarPedidoAsaas = async (total) => {
       cliente_email: userLogado.email,
       cliente_documento: cpfCnpjLimpo + " • " + docFinal,
       cliente_endereco: endFinal,
-      itens: (() => {
-        const sub = carrinho.reduce((a, b) => a + (b.preco * b.qtd), 0);
-        const subDesc = cupomAtivo ? Math.round(sub * 0.90 * 100) / 100 : sub;
-        const tx = Math.round((total - subDesc) * 100) / 100;
-        return tx > 0
-          ? [...carrinho, { id: "taxa-servico", nome: "Taxa de Serviço", detalhe: "Complemento pedido mínimo R$ 250,00", qtd: 1, preco: tx }]
-          : carrinho;
-      })(),
+      itens: (Math.round(total * 100) / 100) > carrinho.reduce((a, b) => a + (b.preco * b.qtd), 0) && !cupomAtivo
+        ? [...carrinho, { id: "taxa-deslocamento", nome: "Taxa de Deslocamento", detalhe: "Pedidos abaixo de R$ 120,00", qtd: 1, preco: 55 }]
+        : (cupomAtivo && Math.round(total * 100) / 100 >= 55 && Math.round((carrinho.reduce((a, b) => a + (b.preco * b.qtd), 0) * 0.90) * 100) / 100 < 120
+          ? [...carrinho, { id: "taxa-deslocamento", nome: "Taxa de Deslocamento", detalhe: "Pedidos abaixo de R$ 120,00", qtd: 1, preco: 55 }]
+          : carrinho),
       valor_total: Math.round(total * 100) / 100,
       data_agendada: dt,
       horario_agendado: hr,
@@ -1449,12 +1470,6 @@ window.abrirConsultaTicket = () => {
 
   pai.appendChild(box);
 })();
-
-
-
-
-
-
 
 
 
