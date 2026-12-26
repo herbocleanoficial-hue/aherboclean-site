@@ -780,7 +780,7 @@ if (btnCartTop && !document.getElementById("btn-meus-ped")) {
       ? Math.round((VALOR_MINIMO - subtotalDesc) * 100) / 100
       : 0;
     const totalFinal = Math.round((subtotalDesc + taxaServico) * 100) / 100;
-    const parcela12x = Math.round((totalFinal / 12) * 100) / 100;
+    const parcela12x = Math.round(((totalFinal * 1.1949) / 12) * 100) / 100;
     const progressoPct = Math.min(100, (subtotalDesc / VALOR_MINIMO) * 100);
 
     if (carrinho.length > 0 && liberado) {
@@ -1470,6 +1470,7 @@ window.abrirConsultaTicket = () => {
 
   pai.appendChild(box);
 })();
+
 
 
 
