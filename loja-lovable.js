@@ -825,23 +825,7 @@ if (btnCartTop && !document.getElementById("btn-meus-ped")) {
       go.textContent = "Informe seu CEP para continuar";
       go.onclick = () => pedirCepNoModal(() => abrirCarrinho());
     } else {
-      go.textContent = "Ver disponibilidade";
-      go.onclick = () => {
-        const step = document.getElementById("hc-agenda-step");
-        if (step && step.style.display === "none") {
-          step.style.display = "block";
-          carregarHorariosLivres();
-          go.textContent = "💳 Pagar Agora e Confirmar Agenda →";
-
-          
-
-          step.scrollIntoView({ behavior: "smooth" });
-        } else {
-          finalizarPedidoAsaas(totalFinal);
-        }
-      };
-    }
-    act.appendChild(go);
+      go.textContent = "Ver disponibilidade"; go.onclick = () => { fecharCarrinho(); abrirTelaAgendamentoCheckout(totalFinal, subtotalDesc, taxaServico); }; act.appendChild(go);
   }
   document.getElementById("drawer-bg").classList.add("open");
 };
@@ -1462,6 +1446,7 @@ window.abrirConsultaTicket = () => {
 
   pai.appendChild(box);
 })();
+
 
 
 
