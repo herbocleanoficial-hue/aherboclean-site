@@ -1,4 +1,4 @@
-const corsHeaders = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type" }
+﻿const corsHeaders = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type" }
 
 async function asaasFetch(url: string, apiKey: string, init?: RequestInit) {
   const res = await fetch(url, {
@@ -13,7 +13,7 @@ async function asaasFetch(url: string, apiKey: string, init?: RequestInit) {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders })
   try {
-    const { pedido_id, nome, email, valor, cpfCnpj, recorrencia } = await req.json()
+    const { pedido_id, nome, email, valor, cpfCnpj, recorrencia, billingType, creditCard, creditCardHolderInfo, installmentCount } = await req.json()
     let apiKey = (Deno.env.get("ASAAS_API_KEY") || "").trim().replace(/^["']|["']$/g, "")
     if (!apiKey) throw new Error("ASAAS_API_KEY vazia no Supabase.")
     if (!apiKey.startsWith("$")) apiKey = "$" + apiKey
@@ -38,20 +38,41 @@ Deno.serve(async (req) => {
 
     const venc = new Date(Date.now() + 86400000).toISOString().split("T")[0]
     const tagPlano = recorrencia && recorrencia !== "Única vez" ? ` • Plano ${recorrencia}` : ""
+    const tipo = billingType || "UNDEFINED"
+
+    const paymentBody: Record<string, unknown> = {
+      customer: customerId,
+      billingType: tipo,
+      value: Number(valor),
+      dueDate: venc,
+      description: `Herbo Clean #HC-${String(pedido_id).slice(0,6).toUpperCase()}${tagPlano}`,
+      externalReference: String(pedido_id)
+    }
+
+    if (tipo === "CREDIT_CARD" && creditCard) {
+      const parcelas = Math.max(1, Math.min(12, Number(installmentCount) || 1))
+      if (parcelas > 1) {
+        paymentBody.installmentCount = parcelas
+        paymentBody.totalValue = Number(valor)
+      }
+      paymentBody.creditCard = creditCard
+      paymentBody.creditCardHolderInfo = creditCardHolderInfo
+    }
+
     const cob = await asaasFetch(`${baseUrl}/payments`, apiKey, {
       method: "POST",
-      body: JSON.stringify({
-        customer: customerId,
-        billingType: "UNDEFINED",
-        value: Number(valor),
-        dueDate: venc,
-        description: `Herbo Clean #HC-${String(pedido_id).slice(0,6).toUpperCase()}${tagPlano}`,
-        externalReference: String(pedido_id)
-      })
+      body: JSON.stringify(paymentBody)
     })
-    if (!cob.invoiceUrl) throw new Error(cob.errors?.[0]?.description || "Erro ao gerar fatura no Asaas")
 
-    return new Response(JSON.stringify({ invoiceUrl: cob.invoiceUrl, id: cob.id }), {
+    if (cob.errors) throw new Error(cob.errors[0]?.description || "Pagamento recusado pelo Asaas")
+    if (!cob.id) throw new Error("Erro ao processar cobrança no Asaas")
+
+    let pixData = null
+    if (tipo === "PIX") {
+      pixData = await asaasFetch(`${baseUrl}/payments/${cob.id}/pixQrCode`, apiKey)
+    }
+
+    return new Response(JSON.stringify({ id: cob.id, status: cob.status, invoiceUrl: cob.invoiceUrl, pix: pixData }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" }
     })
   } catch (err) {
