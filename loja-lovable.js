@@ -925,7 +925,7 @@ window.finalizarPedidoAsaas = async (total) => {
 
 window.fecharCarrinho = () => document.getElementById("drawer-bg").classList.remove("open");
 
-document.getElementById("sel-regiao").style.display = "none"; const btnPj = document.getElementById("btn-pj"); if (btnPj && !document.getElementById("link-qs")) { const aQs = document.createElement("a"); aQs.id = "link-qs"; aQs.href = "quem-somos.html"; aQs.className = "btn-outline"; aQs.style.cssText = "text-decoration:none;margin-left:6px;"; aQs.textContent = "🌿 Quem Somos"; btnPj.parentNode.appendChild(aQs);
+document.getElementById("sel-regiao").style.display = "none"; const btnPj = document.getElementById("btn-pj"); if (btnPj && !document.getElementById("link-qs")) { const aQs = document.createElement("a"); aQs.id = "link-qs"; aQs.href = "quem-somos.html"; aQs.className = "btn-outline"; aQs.style.cssText = "text-decoration:none;margin-left:6px;"; aQs.textContent = "🌿 Quem Somos"; btnPj.parentNode.appendChild(aQs); const aBa = document.createElement("a"); aBa.id = "link-ba"; aBa.href = "antes-e-depois.html"; aBa.className = "btn-outline"; aBa.style.cssText = "text-decoration:none;margin-left:6px;"; aBa.textContent = "✨ Antes e Depois"; btnPj.parentNode.appendChild(aBa);
   const bTc = document.createElement("button");
   bTc.id = "btn-trabalhe";
   bTc.className = "btn-outline";
@@ -1366,4 +1366,5 @@ window.abrirConsultaTicket = () => {
 
   pai.appendChild(box);
 })();
+
 
