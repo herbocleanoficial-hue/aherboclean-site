@@ -890,7 +890,7 @@ window.dispararConversaoCompra = (pedidoId, valor) => {
   } catch (e) { console.warn("Erro tag conversao:", e); }
 };
 
-window.finalizarPedidoPosServico = async (total) => {
+window.finalizarPedidoPosServico = async (total) => { if (!userLogado) { alert("Por favor, faça login com sua conta Google no topo da página antes de confirmar o agendamento."); return; }
   const dt = document.getElementById("ag-data")?.value;
   const hr = document.getElementById("ag-hora")?.value;
   const nomeResp = (document.getElementById("ag-nome")?.value || "").trim();
@@ -930,9 +930,9 @@ window.finalizarPedidoPosServico = async (total) => {
       cliente_endereco: endFinal,
       itens: itensFinal,
       valor_total: total,
-      data_agendamento: dt,
-      horario_agendamento: hr,
-      status: "PAGAR_APOS_SERVICO"
+      data_agendada: dt,
+      horario_agendado: hr,
+      status_pagamento: "AGUARDANDO_ASAAS", observacoes: "PAGAR APÓS O SERVIÇO"
     }).select().single();
 
     if (error) throw error;
@@ -949,7 +949,7 @@ window.finalizarPedidoPosServico = async (total) => {
     fecharCarrinho();
   } catch (err) {
     console.error("Erro ao agendar:", err);
-    alert("Não foi possível concluir o agendamento. Tente novamente ou fale conosco no WhatsApp.");
+    alert("Erro: " + (err?.message || JSON.stringify(err)));
     if (btnDepois) { btnDepois.disabled = false; btnDepois.textContent = "🤝 Pagar Após a Finalização do Serviço"; }
   }
 };
@@ -1470,6 +1470,8 @@ window.abrirConsultaTicket = () => {
 
   pai.appendChild(box);
 })();
+
+
 
 
 
