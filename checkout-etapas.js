@@ -16,3 +16,4 @@ window.abrirModalTermosHC=()=>{let t=document.getElementById("hc-modal-termos");
 
 
 
+
