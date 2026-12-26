@@ -207,8 +207,157 @@ footer { background: #09090b !important; border-top: 1px solid rgba(212, 175, 55
     <span>🔒 Ambiente Verificado • LGPD & Proteção de Dados</span>
   </div>
 </footer>
+<style>
+  #hb-taxa-box {
+    background: #ffffff;
+    border-top: 1px solid #e5e7eb;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #374151;
+  }
+  #hb-taxa-aviso {
+    font-size: 13px;
+    color: #1f2937;
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+  #hb-barra-bg {
+    width: 100%;
+    height: 4px;
+    background: #e5e7eb;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  #hb-barra-fill {
+    height: 100%;
+    background: #10b981;
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .hb-linha-resumo {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-size: 14px;
+  }
+  .hb-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid #f3f4f6;
+  }
+  .hb-total-label { font-weight: 700; font-size: 16px; color: #111827; }
+  .hb-parcela { font-weight: 700; font-size: 16px; color: #111827; text-align: right; }
+  .hb-avista { font-size: 12px; color: #6b7280; text-align: right; margin-top: 2px; }
+</style>
+
+<script>
+(function() {
+  const VALOR_MINIMO = 250.00;
+  window.HERBOCLEAN_MINIMO = VALOR_MINIMO;
+
+  function parseBRL(str) {
+    if (!str) return 0;
+    const num = str.replace(/[^\d,]/g, '').replace(',', '.');
+    return parseFloat(num) || 0;
+  }
+
+  function formatBRL(val) {
+    return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+
+  // Calcula os valores exatos iguais às telas de referência
+  window.calcularTaxaHerboclean = function(subtotal) {
+    const taxa = (subtotal > 0 && subtotal < VALOR_MINIMO)
+      ? Number((VALOR_MINIMO - subtotal).toFixed(2))
+      : 0;
+    const total = Number((subtotal + taxa).toFixed(2));
+    const parcela12x = Number((total / 12).toFixed(2));
+    const progresso = Math.min(100, (subtotal / VALOR_MINIMO) * 100);
+    return { subtotal, taxa, total, parcela12x, progresso };
+  };
+
+  function atualizarPainelCarrinho() {
+    // Procura o container do carrinho ou resumo de valores na página
+    const possiveisTotais = Array.from(document.querySelectorAll('*')).filter(el =>
+      el.children.length === 0 && /R\$\s*\d+[\.,]\d{2}/.test(el.textContent)
+    );
+
+    const painel = document.querySelector('[class*="cart"], [class*="carrinho"], [id*="cart"], [id*="carrinho"], aside');
+    if (!painel) return;
+
+    // Detecta o subtotal atual exibido no carrinho
+    let subtotalAtual = 0;
+    const textos = painel.innerText.split('\n');
+    for (let i = 0; i < textos.length; i++) {
+      if (/subtotal|total/i.test(textos[i])) {
+        const val = parseBRL(textos[i]) || parseBRL(textos[i + 1]);
+        if (val > 0) { subtotalAtual = val; break; }
+      }
+    }
+
+    if (subtotalAtual <= 0) {
+      const boxExistente = document.getElementById('hb-taxa-box');
+      if (boxExistente) boxExistente.style.display = 'none';
+      return;
+    }
+
+    const dados = window.calcularTaxaHerboclean(subtotalAtual);
+
+    let box = document.getElementById('hb-taxa-box');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'hb-taxa-box';
+      const btnAcao = painel.querySelector('button');
+      if (btnAcao && btnAcao.parentElement) {
+        btnAcao.parentElement.insertBefore(box, btnAcao);
+      } else {
+        painel.appendChild(box);
+      }
+    }
+
+    box.style.display = 'block';
+    const barraHtml = dados.taxa > 0
+      ? `<div id="hb-taxa-aviso">Adicione mais <strong>${formatBRL(dados.taxa)}</strong> para taxa GRÁTIS</div>
+         <div id="hb-barra-bg"><div id="hb-barra-fill" style="width:${dados.progresso}%"></div></div>`
+      : '';
+
+    box.innerHTML = `
+      ${barraHtml}
+      <div class="hb-linha-resumo">
+        <span>Subtotal</span>
+        <span>${formatBRL(dados.subtotal)}</span>
+      </div>
+      <div class="hb-linha-resumo">
+        <span>Taxa de serviço</span>
+        <span style="${dados.taxa === 0 ? 'color:#10b981;font-weight:600;' : ''}">
+          ${dados.taxa > 0 ? formatBRL(dados.taxa) : 'Grátis'}
+        </span>
+      </div>
+      <div class="hb-total-row">
+        <span class="hb-total-label">Total</span>
+        <div>
+          <div class="hb-parcela">12x de ${formatBRL(dados.parcela12x)}</div>
+          <div class="hb-avista">${formatBRL(dados.total)} à vista</div>
+        </div>
+      </div>
+    `;
+  }
+
+  const observer = new MutationObserver(() => {
+    clearTimeout(window._hbTimer);
+    window._hbTimer = setTimeout(atualizarPainelCarrinho, 150);
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
+})();
+</script>
 </body>
 </html>
+
 
 
 
