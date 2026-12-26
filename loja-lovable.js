@@ -1154,7 +1154,7 @@ window.abrirMeusPedidos = async () => {
     const val = document.createElement("strong");
     val.textContent = "Total: " + formatBRL(Number(p.valor_total || 0));
     const waBtn = document.createElement("a");
-    waBtn.href = "https://api.whatshttps://app.com" + encodeURIComponent("Não estou conseguindo realizar o pagamento (Pedido " + numPedido + ")");
+    waBtn.href = "https://api.whatsapp.com/send?phone=5511926126244&text=" + encodeURIComponent("Não estou conseguindo realizar o pagamento (Pedido " + numPedido + ")");
     waBtn.target = "_blank";
     waBtn.style.cssText = "color:#e5c158;font-weight:700;font-size:.82rem;text-decoration:none;";
     waBtn.textContent = "💬 WhatsApp →";
@@ -1279,7 +1279,7 @@ window.abrirTrabalheConosco = () => {
       txtExp.value.trim() ? "• *Resumo:* " + txtExp.value.trim() : ""
     ].filter(Boolean).join("\n");
 
-    window.open("https://api.whatshttps://app.com" + encodeURIComponent(msg), "_blank");
+    window.open("https://api.whatsapp.com/send?phone=5511926126244&text=" + encodeURIComponent(msg), "_blank");
     bg.style.display = "none";
   };
 
@@ -1376,7 +1376,7 @@ window.abrirConsultaTicket = () => {
     });
 
     const wa = document.createElement("a");
-    wa.href = "https://api.whatshttps://app.com" + encodeURIComponent("Olá! Gostaria de falar sobre o meu Ticket #" + item.ticket);
+    wa.href = "https://api.whatsapp.com/send?phone=5511926126244&text=" + encodeURIComponent("Olá! Gostaria de falar sobre o meu Ticket #" + item.ticket);
     wa.target = "_blank";
     wa.style.cssText = "display:block;text-align:center;color:#e5c158;font-weight:700;font-size:.84rem;text-decoration:none;margin-top:6px;";
     wa.textContent = "💬 Dúvidas sobre este atendimento? Chamar no WhatsApp →";
@@ -1470,6 +1470,7 @@ window.abrirConsultaTicket = () => {
 
   pai.appendChild(box);
 })();
+
 
 
 
