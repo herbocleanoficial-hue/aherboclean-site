@@ -923,16 +923,16 @@ window.finalizarPedidoPosServico = async (total) => {
       : [...carrinho];
 
     const { data: pedido, error } = await sb.from("pedidos").insert({
-      user_id: userLogado?.id || null,
+      user_id: userLogado.id,
       cliente_nome: nomeFinal,
-      cliente_email: userLogado?.email || "",
+      cliente_email: userLogado.email,
       cliente_documento: docFinal,
       cliente_endereco: endFinal,
       itens: itensFinal,
-      valor_total: total,
-      data_agendamento: dt,
-      horario_agendamento: hr,
-      status: "PAGAR_APOS_SERVICO"
+      valor_total: Math.round(total * 100) / 100,
+      data_agendada: dt,
+      horario_agendado: hr,
+      status_pagamento: "PAGAR_APOS_SERVICO"
     }).select().single();
 
     if (error) throw error;
@@ -949,7 +949,7 @@ window.finalizarPedidoPosServico = async (total) => {
     fecharCarrinho();
   } catch (err) {
     console.error("Erro ao agendar:", err);
-    alert("Não foi possível concluir o agendamento. Tente novamente ou fale conosco no WhatsApp.");
+    alert("Erro ao agendar: " + (err?.message || "Verifique seu login e tente novamente."));
     if (btnDepois) { btnDepois.disabled = false; btnDepois.textContent = "🤝 Pagar Após a Finalização do Serviço"; }
   }
 };
@@ -989,11 +989,14 @@ window.finalizarPedidoAsaas = async (total) => {
       cliente_email: userLogado.email,
       cliente_documento: cpfCnpjLimpo + " • " + docFinal,
       cliente_endereco: endFinal,
-      itens: (Math.round(total * 100) / 100) > carrinho.reduce((a, b) => a + (b.preco * b.qtd), 0) && !cupomAtivo
-        ? [...carrinho, { id: "taxa-deslocamento", nome: "Taxa de Deslocamento", detalhe: "Pedidos abaixo de R$ 120,00", qtd: 1, preco: 55 }]
-        : (cupomAtivo && Math.round(total * 100) / 100 >= 55 && Math.round((carrinho.reduce((a, b) => a + (b.preco * b.qtd), 0) * 0.90) * 100) / 100 < 120
-          ? [...carrinho, { id: "taxa-deslocamento", nome: "Taxa de Deslocamento", detalhe: "Pedidos abaixo de R$ 120,00", qtd: 1, preco: 55 }]
-          : carrinho),
+      itens: (() => {
+        const sub = carrinho.reduce((a, b) => a + (b.preco * b.qtd), 0);
+        const subDesc = cupomAtivo ? Math.round(sub * 0.90 * 100) / 100 : sub;
+        const tx = Math.round((total - subDesc) * 100) / 100;
+        return tx > 0
+          ? [...carrinho, { id: "taxa-servico", nome: "Taxa de Serviço", detalhe: "Complemento pedido mínimo R$ 250,00", qtd: 1, preco: tx }]
+          : carrinho;
+      })(),
       valor_total: Math.round(total * 100) / 100,
       data_agendada: dt,
       horario_agendado: hr,
@@ -1470,6 +1473,7 @@ window.abrirConsultaTicket = () => {
 
   pai.appendChild(box);
 })();
+
 
 
 
