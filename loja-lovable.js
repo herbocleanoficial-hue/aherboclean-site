@@ -281,18 +281,18 @@ function pedirCepNoModal(aoConfirmar) {
   overlay.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:998;display:flex;align-items:center;justify-content:center;padding:16px;";
 
   const popup = document.createElement("div");
-  popup.style.cssText = "background:#fff;border-radius:18px;max-width:410px;width:100%;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.3);text-align:left;";
+  popup.style.cssText = "background:#141418;color:#f5f5f7;border:1px solid rgba(212,175,55,0.3);border-radius:18px;max-width:410px;width:100%;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.3);text-align:left;";
 
   const h3 = document.createElement("h3");
-  h3.style.cssText = "font-size:1.25rem;color:#12261c;margin-bottom:6px;";
+  h3.style.cssText = "font-size:1.25rem;color:#f5f5f7;margin-bottom:6px;";
   h3.textContent = "Primeira vez por aqui?";
 
   const sub = document.createElement("p");
-  sub.style.cssText = "font-size:.86rem;color:#566a5f;margin-bottom:16px;line-height:1.4;";
+  sub.style.cssText = "font-size:.86rem;color:#a1a1aa;margin-bottom:16px;line-height:1.4;";
   sub.textContent = "Insira seu CEP para visualizar os preços compatíveis com sua região.";
 
   const lbl = document.createElement("label");
-  lbl.style.cssText = "display:block;font-size:.78rem;font-weight:700;color:#2c4236;margin-bottom:6px;";
+  lbl.style.cssText = "display:block;font-size:.78rem;font-weight:700;color:#d4d4d8;margin-bottom:6px;";
   lbl.textContent = "Informe seu CEP*";
 
   const inp = document.createElement("input");
@@ -302,7 +302,7 @@ function pedirCepNoModal(aoConfirmar) {
   inp.style.cssText = "width:100%;padding:12px 14px;border:1.5px solid #cbd9d0;border-radius:10px;font-size:1rem;outline:none;margin-bottom:10px;";
 
   const stMsg = document.createElement("div");
-  stMsg.style.cssText = "font-size:.82rem;font-weight:700;color:#147a43;min-height:18px;margin-bottom:10px;";
+  stMsg.style.cssText = "font-size:.82rem;font-weight:700;color:#e5c158;min-height:18px;margin-bottom:10px;";
 
   const btnConf = document.createElement("button");
   btnConf.className = "btn-green";
@@ -310,7 +310,7 @@ function pedirCepNoModal(aoConfirmar) {
   btnConf.textContent = "Confirmar CEP e Ver Preços";
 
   const lockNote = document.createElement("div");
-  lockNote.style.cssText = "text-align:center;font-size:.78rem;color:#566a5f;";
+  lockNote.style.cssText = "text-align:center;font-size:.78rem;color:#a1a1aa;";
   lockNote.textContent = "🔒 Seus dados estão seguros com a gente";
 
   inp.oninput = async e => {
@@ -346,25 +346,25 @@ window.abrirConfiguradorServico = (s) => {
   bg.style.display = "flex";
 
   const box = document.createElement("div");
-  box.style.cssText = "background:#fff;border-radius:18px;max-width:480px;width:100%;max-height:92vh;overflow-y:auto;padding:22px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.25);";
+  box.style.cssText = "background:#141418;color:#f5f5f7;border:1px solid rgba(212,175,55,0.3);border-radius:18px;max-width:480px;width:100%;max-height:92vh;overflow-y:auto;padding:22px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.25);";
 
   const topBar = document.createElement("div");
   topBar.style.cssText = "display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;";
   const backLink = document.createElement("button");
   backLink.textContent = "←";
-  backLink.style.cssText = "background:none;border:none;font-size:1.2rem;font-weight:700;cursor:pointer;color:#147a43;margin-right:8px;";
+  backLink.style.cssText = "background:none;border:none;font-size:1.2rem;font-weight:700;cursor:pointer;color:#e5c158;margin-right:8px;";
   backLink.onclick = () => abrirDetalhesServico(s);
   const title = document.createElement("h3");
-  title.style.cssText = "font-size:1.25rem;color:#12261c;margin:0;flex:1;";
+  title.style.cssText = "font-size:1.25rem;color:#f5f5f7;margin:0;flex:1;";
   title.textContent = s.nome;
   const closeBtn = document.createElement("button");
   closeBtn.textContent = "✕";
-  closeBtn.style.cssText = "background:none;border:none;font-size:1.25rem;font-weight:700;cursor:pointer;color:#566a5f;";
+  closeBtn.style.cssText = "background:none;border:none;font-size:1.25rem;font-weight:700;cursor:pointer;color:#a1a1aa;";
   closeBtn.onclick = () => { bg.style.display = "none"; };
   topBar.append(backLink, title, closeBtn);
 
   const rating = document.createElement("div");
-  rating.style.cssText = "font-size:.82rem;color:#147a43;font-weight:700;margin-bottom:16px;";
+  rating.style.cssText = "font-size:.82rem;color:#e5c158;font-weight:700;margin-bottom:16px;";
   rating.textContent = "20965 avaliações ⭐ 5";
   box.append(topBar, rating);
 
@@ -384,7 +384,7 @@ window.abrirConfiguradorServico = (s) => {
     const wrap = document.createElement("div");
     wrap.style.marginBottom = "16px";
     const lbl = document.createElement("strong");
-    lbl.style.cssText = "display:block;font-size:.88rem;color:#12261c;margin-bottom:10px;";
+    lbl.style.cssText = "display:block;font-size:.88rem;color:#f5f5f7;margin-bottom:10px;";
     lbl.textContent = titulo;
     const row = document.createElement("div");
     row.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;";
@@ -398,8 +398,8 @@ window.abrirConfiguradorServico = (s) => {
         b.textContent = op;
         const isNum = typeof op === "number";
         b.style.cssText = isNum
-          ? (ativo ? "width:34px;height:34px;border-radius:999px;border:1.5px solid #2b2b2b;background:#2b2b2b;color:#fff;font-weight:700;font-size:.82rem;cursor:pointer;" : "width:34px;height:34px;border-radius:999px;border:1px solid #d0d7d3;background:#fff;color:#2c4236;font-weight:600;font-size:.82rem;cursor:pointer;")
-          : (ativo ? "padding:7px 14px;border-radius:999px;border:1.5px solid #2b2b2b;background:#2b2b2b;color:#fff;font-weight:700;font-size:.82rem;cursor:pointer;" : "padding:7px 14px;border-radius:999px;border:1px solid #d0d7d3;background:#fff;color:#2c4236;font-weight:600;font-size:.82rem;cursor:pointer;");
+          ? (ativo ? "width:34px;height:34px;border-radius:999px;border:1.5px solid #2b2b2b;background:#2b2b2b;color:#fff;font-weight:700;font-size:.82rem;cursor:pointer;" : "width:34px;height:34px;border-radius:999px;border:1px solid #d0d7d3;background:#141418;color:#f5f5f7;border:1px solid rgba(212,175,55,0.3);color:#d4d4d8;font-weight:600;font-size:.82rem;cursor:pointer;")
+          : (ativo ? "padding:7px 14px;border-radius:999px;border:1.5px solid #2b2b2b;background:#2b2b2b;color:#fff;font-weight:700;font-size:.82rem;cursor:pointer;" : "padding:7px 14px;border-radius:999px;border:1px solid #d0d7d3;background:#141418;color:#f5f5f7;border:1px solid rgba(212,175,55,0.3);color:#d4d4d8;font-weight:600;font-size:.82rem;cursor:pointer;");
         b.onclick = () => { setter(op); render(); if (extraEl) extraEl(); atualizarPrecoBtn(); };
         row.appendChild(b);
       });
@@ -414,7 +414,7 @@ window.abrirConfiguradorServico = (s) => {
     criarPills("Qual o número de pessoas sentadas?", listaLug, () => cfg.lugares, v => cfg.lugares = v);
 
     const legenda = document.createElement("div");
-    legenda.style.cssText = "display:flex;align-items:center;gap:12px;margin:-6px 0 16px;font-size:.78rem;color:#566a5f;line-height:1.35;";
+    legenda.style.cssText = "display:flex;align-items:center;gap:12px;margin:-6px 0 16px;font-size:.78rem;color:#a1a1aa;line-height:1.35;";
     const miniImg = document.createElement("img");
     miniImg.src = s.img;
     miniImg.style.cssText = "width:64px;height:48px;object-fit:cover;border-radius:8px;flex-shrink:0;";
@@ -424,7 +424,7 @@ window.abrirConfiguradorServico = (s) => {
     box.appendChild(legenda);
 
     const descMod = document.createElement("p");
-    descMod.style.cssText = "font-size:.78rem;color:#566a5f;line-height:1.4;margin:-6px 0 16px;";
+    descMod.style.cssText = "font-size:.78rem;color:#a1a1aa;line-height:1.4;margin:-6px 0 16px;";
     descMod.textContent = DESC_MODELOS[cfg.modelo];
 
     criarPills("Qual o modelo?", ["Sofá Retrátil", "Sofá Comum", "Sofá de Canto", "Sofá com Chaise", "Sofá-Cama"], () => cfg.modelo, v => cfg.modelo = v, () => { descMod.textContent = DESC_MODELOS[cfg.modelo]; });
@@ -441,15 +441,15 @@ window.abrirConfiguradorServico = (s) => {
   const freqWrap = document.createElement("div");
   freqWrap.style.marginBottom = "16px";
   const freqTit = document.createElement("strong");
-  freqTit.style.cssText = "display:block;font-size:.88rem;color:#12261c;margin-bottom:8px;";
+  freqTit.style.cssText = "display:block;font-size:.88rem;color:#f5f5f7;margin-bottom:8px;";
   freqTit.textContent = "Você quer realizar o serviço com qual frequência?";
 
   const freqCard = document.createElement("div");
-  freqCard.style.cssText = "background:#f6f9f7;border:1px solid #e1ebe5;border-radius:14px;padding:12px;";
+  freqCard.style.cssText = "background:#1a1a20;border:1px solid rgba(212,175,55,0.22);border-radius:14px;padding:12px;";
   const freqBtns = document.createElement("div");
   freqBtns.style.cssText = "display:flex;gap:8px;margin-bottom:10px;";
   const freqBullets = document.createElement("div");
-  freqBullets.style.cssText = "display:flex;flex-direction:column;gap:5px;font-size:.78rem;color:#2c4236;";
+  freqBullets.style.cssText = "display:flex;flex-direction:column;gap:5px;font-size:.78rem;color:#d4d4d8;";
 
   function renderFreq() {
     freqBtns.textContent = "";
@@ -460,7 +460,7 @@ window.abrirConfiguradorServico = (s) => {
       b.textContent = f;
       b.style.cssText = ativo
         ? "padding:6px 14px;border-radius:999px;border:1.5px solid #2b2b2b;background:#2b2b2b;color:#fff;font-weight:700;font-size:.8rem;cursor:pointer;"
-        : "padding:6px 14px;border-radius:999px;border:1px solid #d0d7d3;background:#fff;color:#2c4236;font-weight:600;font-size:.8rem;cursor:pointer;";
+        : "padding:6px 14px;border-radius:999px;border:1px solid #d0d7d3;background:#141418;color:#f5f5f7;border:1px solid rgba(212,175,55,0.3);color:#d4d4d8;font-weight:600;font-size:.8rem;cursor:pointer;";
       b.onclick = () => { cfg.frequencia = f; renderFreq(); atualizarPrecoBtn(); };
       freqBtns.appendChild(b);
     });
@@ -479,13 +479,13 @@ window.abrirConfiguradorServico = (s) => {
   const servWrap = document.createElement("div");
   servWrap.style.marginBottom = "16px";
   const servTit = document.createElement("strong");
-  servTit.style.cssText = "display:block;font-size:.88rem;color:#12261c;margin-bottom:8px;";
+  servTit.style.cssText = "display:block;font-size:.88rem;color:#f5f5f7;margin-bottom:8px;";
   servTit.textContent = "Quais serviços você quer realizar?";
   servWrap.appendChild(servTit);
 
   ["Limpeza e Impermeabilização", "Limpeza", "Impermeabilização"].forEach(opt => {
     const lbl = document.createElement("label");
-    lbl.style.cssText = "display:flex;align-items:center;gap:10px;padding:6px 0;font-size:.86rem;color:#2c4236;cursor:pointer;";
+    lbl.style.cssText = "display:flex;align-items:center;gap:10px;padding:6px 0;font-size:.86rem;color:#d4d4d8;cursor:pointer;";
     const rad = document.createElement("input");
     rad.type = "radio";
     rad.name = "hc-tipo-serv";
@@ -502,10 +502,10 @@ window.abrirConfiguradorServico = (s) => {
   const addWrap = document.createElement("div");
   addWrap.style.marginBottom = "18px";
   const addTit = document.createElement("strong");
-  addTit.style.cssText = "display:block;font-size:.88rem;color:#12261c;margin-bottom:8px;";
+  addTit.style.cssText = "display:block;font-size:.88rem;color:#f5f5f7;margin-bottom:8px;";
   addTit.textContent = "Quais serviços adicionais você quer contratar?";
   const petLbl = document.createElement("label");
-  petLbl.style.cssText = "display:flex;align-items:center;gap:10px;font-size:.86rem;color:#2c4236;cursor:pointer;";
+  petLbl.style.cssText = "display:flex;align-items:center;gap:10px;font-size:.86rem;color:#d4d4d8;cursor:pointer;";
   const petChk = document.createElement("input");
   petChk.type = "checkbox";
   petChk.style.accentColor = "#1ea861";
@@ -626,23 +626,23 @@ window.abrirCarrinho = async () => {
   let tot = 0;
 
   const locCard = document.createElement("div");
-  locCard.style.cssText = "border:1px solid #dcebe2;border-radius:12px;padding:10px 12px;background:#fafdfb;margin-bottom:6px;font-size:.84rem;";
+  locCard.style.cssText = "border:1px solid rgba(212,175,55,0.25);border-radius:12px;padding:10px 12px;background:#1a1a20;margin-bottom:6px;font-size:.84rem;";
   const locTop = document.createElement("div");
-  locTop.style.cssText = "font-weight:700;color:#12261c;";
+  locTop.style.cssText = "font-weight:700;color:#f5f5f7;";
   locTop.textContent = "📍 " + (tipoConta === "Pessoa Física" ? (dadosCep?.cep || "Informe o CEP") : (empresa?.cnpj || "Informe o CNPJ"));
   const locSub = document.createElement("div");
-  locSub.style.cssText = "color:#147a43;font-size:.78rem;margin-top:2px;";
+  locSub.style.cssText = "color:#e5c158;font-size:.78rem;margin-top:2px;";
   locSub.textContent = tipoConta === "Pessoa Física" ? (dadosCep?.end || "Adicionar endereço") : (empresa?.end || "Consultar CNPJ");
   locCard.append(locTop, locSub);
   list.appendChild(locCard);
 
   if (carrinho.length === 0) {
-    const p = document.createElement("p"); p.style.cssText = "text-align:center;color:#566a5f;margin-top:30px;"; p.textContent = "Carrinho vazio."; list.appendChild(p);
+    const p = document.createElement("p"); p.style.cssText = "text-align:center;color:#a1a1aa;margin-top:30px;"; p.textContent = "Carrinho vazio."; list.appendChild(p);
   } else {
     carrinho.forEach((it, i) => {
       tot += it.preco * it.qtd;
       const card = document.createElement("div");
-      card.style.cssText = "border:1px solid #e2ede6;border-radius:14px;padding:12px;background:#fff;";
+      card.style.cssText = "border:1px solid #e2ede6;border-radius:14px;padding:12px;background:#141418;color:#f5f5f7;border:1px solid rgba(212,175,55,0.3);";
 
       const top = document.createElement("div");
       top.style.cssText = "display:flex;gap:10px;align-items:flex-start;";
@@ -653,10 +653,10 @@ window.abrirCarrinho = async () => {
       const mid = document.createElement("div");
       mid.style.flex = "1";
       const nm = document.createElement("strong");
-      nm.style.cssText = "display:block;color:#147a43;font-size:.92rem;";
+      nm.style.cssText = "display:block;color:#e5c158;font-size:.92rem;";
       nm.textContent = it.nome;
       const dt = document.createElement("div");
-      dt.style.cssText = "font-size:.76rem;color:#566a5f;line-height:1.35;margin-top:2px;";
+      dt.style.cssText = "font-size:.76rem;color:#a1a1aa;line-height:1.35;margin-top:2px;";
       dt.textContent = it.detalhe || "";
       mid.append(nm, dt);
 
@@ -717,7 +717,7 @@ if (btnCartTop && !document.getElementById("btn-meus-ped")) {
       qCtl.append(bm, qs, bp);
 
       const val = document.createElement("strong");
-      val.style.cssText = "font-size:.98rem;color:#12261c;";
+      val.style.cssText = "font-size:.98rem;color:#f5f5f7;";
       val.textContent = liberado ? formatBRL(it.preco * it.qtd) : "🔒 Oculto";
       bot.append(qCtl, val);
 
@@ -727,19 +727,19 @@ if (btnCartTop && !document.getElementById("btn-meus-ped")) {
 
     const moreBtn = document.createElement("button");
     moreBtn.textContent = "+ Adicionar mais itens";
-    moreBtn.style.cssText = "width:100%;padding:10px;border:1.5px solid #22c55e;background:#fff;color:#147a43;border-radius:999px;font-weight:700;font-size:.86rem;cursor:pointer;";
+    moreBtn.style.cssText = "width:100%;padding:10px;border:1.5px solid #22c55e;background:#141418;color:#f5f5f7;border:1px solid rgba(212,175,55,0.3);color:#e5c158;border-radius:999px;font-weight:700;font-size:.86rem;cursor:pointer;";
     moreBtn.onclick = fecharCarrinho;
     list.appendChild(moreBtn);
 
     const cupRow = document.createElement("div");
-    cupRow.style.cssText = "display:flex;gap:8px;align-items:center;border:1px solid #cce3d5;border-radius:999px;padding:6px 12px;background:#fff;";
+    cupRow.style.cssText = "display:flex;gap:8px;align-items:center;border:1px solid #cce3d5;border-radius:999px;padding:6px 12px;background:#141418;color:#f5f5f7;border:1px solid rgba(212,175,55,0.3);";
     const cupInp = document.createElement("input");
     cupInp.placeholder = "🎟️ Cupom de desconto (ex: HERBO10)";
     cupInp.value = cupomAtivo || "";
     cupInp.style.cssText = "flex:1;border:none;outline:none;font-size:.82rem;background:transparent;";
     const cupBtn = document.createElement("button");
     cupBtn.textContent = cupomAtivo ? "✓ Aplicado" : "Aplicar";
-    cupBtn.style.cssText = "background:none;border:none;color:#147a43;font-weight:700;font-size:.82rem;cursor:pointer;";
+    cupBtn.style.cssText = "background:none;border:none;color:#e5c158;font-weight:700;font-size:.82rem;cursor:pointer;";
     cupBtn.onclick = () => {
       const cod = cupInp.value.trim().toUpperCase();
       if (cod === "HERBO10" || cod === "PRIMEIRA10") { cupomAtivo = cod; abrirCarrinho(); }
@@ -757,7 +757,7 @@ if (btnCartTop && !document.getElementById("btn-meus-ped")) {
     agWrap.id = "hc-agenda-step";
     agWrap.style.cssText = "display:none;background:#f4faf6;border:1px solid #cbe0d3;border-radius:12px;padding:12px;";
     const amanha = new Date(Date.now() + 86400000).toISOString().split("T").shift();
-    const agTit = document.createElement("strong"); agTit.style.cssText = "color:#147a43;font-size:.88rem;display:block;margin-bottom:8px;"; agTit.textContent = "📅 Escolha Data e Horário (Seg a Dom • Comercial e Noturno):";
+    const agTit = document.createElement("strong"); agTit.style.cssText = "color:#e5c158;font-size:.88rem;display:block;margin-bottom:8px;"; agTit.textContent = "📅 Escolha Data e Horário (Seg a Dom • Comercial e Noturno):";
     const dtInp = document.createElement("input"); dtInp.type = "date"; dtInp.id = "ag-data"; dtInp.className = "cnpj-inp"; dtInp.style.cssText = "width:100%;margin-bottom:8px;"; dtInp.min = amanha; dtInp.value = amanha; dtInp.onchange = carregarHorariosLivres;
     const hrSel = document.createElement("select"); hrSel.id = "ag-hora"; hrSel.className = "cnpj-inp"; hrSel.style.cssText = "width:100%;margin-bottom:8px;";
     const cpfInp = document.createElement("input"); cpfInp.type = "text"; cpfInp.id = "ag-cpf"; cpfInp.className = "cnpj-inp"; cpfInp.style.cssText = "width:100%;margin-bottom:8px;"; cpfInp.placeholder = "🪪 CPF (11 dígitos) ou CNPJ para Pagamento"; cpfInp.maxLength = 14; const nmInp = document.createElement("input"); nmInp.type = "text"; nmInp.id = "ag-nome"; nmInp.className = "cnpj-inp"; nmInp.style.cssText = "width:100%;margin-bottom:8px;"; nmInp.placeholder = "👤 Nome Completo do Responsável (Obrigatório)"; nmInp.required = true;
@@ -962,15 +962,15 @@ window.abrirMeusPedidos = async () => {
   bg.textContent = "";
   bg.style.display = "flex";
   const box = document.createElement("div");
-  box.style.cssText = "background:#fff;border-radius:18px;max-width:680px;width:100%;max-height:90vh;overflow-y:auto;padding:24px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.28);";
+  box.style.cssText = "background:#141418;color:#f5f5f7;border:1px solid rgba(212,175,55,0.3);border-radius:18px;max-width:680px;width:100%;max-height:90vh;overflow-y:auto;padding:24px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.28);";
   const top = document.createElement("div");
   top.style.cssText = "display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e6efe9;padding-bottom:12px;margin-bottom:16px;";
   const tit = document.createElement("h3");
-  tit.style.cssText = "font-size:1.25rem;color:#12261c;margin:0;";
+  tit.style.cssText = "font-size:1.25rem;color:#f5f5f7;margin:0;";
   tit.textContent = "📦 Meus Pedidos e Agendamentos";
   const close = document.createElement("button");
   close.textContent = "✕";
-  close.style.cssText = "background:#f1f7f3;border:none;border-radius:999px;width:32px;height:32px;font-weight:800;cursor:pointer;color:#147a43;";
+  close.style.cssText = "background:#f1f7f3;border:none;border-radius:999px;width:32px;height:32px;font-weight:800;cursor:pointer;color:#e5c158;";
   close.onclick = () => { bg.style.display = "none"; };
   top.append(tit, close);
   box.appendChild(top);
@@ -984,7 +984,7 @@ window.abrirMeusPedidos = async () => {
   body.textContent = "";
   if (error || !pedidos || pedidos.length === 0) {
     const vazio = document.createElement("p");
-    vazio.style.cssText = "text-align:center;color:#566a5f;padding:24px 0;";
+    vazio.style.cssText = "text-align:center;color:#a1a1aa;padding:24px 0;";
     vazio.textContent = "Você ainda não possui pedidos registrados nesta conta.";
     body.appendChild(vazio);
     return;
@@ -993,11 +993,11 @@ window.abrirMeusPedidos = async () => {
   pedidos.forEach(p => {
     const numPedido = "#HC-" + String(p.id).replace(/-/g, "").slice(0, 6).toUpperCase();
     const card = document.createElement("div");
-    card.style.cssText = "border:1px solid #dcebe2;border-radius:14px;padding:14px;background:#fafdfb;";
+    card.style.cssText = "border:1px solid rgba(212,175,55,0.25);border-radius:14px;padding:14px;background:#1a1a20;";
     const head = document.createElement("div");
     head.style.cssText = "display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;";
     const numSpan = document.createElement("strong");
-    numSpan.style.cssText = "font-size:.95rem;color:#12261c;";
+    numSpan.style.cssText = "font-size:.95rem;color:#f5f5f7;";
     numSpan.textContent = "Pedido " + numPedido;
     const badge = document.createElement("span");
     const pago = p.status_pagamento === "PAGO" || p.status_pagamento === "CONFIRMED";
@@ -1032,7 +1032,7 @@ window.abrirMeusPedidos = async () => {
         const step = document.createElement("div");
         step.style.cssText = feito
           ? "background:#dcfce7;color:#166534;border:1px solid #86efac;border-radius:8px;padding:6px 4px;text-align:center;font-size:.72rem;font-weight:800;"
-          : "background:#f3f6f4;color:#7a8f83;border:1px solid #e1ebe5;border-radius:8px;padding:6px 4px;text-align:center;font-size:.72rem;font-weight:600;";
+          : "background:#f3f6f4;color:#7a8f83;border:1px solid rgba(212,175,55,0.22);border-radius:8px;padding:6px 4px;text-align:center;font-size:.72rem;font-weight:600;";
         step.textContent = (feito ? "✓ " : "○ ") + et.tit;
         tlWrap.appendChild(step);
       });
@@ -1040,10 +1040,10 @@ window.abrirMeusPedidos = async () => {
     }
     const dataFmt = p.data_agendada ? p.data_agendada.split("-").reverse().join("/") : "—";
     const agLine = document.createElement("div");
-    agLine.style.cssText = "font-weight:700;color:#147a43;font-size:.88rem;margin-bottom:6px;";
+    agLine.style.cssText = "font-weight:700;color:#e5c158;font-size:.88rem;margin-bottom:6px;";
     agLine.textContent = "📅 Agendamento: " + dataFmt + " às " + (p.horario_agendado || "");
     const itensTxt = document.createElement("div");
-    itensTxt.style.cssText = "font-size:.85rem;color:#12261c;margin-bottom:6px;line-height:1.4;";
+    itensTxt.style.cssText = "font-size:.85rem;color:#f5f5f7;margin-bottom:6px;line-height:1.4;";
     itensTxt.textContent = Array.isArray(p.itens) ? p.itens.map(i => i.qtd + "x " + i.nome).join(" • ") : "Serviço Herbo Clean";
     const foot = document.createElement("div");
     foot.style.cssText = "display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e6efe9;padding-top:8px;";
@@ -1052,7 +1052,7 @@ window.abrirMeusPedidos = async () => {
     const waBtn = document.createElement("a");
     waBtn.href = "https://wa.me" + encodeURIComponent("Não estou conseguindo realizar o pagamento (Pedido " + numPedido + ")");
     waBtn.target = "_blank";
-    waBtn.style.cssText = "color:#147a43;font-weight:700;font-size:.82rem;text-decoration:none;";
+    waBtn.style.cssText = "color:#e5c158;font-weight:700;font-size:.82rem;text-decoration:none;";
     waBtn.textContent = "💬 WhatsApp →";
     const rightActs = document.createElement("div"); rightActs.style.cssText = "display:flex;gap:10px;align-items:center;"; if (!pago) { const payBtn = document.createElement("button"); payBtn.className = "btn-green"; payBtn.style.cssText = "padding:6px 14px;font-size:.8rem;border-radius:999px;"; payBtn.textContent = "💳 Pagar Agora"; payBtn.onclick = () => pagarPedidoExistente(p, payBtn); rightActs.appendChild(payBtn); } rightActs.appendChild(waBtn); foot.append(val, rightActs);
     card.append(head, agLine, itensTxt, foot);
@@ -1087,21 +1087,21 @@ window.abrirTrabalheConosco = () => {
   bg.style.display = "flex";
 
   const box = document.createElement("div");
-  box.style.cssText = "background:#fff;border-radius:18px;max-width:500px;width:100%;max-height:92vh;overflow-y:auto;padding:24px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.28);";
+  box.style.cssText = "background:#141418;color:#f5f5f7;border:1px solid rgba(212,175,55,0.3);border-radius:18px;max-width:500px;width:100%;max-height:92vh;overflow-y:auto;padding:24px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.28);";
 
   const top = document.createElement("div");
   top.style.cssText = "display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e6efe9;padding-bottom:12px;margin-bottom:14px;";
   const tit = document.createElement("h3");
-  tit.style.cssText = "font-size:1.25rem;color:#12261c;margin:0;";
+  tit.style.cssText = "font-size:1.25rem;color:#f5f5f7;margin:0;";
   tit.textContent = "💼 Trabalhe Conosco • Herbo Clean";
   const close = document.createElement("button");
   close.textContent = "✕";
-  close.style.cssText = "background:#f1f7f3;border:none;border-radius:999px;width:32px;height:32px;font-weight:800;cursor:pointer;color:#147a43;";
+  close.style.cssText = "background:#f1f7f3;border:none;border-radius:999px;width:32px;height:32px;font-weight:800;cursor:pointer;color:#e5c158;";
   close.onclick = () => { bg.style.display = "none"; };
   top.append(tit, close);
 
   const sub = document.createElement("p");
-  sub.style.cssText = "font-size:.86rem;color:#566a5f;margin-bottom:14px;line-height:1.45;";
+  sub.style.cssText = "font-size:.86rem;color:#a1a1aa;margin-bottom:14px;line-height:1.45;";
   sub.textContent = "Estamos em constante expansão no ABC Paulista (Santo André, São Bernardo, Mauá) e São Paulo Capital. Preencha seus dados abaixo para enviar seu perfil à nossa equipe:";
 
   const mkInp = (ph, id) => {
@@ -1189,21 +1189,21 @@ window.abrirConsultaTicket = () => {
   bg.style.display = "flex";
 
   const box = document.createElement("div");
-  box.style.cssText = "background:#fff;border-radius:18px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;padding:24px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.28);";
+  box.style.cssText = "background:#141418;color:#f5f5f7;border:1px solid rgba(212,175,55,0.3);border-radius:18px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;padding:24px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.28);";
 
   const top = document.createElement("div");
   top.style.cssText = "display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e6efe9;padding-bottom:12px;margin-bottom:14px;";
   const tit = document.createElement("h3");
-  tit.style.cssText = "font-size:1.25rem;color:#12261c;margin:0;";
+  tit.style.cssText = "font-size:1.25rem;color:#f5f5f7;margin:0;";
   tit.textContent = "🎫 Rastrear Pedido pelo Ticket";
   const close = document.createElement("button");
   close.textContent = "✕";
-  close.style.cssText = "background:#f1f7f3;border:none;border-radius:999px;width:32px;height:32px;font-weight:800;cursor:pointer;color:#147a43;";
+  close.style.cssText = "background:#f1f7f3;border:none;border-radius:999px;width:32px;height:32px;font-weight:800;cursor:pointer;color:#e5c158;";
   close.onclick = () => { bg.style.display = "none"; };
   top.append(tit, close);
 
   const sub = document.createElement("p");
-  sub.style.cssText = "font-size:.86rem;color:#566a5f;margin-bottom:14px;";
+  sub.style.cssText = "font-size:.86rem;color:#a1a1aa;margin-bottom:14px;";
   sub.textContent = "Digite o código do seu Ticket (ex: TKT-482910) recebido após a confirmação do pagamento:";
 
   const row = document.createElement("div");
@@ -1241,11 +1241,11 @@ window.abrirConsultaTicket = () => {
     card.style.cssText = "border:1.5px solid #86efac;border-radius:14px;padding:16px;background:#f7fcf9;";
     const dataFmt = item.data_agendada ? item.data_agendada.split("-").reverse().join("/") : "—";
     const h = document.createElement("div");
-    h.style.cssText = "font-weight:800;color:#147a43;font-size:1rem;margin-bottom:6px;";
+    h.style.cssText = "font-weight:800;color:#e5c158;font-size:1rem;margin-bottom:6px;";
     h.textContent = "🎫 #" + item.ticket + " • Olá, " + item.primeiro_nome + "!";
 
     const dt = document.createElement("div");
-    dt.style.cssText = "font-size:.88rem;color:#12261c;font-weight:700;margin-bottom:8px;";
+    dt.style.cssText = "font-size:.88rem;color:#f5f5f7;font-weight:700;margin-bottom:8px;";
     dt.textContent = "📅 Atendimento Agendado: " + dataFmt + " às " + (item.horario_agendado || "");
 
     const sv = document.createElement("div");
@@ -1266,7 +1266,7 @@ window.abrirConsultaTicket = () => {
       const step = document.createElement("div");
       step.style.cssText = feito
         ? "background:#dcfce7;color:#166534;border:1px solid #86efac;border-radius:8px;padding:8px;text-align:center;font-size:.78rem;font-weight:800;"
-        : "background:#fff;color:#7a8f83;border:1px solid #e1ebe5;border-radius:8px;padding:8px;text-align:center;font-size:.78rem;font-weight:600;";
+        : "background:#141418;color:#f5f5f7;border:1px solid rgba(212,175,55,0.3);color:#7a8f83;border:1px solid rgba(212,175,55,0.22);border-radius:8px;padding:8px;text-align:center;font-size:.78rem;font-weight:600;";
       step.textContent = (feito ? "✓ " : "○ ") + et.tit;
       tlWrap.appendChild(step);
     });
@@ -1274,7 +1274,7 @@ window.abrirConsultaTicket = () => {
     const wa = document.createElement("a");
     wa.href = "https://wa.me" + encodeURIComponent("Olá! Gostaria de falar sobre o meu Ticket #" + item.ticket);
     wa.target = "_blank";
-    wa.style.cssText = "display:block;text-align:center;color:#147a43;font-weight:700;font-size:.84rem;text-decoration:none;margin-top:6px;";
+    wa.style.cssText = "display:block;text-align:center;color:#e5c158;font-weight:700;font-size:.84rem;text-decoration:none;margin-top:6px;";
     wa.textContent = "💬 Dúvidas sobre este atendimento? Chamar no WhatsApp →";
 
     card.append(h, dt, sv, tlWrap, wa);
@@ -1325,7 +1325,7 @@ window.abrirConsultaTicket = () => {
 
   const box = document.createElement("div");
   box.id = "hc-hero-gif";
-  box.style.cssText = "flex-shrink:0;background:#fff;padding:8px;border-radius:18px;border:1.5px solid #cbe3d5;box-shadow:0 10px 26px rgba(20,122,67,.12);width:295px;";
+  box.style.cssText = "flex-shrink:0;background:#141418;color:#f5f5f7;border:1px solid rgba(212,175,55,0.3);padding:8px;border-radius:18px;border:1.5px solid #cbe3d5;box-shadow:0 10px 26px rgba(20,122,67,.12);width:295px;";
 
   box.innerHTML = `
     <div style="position:relative;width:100%;height:152px;border-radius:12px;overflow:hidden;background:#070707;">
@@ -1361,8 +1361,9 @@ window.abrirConsultaTicket = () => {
         <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:999px;background:#147a43;border:2px solid #fff;color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;font-weight:900;">↔</div>
       </div>
     </div>
-    <div style="font-size:.74rem;color:#147a43;font-weight:800;text-align:center;margin-top:6px;">✨ Antes & Depois • Extração Profunda ANVISA</div>
+    <div style="font-size:.74rem;color:#e5c158;font-weight:800;text-align:center;margin-top:6px;">✨ Antes & Depois • Extração Profunda ANVISA</div>
   `;
 
   pai.appendChild(box);
 })();
+
