@@ -926,13 +926,13 @@ window.finalizarPedidoPosServico = async (total) => { if (!userLogado) { alert("
       user_id: userLogado?.id || null,
       cliente_nome: nomeFinal,
       cliente_email: userLogado?.email || "",
-      cliente_documento: docFinal,
+      cliente_documento: "[PAGAR APÓS O SERVIÇO] " + docFinal,
       cliente_endereco: endFinal,
       itens: itensFinal,
       valor_total: total,
       data_agendada: dt,
       horario_agendado: hr,
-      status_pagamento: "AGUARDANDO_ASAAS", observacoes: "PAGAR APÓS O SERVIÇO"
+      status_pagamento: "AGUARDANDO_ASAAS"
     }).select().single();
 
     if (error) throw error;
@@ -1470,6 +1470,7 @@ window.abrirConsultaTicket = () => {
 
   pai.appendChild(box);
 })();
+
 
 
 
