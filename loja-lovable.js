@@ -831,7 +831,18 @@ if (btnCartTop && !document.getElementById("btn-meus-ped")) {
         if (step && step.style.display === "none") {
           step.style.display = "block";
           carregarHorariosLivres();
-          go.textContent = "Pagar Agora (Asaas) e Confirmar Agenda →";
+          go.textContent = "💳 Pagar Agora e Confirmar Agenda →";
+
+          if (!document.getElementById("btn-pagar-depois")) {
+            const btnDepois = document.createElement("button");
+            btnDepois.id = "btn-pagar-depois";
+            btnDepois.type = "button";
+            btnDepois.style.cssText = "width:100%;padding:12px;border-radius:999px;font-size:.92rem;font-weight:700;margin-top:8px;background:#18181b;color:#e5c158;border:1.5px solid #e5c158;cursor:pointer;";
+            btnDepois.textContent = "🤝 Pagar Após a Finalização do Serviço";
+            btnDepois.onclick = () => finalizarPedidoPosServico(totalFinal);
+            act.appendChild(btnDepois);
+          }
+
           step.scrollIntoView({ behavior: "smooth" });
         } else {
           finalizarPedidoAsaas(totalFinal);
@@ -877,6 +888,70 @@ window.dispararConversaoCompra = (pedidoId, valor) => {
       localStorage.setItem(chave, "1");
     }
   } catch (e) { console.warn("Erro tag conversao:", e); }
+};
+
+window.finalizarPedidoPosServico = async (total) => {
+  const dt = document.getElementById("ag-data")?.value;
+  const hr = document.getElementById("ag-hora")?.value;
+  const nomeResp = (document.getElementById("ag-nome")?.value || "").trim();
+  const comp = (document.getElementById("ag-comp")?.value || "").trim();
+  const whatsRaw = (document.getElementById("ag-whats")?.value || "").replace(/\D/g, "");
+  const whatsFmt = document.getElementById("ag-whats")?.value || "";
+  const cpfCnpjLimpo = (document.getElementById("ag-cpf")?.value || "").replace(/\D/g, "");
+
+  if (!dt || !hr) return alert("Selecione a data e o horário desejado.");
+  if (nomeResp.length < 3) { document.getElementById("ag-nome")?.focus(); return alert("Por favor, informe o seu Nome Completo antes de concluir."); }
+  if (whatsRaw.length < 10) { document.getElementById("ag-whats")?.focus(); return alert("Por favor, informe um número de WhatsApp válido com DDD antes de concluir."); }
+
+  const endFinal = (tipoConta === "Pessoa Física" ? dadosCep.end : empresa.end) + (comp ? " • " + comp : "") + " | WhatsApp: " + whatsFmt;
+  const nomeFinal = tipoConta === "Pessoa Física" ? nomeResp : empresa.razao + " (Resp: " + nomeResp + ")";
+  const docFinal = (cpfCnpjLimpo ? cpfCnpjLimpo + " • " : "") + (tipoConta === "Pessoa Física" ? "WhatsApp: " + whatsFmt : "CNPJ: " + empresa.cnpj + " • WhatsApp: " + whatsFmt);
+
+  const btnDepois = document.getElementById("btn-pagar-depois");
+  if (btnDepois) { btnDepois.disabled = true; btnDepois.textContent = "Confirmando agendamento..."; }
+
+  try {
+    if (sb && userLogado) {
+      await sb.from("perfis").update({ nome: nomeFinal, whatsapp: whatsFmt, endereco: endFinal }).eq("id", userLogado.id);
+    }
+
+    const sub = carrinho.reduce((a, b) => a + (b.preco * b.qtd), 0);
+    const subDesc = cupomAtivo ? Math.round(sub * 0.90 * 100) / 100 : sub;
+    const tx = Math.round((total - subDesc) * 100) / 100;
+    const itensFinal = tx > 0
+      ? [...carrinho, { id: "taxa-servico", nome: "Taxa de Serviço", detalhe: "Complemento pedido mínimo R$ 250,00", qtd: 1, preco: tx }]
+      : [...carrinho];
+
+    const { data: pedido, error } = await sb.from("pedidos").insert({
+      user_id: userLogado?.id || null,
+      cliente_nome: nomeFinal,
+      cliente_email: userLogado?.email || "",
+      cliente_documento: docFinal,
+      cliente_endereco: endFinal,
+      itens: itensFinal,
+      valor_total: total,
+      data_agendamento: dt,
+      horario_agendamento: hr,
+      status: "PAGAR_APOS_SERVICO"
+    }).select().single();
+
+    if (error) throw error;
+
+    if (pedido?.id && typeof window.dispararConversaoCompra === "function") {
+      window.dispararConversaoCompra(pedido.id, total);
+    }
+
+    carrinho = [];
+    localStorage.removeItem("herbo_carrinho");
+    if (document.getElementById("cart-count")) document.getElementById("cart-count").textContent = "0";
+
+    alert("✅ Agendamento confirmado com sucesso!\n\nData: " + dt + " às " + hr + "\nForma de pagamento: Após a finalização do serviço (" + formatBRL(total) + ").\nNossa equipe entrará em contato pelo WhatsApp.");
+    fecharCarrinho();
+  } catch (err) {
+    console.error("Erro ao agendar:", err);
+    alert("Não foi possível concluir o agendamento. Tente novamente ou fale conosco no WhatsApp.");
+    if (btnDepois) { btnDepois.disabled = false; btnDepois.textContent = "🤝 Pagar Após a Finalização do Serviço"; }
+  }
 };
 
 window.finalizarPedidoAsaas = async (total) => {
@@ -1395,6 +1470,7 @@ window.abrirConsultaTicket = () => {
 
   pai.appendChild(box);
 })();
+
 
 
 
