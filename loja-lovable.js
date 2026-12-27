@@ -530,6 +530,7 @@ window.abrirConfiguradorServico = (s) => {
     } else {
       criarPills("Qual o tecido da cortina?", ["Tecido / Voil", "Blackout / Linho"], () => cfg.cortinaModelo, v => cfg.cortinaModelo = v);
     }
+  }
 
   const freqWrap = document.createElement("div");
   freqWrap.style.marginBottom = "16px";
