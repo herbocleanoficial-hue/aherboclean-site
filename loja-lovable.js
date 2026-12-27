@@ -63,13 +63,14 @@ const SERVICOS = [
   { id:"limp-persiana", tipoCfg:"padrao", top:true, cat:"Tapetes e Carpetes", nome:"Persiana (por folha)", tituloCard:"Limpeza de Persiana (por folha)", desc:"Higienização técnica e remoção de ácaros em persianas rolô, romana, vertical ou horizontal (valor por folha).", tempo:"40 min", precoLimp:114.75, precoImp:144.80, img:"midia/real/Persiana.jpg" },
   { id:"limp-poltrona", tipoCfg:"padrao", top:true, cat:"Cadeiras e Poltronas", nome:"Poltrona", tituloCard:"Limpeza de Poltrona", desc:"Poltronas fixas, decorativas ou reclináveis (valor por unidade).", tempo:"40 min", precoLimp:168.75, precoImp:228.90, img:"midia/real/studio-poltrona-reclinavel.jpg" },
   { id:"limp-tapete", tipoCfg:"tapete", top:true, cat:"Tapetes e Carpetes", nome:"Tapete", tituloCard:"Limpeza de Tapete", desc:"Limpeza técnica de tapetes de fibras naturais, sintéticas ou pelo alto.", tempo:"45 min", precoLimp:198.65, precoImp:258.85, img:"midia/real/studio-tapete.png" },
+  { id:"limp-carpete", tipoCfg:"carpete", top:true, cat:"Tapetes e Carpetes", nome:"Carpete (por m²)", tituloCard:"Limpeza de Carpete (por m²)", desc:"Higienização profunda e extração a vácuo para carpetes residenciais e comerciais no local.", tempo:"1h", precoLimp:34.41, precoImp:54.90, img:"midia/real/studio-tapete.png" },
   { id:"limp-ar", tipoCfg:"padrao", top:true, cat:"Itens Especiais", nome:"Ar Condicionado", tituloCard:"Limpeza de Ar Condicionado", desc:"Higienização técnica de filtros, serpentina e bandeja.", tempo:"1h", precoLimp:188.90, precoImp:188.90, img:"midia/real/studio-ar.png" },
   { id:"limp-auto", tipoCfg:"padrao", top:true, cat:"Automotivo e Frota", nome:"Automóvel", tituloCard:"Limpeza de Automóvel", desc:"Higienização profunda de bancos e interior de veículos.", tempo:"2h 30min", precoLimp:318.90, precoImp:398.90, img:"midia/real/veículos.jpg" },
   { id:"corp-esc", tipoCfg:"padrao", top:true, cat:"Corporativo", nome:"Escritório / CNPJ", tituloCard:"Higienização Corporativa (Escritório / CNPJ)", desc:"Cadeiras ergonômicas, poltronas de recepção e estofados empresariais.", tempo:"2h", precoLimp:298.90, precoImp:388.90, img:"midia/real/Ambiente corporativo.jpg" },
   { id:"limp-aeronave", tipoCfg:"padrao", top:false, cat:"Automotivo e Frota", nome:"Aeronaves / Jatos", tituloCard:"Higienização de Aeronaves e Helicópteros", desc:"Limpeza técnica especializada e blindagem de poltronas em couro ou tecido para aviação executiva.", tempo:"3h", precoLimp:889.85, precoImp:1149.85, img:"midia/real/aeronaves.jpg" },
   { id:"limp-teatro", tipoCfg:"padrao", top:false, cat:"Corporativo", nome:"Poltrona de Teatro", tituloCard:"Limpeza de Poltronas de Teatro (por assento)", desc:"Higienização profunda de poltronas estofadas de teatro e auditório.", tempo:"15 min", precoLimp:48.90, precoImp:64.90, img:"midia/real/teatro e cinema.jpg" },
   { id:"limp-cinema", tipoCfg:"padrao", top:false, cat:"Corporativo", nome:"Poltrona de Cinema", tituloCard:"Limpeza de Poltronas de Cinema (por assento)", desc:"Extração profunda e remoção de odores em salas de cinema.", tempo:"15 min", precoLimp:48.90, precoImp:64.90, img:"midia/real/sala de cinema.jpg" },
-  { id:"limp-cortina", tipoCfg:"padrao", top:false, cat:"Tapetes e Carpetes", nome:"Cortina (por m²)", tituloCard:"Limpeza de Cortina (por m²)", desc:"Higienização e revitalização de cortinas de tecido, voil ou blackout.", tempo:"50 min", precoLimp:84.90, precoImp:104.90, img:"midia/real/cortinas.jpg" },
+  { id:"limp-cortina", tipoCfg:"cortina", top:true, cat:"Tapetes e Carpetes", nome:"Cortina (por m²)", tituloCard:"Limpeza de Cortina (por m²)", desc:"Higienização e revitalização de cortinas de tecido, voil ou blackout.", tempo:"50 min", precoLimp:84.90, precoImp:104.90, img:"midia/real/cortinas.jpg" },
   { id:"limp-box", tipoCfg:"padrao", top:false, cat:"Colchões e Cama", nome:"Base Box", tituloCard:"Limpeza de Base Box", desc:"Higienização externa de base box solteiro, casal ou queen.", tempo:"40 min", precoLimp:148.90, precoImp:198.90, img:"midia/real/base-box.jpg" },
   { id:"limp-cabec", tipoCfg:"padrao", top:false, cat:"Colchões e Cama", nome:"Cabeceira Estofada", tituloCard:"Limpeza de Cabeceira Estofada", desc:"Limpeza profunda de cabeceiras em tecido, linho ou suede.", tempo:"50 min", precoLimp:178.90, precoImp:238.90, img:"midia/real/cabeceira.jpg" },
   { id:"limp-canto", tipoCfg:"sofa", top:false, cat:"Sofás e Estofados", nome:"Canto Alemão", tituloCard:"Limpeza de Canto Alemão", desc:"Higienização completa de assentos e encostos sob medida.", tempo:"1h 30min", precoLimp:278.90, precoImp:368.90, img:"midia/real/canto alemão.jpg" },
@@ -373,7 +374,7 @@ window.abrirConfiguradorServico = (s) => {
     modelo: "Sofá Retrátil",
     material: "Tecido",
     colchaoTam: "Solteiro",
-    cadeiraTipo: "Assento e Encosto", tapeteLargura: 2.00, tapeteComprimento: 1.50, tapeteModelo: "Comum",
+    cadeiraTipo: "Assento e Encosto", tapeteLargura: 2.00, tapeteComprimento: 1.50, tapeteModelo: "Comum", carpeteLargura: 3.00, carpeteComprimento: 4.00, carpeteModelo: "Residencial / Comum", cortinaLargura: 2.00, cortinaComprimento: 2.50, cortinaModelo: "Tecido / Voil",
     frequencia: "Única vez",
     tipoServico: "Limpeza",
     limpezaPet: false,
@@ -482,7 +483,53 @@ window.abrirConfiguradorServico = (s) => {
       descTapete.textContent = textosTapete[cfg.tapeteModelo] || "";
     });
     box.appendChild(descTapete);
-  }
+  } else if (s.tipoCfg === "carpete" || s.tipoCfg === "cortina") {
+    const isCarpete = s.tipoCfg === "carpete";
+    function criarInputAreaCC(titulo, valInicial, onChangeFn) {
+      const wrap = document.createElement("div");
+      wrap.style.marginBottom = "14px";
+      const lbl = document.createElement("strong");
+      lbl.style.cssText = "display:block;font-size:.88rem;color:#f5f5f7;margin-bottom:8px;";
+      lbl.textContent = titulo;
+      const inp = document.createElement("input");
+      inp.type = "number";
+      inp.step = "0.05";
+      inp.min = "0.1";
+      inp.placeholder = "0,00";
+      inp.value = valInicial.toFixed(2);
+      inp.style.cssText = "width:100%;padding:9px 14px;border-radius:999px;border:1px solid rgba(212,175,55,0.3);background:#1a1a20;color:#f5f5f7;font-size:.88rem;box-sizing:border-box;outline:none;";
+      inp.oninput = () => {
+        onChangeFn(parseFloat(inp.value) || 0);
+        atualizarResumoCC();
+        atualizarPrecoBtn();
+      };
+      wrap.append(lbl, inp);
+      box.appendChild(wrap);
+    }
+
+    const resumoCC = document.createElement("div");
+    resumoCC.style.cssText = "font-size:.8rem;color:#e5c158;font-weight:600;margin:-6px 0 16px;";
+    function atualizarResumoCC() {
+      const l = isCarpete ? cfg.carpeteLargura : cfg.cortinaLargura;
+      const c = isCarpete ? cfg.carpeteComprimento : cfg.cortinaComprimento;
+      const area = (l || 0) * (c || 0);
+      resumoCC.textContent = "Área total calculada: " + area.toFixed(2).replace(".", ",") + " m²";
+    }
+
+    criarInputAreaCC("Qual a largura (m)?", isCarpete ? cfg.carpeteLargura : cfg.cortinaLargura, v => {
+      if (isCarpete) cfg.carpeteLargura = v; else cfg.cortinaLargura = v;
+    });
+    criarInputAreaCC(isCarpete ? "Qual o comprimento (m)?" : "Qual a altura / comprimento (m)?", isCarpete ? cfg.carpeteComprimento : cfg.cortinaComprimento, v => {
+      if (isCarpete) cfg.carpeteComprimento = v; else cfg.cortinaComprimento = v;
+    });
+    atualizarResumoCC();
+    box.appendChild(resumoCC);
+
+    if (isCarpete) {
+      criarPills("Qual o tipo de carpete?", ["Residencial / Comum", "Comercial / Corporativo"], () => cfg.carpeteModelo, v => cfg.carpeteModelo = v);
+    } else {
+      criarPills("Qual o tecido da cortina?", ["Tecido / Voil", "Blackout / Linho"], () => cfg.cortinaModelo, v => cfg.cortinaModelo = v);
+    }
 
   const freqWrap = document.createElement("div");
   freqWrap.style.marginBottom = "16px";
@@ -589,6 +636,16 @@ window.abrirConfiguradorServico = (s) => {
       const valorM2Imp = 64.90;
       baseLimp = area * valorM2Limp * multModelo;
       baseImp = area * valorM2Imp * multModelo;
+    } else if (s.tipoCfg === "carpete") {
+      const area = Math.max(1, (cfg.carpeteLargura || 0) * (cfg.carpeteComprimento || 0));
+      const mult = cfg.carpeteModelo === "Comercial / Corporativo" ? 1.15 : 1.0;
+      baseLimp = area * 34.41 * mult;
+      baseImp = area * 54.90 * mult;
+    } else if (s.tipoCfg === "cortina") {
+      const area = Math.max(1, (cfg.cortinaLargura || 0) * (cfg.cortinaComprimento || 0));
+      const mult = cfg.cortinaModelo === "Blackout / Linho" ? 1.25 : 1.0;
+      baseLimp = area * 44.90 * mult;
+      baseImp = area * 64.90 * mult;
     }
 
     
@@ -633,7 +690,7 @@ window.abrirConfiguradorServico = (s) => {
     let subDet = "";
     if (s.tipoCfg === "sofa") subDet = "Material: " + cfg.material + " | Tipo: " + cfg.modelo + " | Tamanho: " + cfg.lugares + " lugares";
     else if (s.tipoCfg === "colchao") subDet = "Tamanho: " + cfg.colchaoTam;
-    else if (s.tipoCfg === "cadeira") subDet = "Tipo: " + cfg.cadeiraTipo + " | Material: " + cfg.material; else if (s.tipoCfg === "tapete") subDet = "Medidas: " + cfg.tapeteLargura.toFixed(2).replace(".", ",") + "m x " + cfg.tapeteComprimento.toFixed(2).replace(".", ",") + "m (" + (cfg.tapeteLargura * cfg.tapeteComprimento).toFixed(2).replace(".", ",") + " m²) | Modelo: " + cfg.tapeteModelo;
+    else if (s.tipoCfg === "cadeira") subDet = "Tipo: " + cfg.cadeiraTipo + " | Material: " + cfg.material; else if (s.tipoCfg === "tapete") subDet = "Medidas: " + cfg.tapeteLargura.toFixed(2).replace(".", ",") + "m x " + cfg.tapeteComprimento.toFixed(2).replace(".", ",") + "m (" + (cfg.tapeteLargura * cfg.tapeteComprimento).toFixed(2).replace(".", ",") + " m²) | Modelo: " + cfg.tapeteModelo; else if (s.tipoCfg === "carpete") subDet = "Medidas: " + cfg.carpeteLargura.toFixed(2).replace(".", ",") + "m x " + cfg.carpeteComprimento.toFixed(2).replace(".", ",") + "m (" + (cfg.carpeteLargura * cfg.carpeteComprimento).toFixed(2).replace(".", ",") + " m²) | Tipo: " + cfg.carpeteModelo; else if (s.tipoCfg === "cortina") subDet = "Medidas: " + cfg.cortinaLargura.toFixed(2).replace(".", ",") + "m x " + cfg.cortinaComprimento.toFixed(2).replace(".", ",") + "m (" + (cfg.cortinaLargura * cfg.cortinaComprimento).toFixed(2).replace(".", ",") + " m²) | Tecido: " + cfg.cortinaModelo;
     if (cfg.limpezaPet) subDet += (subDet ? " | " : "") + "+ Limpeza Pet";
 
     if (cfg.tipoServico === "Limpeza" || cfg.tipoServico === "Limpeza e Impermeabilização") {
