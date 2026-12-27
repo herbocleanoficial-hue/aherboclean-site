@@ -68,6 +68,7 @@ const SERVICOS = [
   { id:"limp-auto", tipoCfg:"padrao", top:true, cat:"Automotivo e Frota", nome:"Automóvel", tituloCard:"Limpeza de Automóvel", desc:"Higienização profunda de bancos e interior de veículos.", tempo:"2h 30min", precoLimp:318.90, precoImp:398.90, img:"midia/real/veículos.jpg" },
   { id:"corp-esc", tipoCfg:"padrao", top:true, cat:"Corporativo", nome:"Escritório / CNPJ", tituloCard:"Higienização Corporativa (Escritório / CNPJ)", desc:"Cadeiras ergonômicas, poltronas de recepção e estofados empresariais.", tempo:"2h", precoLimp:298.90, precoImp:388.90, img:"midia/real/Ambiente corporativo.jpg" },
   { id:"limp-aeronave", tipoCfg:"padrao", top:false, cat:"Automotivo e Frota", nome:"Aeronaves / Jatos", tituloCard:"Higienização de Aeronaves e Helicópteros", desc:"Limpeza técnica especializada e blindagem de poltronas em couro ou tecido para aviação executiva.", tempo:"3h", precoLimp:889.85, precoImp:1149.85, img:"midia/real/aeronaves.jpg" },
+  { id:"limp-onibus", tipoCfg:"onibus", top:true, cat:"Automotivo e Frota", nome:"Ônibus", tituloCard:"Higienização e Impermeabilização de Ônibus", desc:"Limpeza profunda e impermeabilização de poltronas e interiores de micro-ônibus, fretamento e ônibus rodoviários.", tempo:"3h 30min", precoLimp:489.90, precoImp:649.90, img:"midia/real/veículos.jpg" },
   { id:"limp-teatro", tipoCfg:"padrao", top:false, cat:"Corporativo", nome:"Poltrona de Teatro", tituloCard:"Limpeza de Poltronas de Teatro (por assento)", desc:"Higienização profunda de poltronas estofadas de teatro e auditório.", tempo:"15 min", precoLimp:48.90, precoImp:64.90, img:"midia/real/teatro e cinema.jpg" },
   { id:"limp-cinema", tipoCfg:"padrao", top:false, cat:"Corporativo", nome:"Poltrona de Cinema", tituloCard:"Limpeza de Poltronas de Cinema (por assento)", desc:"Extração profunda e remoção de odores em salas de cinema.", tempo:"15 min", precoLimp:48.90, precoImp:64.90, img:"midia/real/sala de cinema.jpg" },
   { id:"limp-cortina", tipoCfg:"cortina", top:true, cat:"Tapetes e Carpetes", nome:"Cortina (por m²)", tituloCard:"Limpeza de Cortina (por m²)", desc:"Higienização e revitalização de cortinas de tecido, voil ou blackout.", tempo:"50 min", precoLimp:84.90, precoImp:104.90, img:"midia/real/cortinas..jpg" },
@@ -374,7 +375,7 @@ window.abrirConfiguradorServico = (s) => {
     modelo: "Sofá Retrátil",
     material: "Tecido",
     colchaoTam: "Solteiro",
-    cadeiraTipo: "Assento e Encosto", tapeteLargura: 2.00, tapeteComprimento: 1.50, tapeteModelo: "Comum", carpeteLargura: 3.00, carpeteComprimento: 4.00, carpeteModelo: "Residencial / Comum", cortinaLargura: 2.00, cortinaComprimento: 2.50, cortinaModelo: "Tecido / Voil", puffTam: "Pequeno", travesseiroTam: "Pequeno",
+    cadeiraTipo: "Assento e Encosto", tapeteLargura: 2.00, tapeteComprimento: 1.50, tapeteModelo: "Comum", carpeteLargura: 3.00, carpeteComprimento: 4.00, carpeteModelo: "Residencial / Comum", cortinaLargura: 2.00, cortinaComprimento: 2.50, cortinaModelo: "Tecido / Voil", puffTam: "Pequeno", travesseiroTam: "Pequeno", onibusTipo: "Micro-ônibus / Van",
     frequencia: "Única vez",
     tipoServico: "Limpeza",
     limpezaPet: false,
@@ -534,6 +535,8 @@ window.abrirConfiguradorServico = (s) => {
     criarPills("Qual o tamanho?", ["Pequeno", "Médio", "Grande"], () => cfg.puffTam, v => cfg.puffTam = v);
   } else if (s.tipoCfg === "travesseiro") {
     criarPills("Qual o tamanho?", ["Pequeno", "Médio", "Grande"], () => cfg.travesseiroTam, v => cfg.travesseiroTam = v);
+  } else if (s.tipoCfg === "onibus") {
+    criarPills("Qual o porte do veículo?", ["Micro-ônibus / Van", "Ônibus Urbano / Fretamento", "Ônibus Rodoviário / Executivo"], () => cfg.onibusTipo, v => cfg.onibusTipo = v);
   }
 
   const freqWrap = document.createElement("div");
@@ -636,6 +639,11 @@ window.abrirConfiguradorServico = (s) => {
       const m = multTrav[cfg.travesseiroTam] || 1.0;
       baseLimp = s.precoLimp * m;
       baseImp = s.precoImp * m;
+    } else if (s.tipoCfg === "onibus") {
+      const multOnibus = { "Micro-ônibus / Van": 1.0, "Ônibus Urbano / Fretamento": 1.45, "Ônibus Rodoviário / Executivo": 1.80 };
+      const m = multOnibus[cfg.onibusTipo] || 1.0;
+      baseLimp = s.precoLimp * m;
+      baseImp = s.precoImp * m;
     } else if (s.tipoCfg === "cadeira") {
       baseLimp = cfg.cadeiraTipo === "Só Assento" ? 39.00 : 55.00;
       baseImp = cfg.cadeiraTipo === "Só Assento" ? 55.00 : 75.00;
@@ -664,6 +672,11 @@ window.abrirConfiguradorServico = (s) => {
     } else if (s.tipoCfg === "travesseiro") {
       const multTrav = { "Pequeno": 1.0, "Médio": 1.25, "Grande": 1.50 };
       const m = multTrav[cfg.travesseiroTam] || 1.0;
+      baseLimp = s.precoLimp * m;
+      baseImp = s.precoImp * m;
+    } else if (s.tipoCfg === "onibus") {
+      const multOnibus = { "Micro-ônibus / Van": 1.0, "Ônibus Urbano / Fretamento": 1.45, "Ônibus Rodoviário / Executivo": 1.80 };
+      const m = multOnibus[cfg.onibusTipo] || 1.0;
       baseLimp = s.precoLimp * m;
       baseImp = s.precoImp * m;
     }
@@ -710,7 +723,7 @@ window.abrirConfiguradorServico = (s) => {
     let subDet = "";
     if (s.tipoCfg === "sofa") subDet = "Material: " + cfg.material + " | Tipo: " + cfg.modelo + " | Tamanho: " + cfg.lugares + " lugares";
     else if (s.tipoCfg === "colchao") subDet = "Tamanho: " + cfg.colchaoTam;
-    else if (s.tipoCfg === "cadeira") subDet = "Tipo: " + cfg.cadeiraTipo + " | Material: " + cfg.material; else if (s.tipoCfg === "tapete") subDet = "Medidas: " + cfg.tapeteLargura.toFixed(2).replace(".", ",") + "m x " + cfg.tapeteComprimento.toFixed(2).replace(".", ",") + "m (" + (cfg.tapeteLargura * cfg.tapeteComprimento).toFixed(2).replace(".", ",") + " m²) | Modelo: " + cfg.tapeteModelo; else if (s.tipoCfg === "carpete") subDet = "Medidas: " + cfg.carpeteLargura.toFixed(2).replace(".", ",") + "m x " + cfg.carpeteComprimento.toFixed(2).replace(".", ",") + "m (" + (cfg.carpeteLargura * cfg.carpeteComprimento).toFixed(2).replace(".", ",") + " m²) | Tipo: " + cfg.carpeteModelo; else if (s.tipoCfg === "cortina") subDet = "Medidas: " + cfg.cortinaLargura.toFixed(2).replace(".", ",") + "m x " + cfg.cortinaComprimento.toFixed(2).replace(".", ",") + "m (" + (cfg.cortinaLargura * cfg.cortinaComprimento).toFixed(2).replace(".", ",") + " m²) | Tecido: " + cfg.cortinaModelo; else if (s.tipoCfg === "puff") subDet = "Tamanho: " + cfg.puffTam; else if (s.tipoCfg === "travesseiro") subDet = "Tamanho: " + cfg.travesseiroTam;
+    else if (s.tipoCfg === "cadeira") subDet = "Tipo: " + cfg.cadeiraTipo + " | Material: " + cfg.material; else if (s.tipoCfg === "tapete") subDet = "Medidas: " + cfg.tapeteLargura.toFixed(2).replace(".", ",") + "m x " + cfg.tapeteComprimento.toFixed(2).replace(".", ",") + "m (" + (cfg.tapeteLargura * cfg.tapeteComprimento).toFixed(2).replace(".", ",") + " m²) | Modelo: " + cfg.tapeteModelo; else if (s.tipoCfg === "carpete") subDet = "Medidas: " + cfg.carpeteLargura.toFixed(2).replace(".", ",") + "m x " + cfg.carpeteComprimento.toFixed(2).replace(".", ",") + "m (" + (cfg.carpeteLargura * cfg.carpeteComprimento).toFixed(2).replace(".", ",") + " m²) | Tipo: " + cfg.carpeteModelo; else if (s.tipoCfg === "cortina") subDet = "Medidas: " + cfg.cortinaLargura.toFixed(2).replace(".", ",") + "m x " + cfg.cortinaComprimento.toFixed(2).replace(".", ",") + "m (" + (cfg.cortinaLargura * cfg.cortinaComprimento).toFixed(2).replace(".", ",") + " m²) | Tecido: " + cfg.cortinaModelo; else if (s.tipoCfg === "puff") subDet = "Tamanho: " + cfg.puffTam; else if (s.tipoCfg === "travesseiro") subDet = "Tamanho: " + cfg.travesseiroTam; else if (s.tipoCfg === "onibus") subDet = "Veículo: " + cfg.onibusTipo;
     if (cfg.limpezaPet) subDet += (subDet ? " | " : "") + "+ Limpeza Pet";
 
     if (cfg.tipoServico === "Limpeza" || cfg.tipoServico === "Limpeza e Impermeabilização") {
