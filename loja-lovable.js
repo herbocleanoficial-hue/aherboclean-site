@@ -62,7 +62,7 @@ const SERVICOS = [
   { id:"limp-cadeira", tipoCfg:"cadeira", top:true, cat:"Cadeiras e Poltronas", nome:"Cadeira Estofada", tituloCard:"Limpeza de Cadeira Estofada", desc:"Higienização completa de cadeiras estofadas (Assento e Encosto ou Só Assento).", tempo:"20 min", precoLimp:54.85, precoImp:74.90, img:"midia/real/studio-cadeira.jpg" },
   { id:"limp-persiana", tipoCfg:"padrao", top:true, cat:"Tapetes e Carpetes", nome:"Persiana (por folha)", tituloCard:"Limpeza de Persiana (por folha)", desc:"Higienização técnica e remoção de ácaros em persianas rolô, romana, vertical ou horizontal (valor por folha).", tempo:"40 min", precoLimp:114.75, precoImp:144.80, img:"midia/real/Persiana.jpg" },
   { id:"limp-poltrona", tipoCfg:"padrao", top:true, cat:"Cadeiras e Poltronas", nome:"Poltrona", tituloCard:"Limpeza de Poltrona", desc:"Poltronas fixas, decorativas ou reclináveis (valor por unidade).", tempo:"40 min", precoLimp:168.75, precoImp:228.90, img:"midia/real/studio-poltrona-reclinavel.jpg" },
-  { id:"limp-tapete", tipoCfg:"padrao", top:true, cat:"Tapetes e Carpetes", nome:"Tapete", tituloCard:"Limpeza de Tapete", desc:"Limpeza técnica de tapetes de fibras naturais, sintéticas ou pelo alto.", tempo:"45 min", precoLimp:198.65, precoImp:258.85, img:"midia/real/studio-tapete.png" },
+  { id:"limp-tapete", tipoCfg:"tapete", top:true, cat:"Tapetes e Carpetes", nome:"Tapete", tituloCard:"Limpeza de Tapete", desc:"Limpeza técnica de tapetes de fibras naturais, sintéticas ou pelo alto.", tempo:"45 min", precoLimp:198.65, precoImp:258.85, img:"midia/real/studio-tapete.png" },
   { id:"limp-ar", tipoCfg:"padrao", top:true, cat:"Itens Especiais", nome:"Ar Condicionado", tituloCard:"Limpeza de Ar Condicionado", desc:"Higienização técnica de filtros, serpentina e bandeja.", tempo:"1h", precoLimp:188.90, precoImp:188.90, img:"midia/real/studio-ar.png" },
   { id:"limp-auto", tipoCfg:"padrao", top:true, cat:"Automotivo e Frota", nome:"Automóvel", tituloCard:"Limpeza de Automóvel", desc:"Higienização profunda de bancos e interior de veículos.", tempo:"2h 30min", precoLimp:318.90, precoImp:398.90, img:"midia/real/veículos.jpg" },
   { id:"corp-esc", tipoCfg:"padrao", top:true, cat:"Corporativo", nome:"Escritório / CNPJ", tituloCard:"Higienização Corporativa (Escritório / CNPJ)", desc:"Cadeiras ergonômicas, poltronas de recepção e estofados empresariais.", tempo:"2h", precoLimp:298.90, precoImp:388.90, img:"midia/real/Ambiente corporativo.jpg" },
@@ -373,7 +373,7 @@ window.abrirConfiguradorServico = (s) => {
     modelo: "Sofá Retrátil",
     material: "Tecido",
     colchaoTam: "Solteiro",
-    cadeiraTipo: "Assento e Encosto",
+    cadeiraTipo: "Assento e Encosto", tapeteLargura: 2.00, tapeteComprimento: 1.50, tapeteModelo: "Comum",
     frequencia: "Única vez",
     tipoServico: "Limpeza",
     limpezaPet: false,
@@ -436,6 +436,52 @@ window.abrirConfiguradorServico = (s) => {
   } else if (s.tipoCfg === "cadeira") {
     criarPills("Qual o estofamento da cadeira?", ["Assento e Encosto", "Só Assento"], () => cfg.cadeiraTipo, v => cfg.cadeiraTipo = v);
     criarPills("Qual o material?", ["Tecido", "Couro"], () => cfg.material, v => cfg.material = v);
+  } else if (s.tipoCfg === "tapete") {
+    function criarInputMetragem(titulo, valInicial, onChangeFn) {
+      const wrap = document.createElement("div");
+      wrap.style.marginBottom = "14px";
+      const lbl = document.createElement("strong");
+      lbl.style.cssText = "display:block;font-size:.88rem;color:#f5f5f7;margin-bottom:8px;";
+      lbl.textContent = titulo;
+      const inp = document.createElement("input");
+      inp.type = "number";
+      inp.step = "0.05";
+      inp.min = "0.1";
+      inp.placeholder = "0,00";
+      inp.value = valInicial.toFixed(2);
+      inp.style.cssText = "width:100%;padding:9px 14px;border-radius:999px;border:1px solid rgba(212,175,55,0.3);background:#1a1a20;color:#f5f5f7;font-size:.88rem;box-sizing:border-box;outline:none;";
+      inp.oninput = () => {
+        onChangeFn(parseFloat(inp.value) || 0);
+        atualizarResumoM2();
+        atualizarPrecoBtn();
+      };
+      wrap.append(lbl, inp);
+      box.appendChild(wrap);
+    }
+
+    const resumoM2 = document.createElement("div");
+    resumoM2.style.cssText = "font-size:.8rem;color:#e5c158;font-weight:600;margin:-6px 0 16px;";
+    function atualizarResumoM2() {
+      const area = (cfg.tapeteLargura || 0) * (cfg.tapeteComprimento || 0);
+      resumoM2.textContent = "Área total calculada: " + area.toFixed(2).replace(".", ",") + " m²";
+    }
+
+    criarInputMetragem("Qual a largura (m)?", cfg.tapeteLargura, v => cfg.tapeteLargura = v);
+    criarInputMetragem("Qual o comprimento (m)?", cfg.tapeteComprimento, v => cfg.tapeteComprimento = v);
+    atualizarResumoM2();
+    box.appendChild(resumoM2);
+
+    const descTapete = document.createElement("p");
+    descTapete.style.cssText = "font-size:.78rem;color:#a1a1aa;line-height:1.4;margin:-6px 0 16px;";
+    const textosTapete = {
+      "Comum": "O tapete é limpo na parte superior, no local, sem recolhimento. Não trabalhamos com tapetes de sisal, persas ou com pelos de animais. Outros modelos são avaliados pelo profissional.",
+      "Outro modelo (Avaliação)": "Outros modelos passam por avaliação técnica do profissional no local antes da execução."
+    };
+    descTapete.textContent = textosTapete[cfg.tapeteModelo] || textosTapete["Comum"];
+    criarPills("Qual o modelo?", ["Comum", "Outro modelo (Avaliação)"], () => cfg.tapeteModelo, v => cfg.tapeteModelo = v, () => {
+      descTapete.textContent = textosTapete[cfg.tapeteModelo] || "";
+    });
+    box.appendChild(descTapete);
   }
 
   const freqWrap = document.createElement("div");
@@ -536,6 +582,13 @@ window.abrirConfiguradorServico = (s) => {
     } else if (s.tipoCfg === "cadeira") {
       baseLimp = cfg.cadeiraTipo === "Só Assento" ? 39.00 : 55.00;
       baseImp = cfg.cadeiraTipo === "Só Assento" ? 55.00 : 75.00;
+    } else if (s.tipoCfg === "tapete") {
+      const area = Math.max(1, (cfg.tapeteLargura || 0) * (cfg.tapeteComprimento || 0));
+      const multModelo = cfg.tapeteModelo === "Persa / Importado" ? 1.4 : (cfg.tapeteModelo === "Peludo / Shaggy" ? 1.25 : 1.0);
+      const valorM2Limp = 34.41;
+      const valorM2Imp = 64.90;
+      baseLimp = area * valorM2Limp * multModelo;
+      baseImp = area * valorM2Imp * multModelo;
     }
 
     
@@ -580,7 +633,7 @@ window.abrirConfiguradorServico = (s) => {
     let subDet = "";
     if (s.tipoCfg === "sofa") subDet = "Material: " + cfg.material + " | Tipo: " + cfg.modelo + " | Tamanho: " + cfg.lugares + " lugares";
     else if (s.tipoCfg === "colchao") subDet = "Tamanho: " + cfg.colchaoTam;
-    else if (s.tipoCfg === "cadeira") subDet = "Tipo: " + cfg.cadeiraTipo + " | Material: " + cfg.material;
+    else if (s.tipoCfg === "cadeira") subDet = "Tipo: " + cfg.cadeiraTipo + " | Material: " + cfg.material; else if (s.tipoCfg === "tapete") subDet = "Medidas: " + cfg.tapeteLargura.toFixed(2).replace(".", ",") + "m x " + cfg.tapeteComprimento.toFixed(2).replace(".", ",") + "m (" + (cfg.tapeteLargura * cfg.tapeteComprimento).toFixed(2).replace(".", ",") + " m²) | Modelo: " + cfg.tapeteModelo;
     if (cfg.limpezaPet) subDet += (subDet ? " | " : "") + "+ Limpeza Pet";
 
     if (cfg.tipoServico === "Limpeza" || cfg.tipoServico === "Limpeza e Impermeabilização") {
@@ -607,6 +660,30 @@ if (btnCartTop && !document.getElementById("btn-meus-ped")) {
   }
 
   btnAdd.onclick = () => {
+    if (!userLogado) {
+      const overlay = document.createElement("div");
+      overlay.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:999999;display:flex;align-items:center;justify-content:center;padding:16px;";
+      const card = document.createElement("div");
+      card.style.cssText = "background:#ffffff;color:#18181b;border-radius:18px;max-width:420px;width:100%;padding:26px 22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.4);position:relative;";
+      card.innerHTML = `
+        <button type="button" id="fechar-aviso-google" style="position:absolute;top:14px;right:16px;background:none;border:none;font-size:1.2rem;cursor:pointer;color:#71717a;">✕</button>
+        <h3 style="margin:0 0 8px;font-size:1.35rem;font-weight:700;color:#18181b;text-align:left;">Primeira vez por aqui?</h3>
+        <p style="margin:0 0 18px;font-size:.92rem;color:#52525b;text-align:left;line-height:1.45;">Conecte-se com sua conta Google para visualizar os preços compatíveis com a sua região e finalizar seu agendamento.</p>
+        <button type="button" id="btn-conectar-google-modal" style="width:100%;padding:12px 16px;border-radius:10px;border:1px solid #d4d4d8;background:#fff;color:#18181b;font-weight:700;font-size:.95rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:16px;">
+          <img src="https://gstatic.com" width="20" height="20" alt="Google">
+          Continuar com o Google
+        </button>
+        <div style="font-size:.78rem;color:#71717a;">🔒 Seus dados estão seguros com a gente</div>
+      `;
+      overlay.appendChild(card);
+      document.body.appendChild(overlay);
+      document.getElementById("fechar-aviso-google").onclick = () => overlay.remove();
+      document.getElementById("btn-conectar-google-modal").onclick = () => {
+        overlay.remove();
+        window.loginGoogle();
+      };
+      return;
+    }
     if (!podeVerPreco()) {
       pedirCepNoModal(() => adicionarItensNoCarrinho());
     } else {
