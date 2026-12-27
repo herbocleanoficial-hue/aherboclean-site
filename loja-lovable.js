@@ -58,7 +58,7 @@ const AVALIACOES_SERVICO = [
 const SERVICOS = [
   { id:"limp-sofa", tipoCfg:"sofa", top:true, cat:"Sofás e Estofados", nome:"Sofá", tituloCard:"Limpeza de Sofá Retrátil", desc:"Tecnologia de ponta e extração a vácuo para remover sujeiras, ácaros e odores sem danificar o tecido. Resultado: estofado limpo, renovado e seco em poucas horas.", tempo:"1h 30min", precoLimp:338.60, precoImp:424.90, img:"midia/real/studio-sofa-retratil.jpg" },
   { id:"limp-colchao", tipoCfg:"colchao", top:true, cat:"Colchões e Cama", nome:"Colchão", tituloCard:"Limpeza de Colchão (Solteiro, Padrão, Queen e King)", desc:"Extração profunda e sanitização frente e verso eliminando ácaros, fungos e manchas.", tempo:"1h", precoLimp:137.8125, precoImp:318.90, img:"midia/real/studio-colchao.png" },
-  { id:"limp-travesseiro", tipoCfg:"padrao", top:true, cat:"Colchões e Cama", nome:"Travesseiro", tituloCard:"Limpeza de Travesseiro (por unidade)", desc:"Higienização profunda e sanitização antiácaros para travesseiros de pluma, viscoelástico ou fibra.", tempo:"15 min", precoLimp:14.90, precoImp:22.40, img:"midia/real/almofadas.jpg" },
+  { id:"limp-travesseiro", tipoCfg:"travesseiro", top:true, cat:"Colchões e Cama", nome:"Travesseiro", tituloCard:"Limpeza de Travesseiro (por unidade)", desc:"Higienização profunda e sanitização antiácaros para travesseiros de pluma, viscoelástico ou fibra.", tempo:"15 min", precoLimp:14.90, precoImp:22.40, img:"midia/real/almofadas.jpg" },
   { id:"limp-cadeira", tipoCfg:"cadeira", top:true, cat:"Cadeiras e Poltronas", nome:"Cadeira Estofada", tituloCard:"Limpeza de Cadeira Estofada", desc:"Higienização completa de cadeiras estofadas (Assento e Encosto ou Só Assento).", tempo:"20 min", precoLimp:54.85, precoImp:74.90, img:"midia/real/studio-cadeira.jpg" },
   { id:"limp-persiana", tipoCfg:"padrao", top:true, cat:"Tapetes e Carpetes", nome:"Persiana (por folha)", tituloCard:"Limpeza de Persiana (por folha)", desc:"Higienização técnica e remoção de ácaros em persianas rolô, romana, vertical ou horizontal (valor por folha).", tempo:"40 min", precoLimp:114.75, precoImp:144.80, img:"midia/real/Persiana.jpg" },
   { id:"limp-poltrona", tipoCfg:"padrao", top:true, cat:"Cadeiras e Poltronas", nome:"Poltrona", tituloCard:"Limpeza de Poltrona", desc:"Poltronas fixas, decorativas ou reclináveis (valor por unidade).", tempo:"40 min", precoLimp:168.75, precoImp:228.90, img:"midia/real/studio-poltrona-reclinavel.jpg" },
@@ -374,7 +374,7 @@ window.abrirConfiguradorServico = (s) => {
     modelo: "Sofá Retrátil",
     material: "Tecido",
     colchaoTam: "Solteiro",
-    cadeiraTipo: "Assento e Encosto", tapeteLargura: 2.00, tapeteComprimento: 1.50, tapeteModelo: "Comum", carpeteLargura: 3.00, carpeteComprimento: 4.00, carpeteModelo: "Residencial / Comum", cortinaLargura: 2.00, cortinaComprimento: 2.50, cortinaModelo: "Tecido / Voil", puffTam: "Pequeno",
+    cadeiraTipo: "Assento e Encosto", tapeteLargura: 2.00, tapeteComprimento: 1.50, tapeteModelo: "Comum", carpeteLargura: 3.00, carpeteComprimento: 4.00, carpeteModelo: "Residencial / Comum", cortinaLargura: 2.00, cortinaComprimento: 2.50, cortinaModelo: "Tecido / Voil", puffTam: "Pequeno", travesseiroTam: "Pequeno",
     frequencia: "Única vez",
     tipoServico: "Limpeza",
     limpezaPet: false,
@@ -532,6 +532,8 @@ window.abrirConfiguradorServico = (s) => {
     }
   } else if (s.tipoCfg === "puff") {
     criarPills("Qual o tamanho?", ["Pequeno", "Médio", "Grande"], () => cfg.puffTam, v => cfg.puffTam = v);
+  } else if (s.tipoCfg === "travesseiro") {
+    criarPills("Qual o tamanho?", ["Pequeno", "Médio", "Grande"], () => cfg.travesseiroTam, v => cfg.travesseiroTam = v);
   }
 
   const freqWrap = document.createElement("div");
@@ -629,6 +631,11 @@ window.abrirConfiguradorServico = (s) => {
       const m = multColchao[cfg.colchaoTam] || 1.0;
       baseLimp = s.precoLimp * m;
       baseImp = s.precoImp * m;
+    } else if (s.tipoCfg === "travesseiro") {
+      const multTrav = { "Pequeno": 1.0, "Médio": 1.25, "Grande": 1.50 };
+      const m = multTrav[cfg.travesseiroTam] || 1.0;
+      baseLimp = s.precoLimp * m;
+      baseImp = s.precoImp * m;
     } else if (s.tipoCfg === "cadeira") {
       baseLimp = cfg.cadeiraTipo === "Só Assento" ? 39.00 : 55.00;
       baseImp = cfg.cadeiraTipo === "Só Assento" ? 55.00 : 75.00;
@@ -652,6 +659,11 @@ window.abrirConfiguradorServico = (s) => {
     } else if (s.tipoCfg === "puff") {
       const multPuff = { "Pequeno": 1.0, "Médio": 1.25, "Grande": 1.50 };
       const m = multPuff[cfg.puffTam] || 1.0;
+      baseLimp = s.precoLimp * m;
+      baseImp = s.precoImp * m;
+    } else if (s.tipoCfg === "travesseiro") {
+      const multTrav = { "Pequeno": 1.0, "Médio": 1.25, "Grande": 1.50 };
+      const m = multTrav[cfg.travesseiroTam] || 1.0;
       baseLimp = s.precoLimp * m;
       baseImp = s.precoImp * m;
     }
@@ -698,7 +710,7 @@ window.abrirConfiguradorServico = (s) => {
     let subDet = "";
     if (s.tipoCfg === "sofa") subDet = "Material: " + cfg.material + " | Tipo: " + cfg.modelo + " | Tamanho: " + cfg.lugares + " lugares";
     else if (s.tipoCfg === "colchao") subDet = "Tamanho: " + cfg.colchaoTam;
-    else if (s.tipoCfg === "cadeira") subDet = "Tipo: " + cfg.cadeiraTipo + " | Material: " + cfg.material; else if (s.tipoCfg === "tapete") subDet = "Medidas: " + cfg.tapeteLargura.toFixed(2).replace(".", ",") + "m x " + cfg.tapeteComprimento.toFixed(2).replace(".", ",") + "m (" + (cfg.tapeteLargura * cfg.tapeteComprimento).toFixed(2).replace(".", ",") + " m²) | Modelo: " + cfg.tapeteModelo; else if (s.tipoCfg === "carpete") subDet = "Medidas: " + cfg.carpeteLargura.toFixed(2).replace(".", ",") + "m x " + cfg.carpeteComprimento.toFixed(2).replace(".", ",") + "m (" + (cfg.carpeteLargura * cfg.carpeteComprimento).toFixed(2).replace(".", ",") + " m²) | Tipo: " + cfg.carpeteModelo; else if (s.tipoCfg === "cortina") subDet = "Medidas: " + cfg.cortinaLargura.toFixed(2).replace(".", ",") + "m x " + cfg.cortinaComprimento.toFixed(2).replace(".", ",") + "m (" + (cfg.cortinaLargura * cfg.cortinaComprimento).toFixed(2).replace(".", ",") + " m²) | Tecido: " + cfg.cortinaModelo; else if (s.tipoCfg === "puff") subDet = "Tamanho: " + cfg.puffTam;
+    else if (s.tipoCfg === "cadeira") subDet = "Tipo: " + cfg.cadeiraTipo + " | Material: " + cfg.material; else if (s.tipoCfg === "tapete") subDet = "Medidas: " + cfg.tapeteLargura.toFixed(2).replace(".", ",") + "m x " + cfg.tapeteComprimento.toFixed(2).replace(".", ",") + "m (" + (cfg.tapeteLargura * cfg.tapeteComprimento).toFixed(2).replace(".", ",") + " m²) | Modelo: " + cfg.tapeteModelo; else if (s.tipoCfg === "carpete") subDet = "Medidas: " + cfg.carpeteLargura.toFixed(2).replace(".", ",") + "m x " + cfg.carpeteComprimento.toFixed(2).replace(".", ",") + "m (" + (cfg.carpeteLargura * cfg.carpeteComprimento).toFixed(2).replace(".", ",") + " m²) | Tipo: " + cfg.carpeteModelo; else if (s.tipoCfg === "cortina") subDet = "Medidas: " + cfg.cortinaLargura.toFixed(2).replace(".", ",") + "m x " + cfg.cortinaComprimento.toFixed(2).replace(".", ",") + "m (" + (cfg.cortinaLargura * cfg.cortinaComprimento).toFixed(2).replace(".", ",") + " m²) | Tecido: " + cfg.cortinaModelo; else if (s.tipoCfg === "puff") subDet = "Tamanho: " + cfg.puffTam; else if (s.tipoCfg === "travesseiro") subDet = "Tamanho: " + cfg.travesseiroTam;
     if (cfg.limpezaPet) subDet += (subDet ? " | " : "") + "+ Limpeza Pet";
 
     if (cfg.tipoServico === "Limpeza" || cfg.tipoServico === "Limpeza e Impermeabilização") {
