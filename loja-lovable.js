@@ -75,7 +75,7 @@ const SERVICOS = [
   { id:"limp-cabec", tipoCfg:"padrao", top:false, cat:"Colchões e Cama", nome:"Cabeceira Estofada", tituloCard:"Limpeza de Cabeceira Estofada", desc:"Limpeza profunda de cabeceiras em tecido, linho ou suede.", tempo:"50 min", precoLimp:178.90, precoImp:238.90, img:"midia/real/cabeceira.jpg" },
   { id:"limp-canto", tipoCfg:"sofa", top:false, cat:"Sofás e Estofados", nome:"Canto Alemão", tituloCard:"Limpeza de Canto Alemão", desc:"Higienização completa de assentos e encostos sob medida.", tempo:"1h 30min", precoLimp:278.90, precoImp:368.90, img:"midia/real/canto alemão.jpg" },
   { id:"limp-recam", tipoCfg:"padrao", top:false, cat:"Sofás e Estofados", nome:"Récamier / Divã", tituloCard:"Limpeza de Récamier / Divã", desc:"Limpeza profunda de récamier, divã ou calçadeira estofada.", tempo:"40 min", precoLimp:158.90, precoImp:218.90, img:"midia/real/recaimer.jpg" },
-  { id:"limp-puff", tipoCfg:"padrao", top:false, cat:"Sofás e Estofados", nome:"Puff", tituloCard:"Limpeza de Puff", desc:"Puff decorativo pequeno, médio ou baú.", tempo:"30 min", precoLimp:84.90, precoImp:118.90, img:"midia/real/pufe.jpg" },
+  { id:"limp-puff", tipoCfg:"puff", top:false, cat:"Sofás e Estofados", nome:"Puff", tituloCard:"Limpeza de Puff", desc:"Puff decorativo pequeno, médio ou baú.", tempo:"30 min", precoLimp:84.90, precoImp:118.90, img:"midia/real/pufe.jpg" },
   { id:"limp-almofadas", tipoCfg:"padrao", top:false, cat:"Sofás e Estofados", nome:"Almofadas (por unidade)", tituloCard:"Limpeza de Almofadas Estofadas", desc:"Higienização profunda e impermeabilização de almofadas decorativas ou de encosto.", tempo:"20 min", precoLimp:34.90, precoImp:48.90, img:"midia/real/almofadas.jpg" },
   { id:"limp-chaise", tipoCfg:"sofa", top:false, cat:"Sofás e Estofados", nome:"Sofá com Chaise", tituloCard:"Limpeza de Sofá com Chaise", desc:"Higienização completa de sofás em L ou com chaise prolongada.", tempo:"1h 40min", precoLimp:358.90, precoImp:448.75, img:"midia/real/sofá com chaise.jpg" },
   { id:"limp-bebe", tipoCfg:"padrao", top:false, cat:"Itens Especiais", nome:"Bebê Conforto / Carrinho", tituloCard:"Limpeza de Bebê Conforto / Carrinho", desc:"Sanitização hipoalergênica segura para bebês.", tempo:"40 min", precoLimp:118.80, precoImp:168.90, img:"midia/real/bebe-conforto.jpg" }
@@ -374,7 +374,7 @@ window.abrirConfiguradorServico = (s) => {
     modelo: "Sofá Retrátil",
     material: "Tecido",
     colchaoTam: "Solteiro",
-    cadeiraTipo: "Assento e Encosto", tapeteLargura: 2.00, tapeteComprimento: 1.50, tapeteModelo: "Comum", carpeteLargura: 3.00, carpeteComprimento: 4.00, carpeteModelo: "Residencial / Comum", cortinaLargura: 2.00, cortinaComprimento: 2.50, cortinaModelo: "Tecido / Voil",
+    cadeiraTipo: "Assento e Encosto", tapeteLargura: 2.00, tapeteComprimento: 1.50, tapeteModelo: "Comum", carpeteLargura: 3.00, carpeteComprimento: 4.00, carpeteModelo: "Residencial / Comum", cortinaLargura: 2.00, cortinaComprimento: 2.50, cortinaModelo: "Tecido / Voil", puffTam: "Pequeno",
     frequencia: "Única vez",
     tipoServico: "Limpeza",
     limpezaPet: false,
@@ -530,6 +530,8 @@ window.abrirConfiguradorServico = (s) => {
     } else {
       criarPills("Qual o tecido da cortina?", ["Tecido / Voil", "Blackout / Linho"], () => cfg.cortinaModelo, v => cfg.cortinaModelo = v);
     }
+  } else if (s.tipoCfg === "puff") {
+    criarPills("Qual o tamanho?", ["Pequeno", "Médio", "Grande"], () => cfg.puffTam, v => cfg.puffTam = v);
   }
 
   const freqWrap = document.createElement("div");
@@ -647,6 +649,11 @@ window.abrirConfiguradorServico = (s) => {
       const mult = cfg.cortinaModelo === "Blackout / Linho" ? 1.25 : 1.0;
       baseLimp = area * 44.90 * mult;
       baseImp = area * 64.90 * mult;
+    } else if (s.tipoCfg === "puff") {
+      const multPuff = { "Pequeno": 1.0, "Médio": 1.25, "Grande": 1.50 };
+      const m = multPuff[cfg.puffTam] || 1.0;
+      baseLimp = s.precoLimp * m;
+      baseImp = s.precoImp * m;
     }
 
     
@@ -691,7 +698,7 @@ window.abrirConfiguradorServico = (s) => {
     let subDet = "";
     if (s.tipoCfg === "sofa") subDet = "Material: " + cfg.material + " | Tipo: " + cfg.modelo + " | Tamanho: " + cfg.lugares + " lugares";
     else if (s.tipoCfg === "colchao") subDet = "Tamanho: " + cfg.colchaoTam;
-    else if (s.tipoCfg === "cadeira") subDet = "Tipo: " + cfg.cadeiraTipo + " | Material: " + cfg.material; else if (s.tipoCfg === "tapete") subDet = "Medidas: " + cfg.tapeteLargura.toFixed(2).replace(".", ",") + "m x " + cfg.tapeteComprimento.toFixed(2).replace(".", ",") + "m (" + (cfg.tapeteLargura * cfg.tapeteComprimento).toFixed(2).replace(".", ",") + " m²) | Modelo: " + cfg.tapeteModelo; else if (s.tipoCfg === "carpete") subDet = "Medidas: " + cfg.carpeteLargura.toFixed(2).replace(".", ",") + "m x " + cfg.carpeteComprimento.toFixed(2).replace(".", ",") + "m (" + (cfg.carpeteLargura * cfg.carpeteComprimento).toFixed(2).replace(".", ",") + " m²) | Tipo: " + cfg.carpeteModelo; else if (s.tipoCfg === "cortina") subDet = "Medidas: " + cfg.cortinaLargura.toFixed(2).replace(".", ",") + "m x " + cfg.cortinaComprimento.toFixed(2).replace(".", ",") + "m (" + (cfg.cortinaLargura * cfg.cortinaComprimento).toFixed(2).replace(".", ",") + " m²) | Tecido: " + cfg.cortinaModelo;
+    else if (s.tipoCfg === "cadeira") subDet = "Tipo: " + cfg.cadeiraTipo + " | Material: " + cfg.material; else if (s.tipoCfg === "tapete") subDet = "Medidas: " + cfg.tapeteLargura.toFixed(2).replace(".", ",") + "m x " + cfg.tapeteComprimento.toFixed(2).replace(".", ",") + "m (" + (cfg.tapeteLargura * cfg.tapeteComprimento).toFixed(2).replace(".", ",") + " m²) | Modelo: " + cfg.tapeteModelo; else if (s.tipoCfg === "carpete") subDet = "Medidas: " + cfg.carpeteLargura.toFixed(2).replace(".", ",") + "m x " + cfg.carpeteComprimento.toFixed(2).replace(".", ",") + "m (" + (cfg.carpeteLargura * cfg.carpeteComprimento).toFixed(2).replace(".", ",") + " m²) | Tipo: " + cfg.carpeteModelo; else if (s.tipoCfg === "cortina") subDet = "Medidas: " + cfg.cortinaLargura.toFixed(2).replace(".", ",") + "m x " + cfg.cortinaComprimento.toFixed(2).replace(".", ",") + "m (" + (cfg.cortinaLargura * cfg.cortinaComprimento).toFixed(2).replace(".", ",") + " m²) | Tecido: " + cfg.cortinaModelo; else if (s.tipoCfg === "puff") subDet = "Tamanho: " + cfg.puffTam;
     if (cfg.limpezaPet) subDet += (subDet ? " | " : "") + "+ Limpeza Pet";
 
     if (cfg.tipoServico === "Limpeza" || cfg.tipoServico === "Limpeza e Impermeabilização") {
