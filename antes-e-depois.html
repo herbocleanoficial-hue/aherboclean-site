@@ -110,9 +110,9 @@ function render(filtro) {
   const lista = filtro === 'todos' ? itens : itens.filter(p => p.cat === filtro);
   el.innerHTML = lista.map(p => {
     const imgsHtml = p.a
-      ? <div class="ba-imgs"><div class="ba-box"><span class="tag-antes">ANTES</span><img src="" alt="Antes - " loading="lazy"></div><div class="ba-box"><span class="tag-depois">DEPOIS</span><img src="" alt="Depois - " loading="lazy"></div></div>
-      : <div class="ba-imgs single"><div class="ba-box"><span class="tag-depois"></span><img src="" alt="" loading="lazy"></div></div>;
-    return <article class="ba-card"><div class="ba-body"><div><div class="ba-cat"></div><h3 class="ba-title"></h3></div><a href="index.html" class="btn-gold">Ver Preço →</a></div></article>;
+      ? '<div class="ba-imgs"><div class="ba-box"><span class="tag-antes">ANTES</span><img src="' + p.a + '" alt="Antes - ' + p.nome + '" loading="lazy"></div><div class="ba-box"><span class="tag-depois">DEPOIS</span><img src="' + p.d + '" alt="Depois - ' + p.nome + '" loading="lazy"></div></div>'
+      : '<div class="ba-imgs single"><div class="ba-box"><span class="tag-depois">' + (p.badge || 'DEPOIS') + '</span><img src="' + p.d + '" alt="' + p.nome + '" loading="lazy"></div></div>';
+    return '<article class="ba-card">' + imgsHtml + '<div class="ba-body"><div><div class="ba-cat">' + (labels[p.cat] || '') + '</div><h3 class="ba-title">' + p.nome + '</h3></div><a href="index.html" class="btn-gold">Ver Preço →</a></div></article>';
   }).join('');
 }
 function filtrar(cat, btn) {
@@ -124,6 +124,3 @@ render('todos');
 </script>
 </body>
 </html>
-
-
-
