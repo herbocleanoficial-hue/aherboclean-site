@@ -1210,27 +1210,7 @@ document.getElementById("sel-regiao").style.display = "none"; const btnPj = docu
   bTkt.style.marginLeft = "6px";
   bTkt.textContent = "🎫 Consultar Ticket";
   bTkt.onclick = () => abrirConsultaTicket();
-  btnPj.parentNode.appendChild(bTkt);
-  if (!document.getElementById("btn-agendar-wpp")) {
-    const bWpp = document.createElement("button");
-    bWpp.id = "btn-agendar-wpp";
-    bWpp.type = "button";
-    bWpp.style.marginLeft = "6px";
-    bWpp.style.backgroundColor = "#25D366";
-    bWpp.style.color = "#ffffff";
-    bWpp.style.border = "1px solid #1ebe5d";
-    bWpp.style.borderRadius = "9999px";
-    bWpp.style.padding = "8px 16px";
-    bWpp.style.fontWeight = "700";
-    bWpp.style.fontSize = "13px";
-    bWpp.style.cursor = "pointer";
-    bWpp.textContent = "💬 Agendar pelo WhatsApp (Pagar após o serviço)";
-    bWpp.onclick = () => {
-      const msg = encodeURIComponent("Olá! Gostaria de agendar um serviço e realizar o pagamento após a finalização.");
-      window.open("https://wa.me" + msg, "_blank", "noopener,noreferrer");
-    };
-    btnPj.parentNode.appendChild(bWpp);
-  } }
+  btnPj.parentNode.appendChild(bTkt); }
 document.getElementById("cart-count").textContent = carrinho.reduce((a, b) => a + b.qtd, 0);
 const btnCartTop = document.getElementById("cart-count")?.closest("button");
 if (btnCartTop && !document.getElementById("btn-meus-ped")) {
@@ -1657,6 +1637,7 @@ window.abrirConsultaTicket = () => {
 
   pai.appendChild(box);
 })();
+
 
 
 

@@ -328,72 +328,73 @@ footer { background: #09090b !important; border-top: 1px solid rgba(212, 175, 55
   </div>
 </footer>
 <script src="checkout-etapas.js?v=20261226"></script>
+
+
 <script>
 (function() {
   const numWpp = "5511926126244";
   const textoMsg = encodeURIComponent("Olá! Gostaria de agendar um serviço e realizar o pagamento após a finalização.");
   const urlWpp = "https://whatsapp.com" + numWpp + "&text=" + textoMsg;
 
-  function ajustarBotoesWhatsApp() {
-    // 1. Botão grande alinhado exatamente abaixo da linha "Pagamento seguro"
-    if (!document.getElementById("btn-agendar-wpp-hero")) {
-      const paragrafos = Array.from(document.querySelectorAll("p, div, span"));
-      const linhaSeguro = paragrafos.find(el => 
-        el.textContent && 
-        el.textContent.includes("Pagamento seguro:") && 
-        el.children.length <= 3
-      );
+  function montarBotaoPrincipal() {
+    // Garante que nenhum botão do topo exista
+    const topo1 = document.getElementById("btn-agendar-wpp-topo");
+    const topo2 = document.getElementById("btn-agendar-wpp");
+    if (topo1) topo1.remove();
+    if (topo2) topo2.remove();
 
-      if (linhaSeguro) {
-        const box = document.createElement("div");
-        box.style.cssText = "margin-top: 20px; display: flex; justify-content: flex-start; width: 100%;";
+    const boxExistente = document.getElementById("box-agendar-wpp-hero");
+    const titulo = Array.from(document.querySelectorAll("h1, h2")).find(el => 
+      el.textContent && el.textContent.includes("Selecione o que deseja higienizar")
+    );
+    const linhaSeguro = Array.from(document.querySelectorAll("p, div, span")).find(el => 
+      el.textContent && el.textContent.includes("Pagamento seguro:") && el.children.length <= 3
+    );
 
-        const btnGrande = document.createElement("a");
-        btnGrande.id = "btn-agendar-wpp-hero";
-        btnGrande.href = urlWpp;
-        btnGrande.target = "_blank";
-        btnGrande.rel = "noopener noreferrer";
-        btnGrande.innerHTML = `
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;">
-            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-          </svg>
-          <span>Agendar pelo WhatsApp (Pagar após o serviço)</span>
-        `;
-        btnGrande.style.cssText = "display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:16px 28px;background:linear-gradient(135deg,#25D366 0%,#16a34a 100%);color:#ffffff;border:2px solid #4ade80;border-radius:12px;font-size:18px;font-weight:800;text-decoration:none;box-shadow:0 6px 20px rgba(37,211,102,0.45);cursor:pointer;transition:transform 0.15s ease;";
-        btnGrande.onmouseover = () => btnGrande.style.transform = "scale(1.02)";
-        btnGrande.onmouseout = () => btnGrande.style.transform = "scale(1)";
+    if (titulo && linhaSeguro && !boxExistente) {
+      const box = document.createElement("div");
+      box.id = "box-agendar-wpp-hero";
+      box.style.cssText = "margin-top: 22px; display: flex; justify-content: flex-start;";
 
-        box.appendChild(btnGrande);
-        // Insere imediatamente após o elemento da linha "Pagamento seguro" para manter o mesmo alinhamento
-        linhaSeguro.insertAdjacentElement("afterend", box);
-      }
+      const btnGrande = document.createElement("a");
+      btnGrande.id = "btn-agendar-wpp-hero";
+      btnGrande.href = urlWpp;
+      btnGrande.target = "_blank";
+      btnGrande.rel = "noopener noreferrer";
+      btnGrande.innerHTML = `
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;">
+          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+        </svg>
+        <span>Agendar pelo WhatsApp (Pagar após o serviço)</span>
+      `;
+      btnGrande.style.cssText = "display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:16px 28px;background:linear-gradient(135deg,#25D366 0%,#16a34a 100%);color:#ffffff;border:2px solid #4ade80;border-radius:12px;font-size:18px;font-weight:800;text-decoration:none;box-shadow:0 6px 20px rgba(37,211,102,0.45);cursor:pointer;transition:transform 0.15s ease;";
+      btnGrande.onmouseover = () => btnGrande.style.transform = "scale(1.02)";
+      btnGrande.onmouseout = () => btnGrande.style.transform = "scale(1)";
+
+      box.appendChild(btnGrande);
+      linhaSeguro.insertAdjacentElement("afterend", box);
     }
 
-    // 2. Único botão no menu superior (compacto, sem quebrar linha)
-    if (!document.getElementById("btn-agendar-wpp-topo")) {
-      const botoes = Array.from(document.querySelectorAll("button, a"));
-      const btnTicket = botoes.find(b => b.textContent && b.textContent.includes("Consultar Ticket"));
-      
-      if (btnTicket && btnTicket.parentElement) {
-        const btnTopo = document.createElement("a");
-        btnTopo.id = "btn-agendar-wpp-topo";
-        btnTopo.href = urlWpp;
-        btnTopo.target = "_blank";
-        btnTopo.rel = "noopener noreferrer";
-        btnTopo.textContent = "💬 Agendar pelo WhatsApp (Pagar após o serviço)";
-        btnTopo.style.cssText = "display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:8px 14px;background-color:#25D366;color:#ffffff;border:1px solid #1ebe5d;border-radius:9999px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;cursor:pointer;";
-        btnTicket.insertAdjacentElement("afterend", btnTopo);
+    // Ajusta o alinhamento esquerdo em tempo real para bater exatamente com o título
+    const boxAtual = document.getElementById("box-agendar-wpp-hero");
+    if (boxAtual && titulo) {
+      boxAtual.style.marginLeft = "0px";
+      const diff = titulo.getBoundingClientRect().left - boxAtual.getBoundingClientRect().left;
+      if (diff > 0) {
+        boxAtual.style.marginLeft = diff + "px";
       }
     }
   }
 
-  ajustarBotoesWhatsApp();
-  const obs = new MutationObserver(ajustarBotoesWhatsApp);
-  obs.observe(document.body, { childList: true, subtree: true });
+  montarBotaoPrincipal();
+  window.addEventListener("resize", montarBotaoPrincipal);
+  new MutationObserver(montarBotaoPrincipal).observe(document.body, { childList: true, subtree: true });
 })();
 </script>
 </body>
 </html>
+
+
 
 
 
