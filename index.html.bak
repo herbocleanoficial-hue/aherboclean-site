@@ -95,6 +95,8 @@ header { background: #111115 !important; border-bottom: 1px solid rgba(212, 175,
 .drawer { background: #141418 !important; color: #f5f5f7 !important; border-left: 1px solid rgba(212, 175, 55, 0.3) !important; }
 footer { background: #09090b !important; border-top: 1px solid rgba(212, 175, 55, 0.22) !important; color: #a1a1aa !important; }
 </style>
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
 </head>
 <body>
 
@@ -168,11 +170,129 @@ footer { background: #09090b !important; border-top: 1px solid rgba(212, 175, 55
   </div>
 </div>
 
-<script src="loja-lovable.js"></script>
-<script src="chatbot-rapido.js"></script><footer style="background:#12261c;color:#d5e6dc;padding:48px 24px 28px;margin-top:48px;border-top:4px solid #147a43;">
+<script src="loja-lovable.js?v=1798410797"></script>
+<script src="chatbot-rapido.js"></script><!-- INICIO SECAO ANTES E DEPOIS + AVALIACOES -->
+<section id="prova-social-hc" style="max-width:1180px;margin:48px auto;padding:0 16px;font-family:inherit;color:#f5f5f7;">
+  
+  <!-- Antes e Depois -->
+  <div style="background:#141418;border:1px solid #27272a;border-radius:18px;padding:28px 22px;margin-bottom:28px;">
+    <div style="text-align:center;margin-bottom:22px;">
+      <span style="display:inline-block;background:rgba(229,193,88,0.14);color:#e5c158;font-size:.76rem;font-weight:800;letter-spacing:.08em;padding:5px 12px;border-radius:999px;text-transform:uppercase;margin-bottom:8px;">Resultados Reais</span>
+      <h2 style="font-size:1.55rem;font-weight:800;margin:0 0 6px;color:#fff;">Antes e Depois da Extração Profunda</h2>
+      <p style="color:#a1a1aa;font-size:.92rem;margin:0;">Remoção profunda de ácaros, manchas e odores sem precisar trocar seu estofado.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;">
+      <!-- Card 1: Sofa -->
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:14px;overflow:hidden;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#27272a;">
+          <div style="position:relative;">
+            <img src="midia/real/sofa-antes.jpg" alt="Sofá antes da higienização" style="width:100%;height:165px;object-fit:cover;display:block;">
+            <span style="position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.78);color:#fff;font-size:.7rem;font-weight:700;padding:3px 8px;border-radius:6px;">ANTES</span>
+          </div>
+          <div style="position:relative;">
+            <img src="midia/real/sofa-depois.jpg" alt="Sofá depois da higienização" style="width:100%;height:165px;object-fit:cover;display:block;">
+            <span style="position:absolute;bottom:8px;right:8px;background:#22c55e;color:#fff;font-size:.7rem;font-weight:700;padding:3px 8px;border-radius:6px;">DEPOIS</span>
+          </div>
+        </div>
+        <div style="padding:12px 14px;">
+          <strong style="display:block;font-size:.95rem;color:#fff;">Sofá de Tecido Claro</strong>
+          <span style="font-size:.8rem;color:#a1a1aa;">Extração profunda + neutralização de odores</span>
+        </div>
+      </div>
+
+      <!-- Card 2: Colchao -->
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:14px;overflow:hidden;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#27272a;">
+          <div style="position:relative;">
+            <img src="midia/real/colch-antes.jpg" alt="Colchão antes da higienização" style="width:100%;height:165px;object-fit:cover;display:block;">
+            <span style="position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.78);color:#fff;font-size:.7rem;font-weight:700;padding:3px 8px;border-radius:6px;">ANTES</span>
+          </div>
+          <div style="position:relative;">
+            <img src="midia/real/colch-depois.jpg" alt="Colchão depois da higienização" style="width:100%;height:165px;object-fit:cover;display:block;">
+            <span style="position:absolute;bottom:8px;right:8px;background:#22c55e;color:#fff;font-size:.7rem;font-weight:700;padding:3px 8px;border-radius:6px;">DEPOIS</span>
+          </div>
+        </div>
+        <div style="padding:12px 14px;">
+          <strong style="display:block;font-size:.95rem;color:#fff;">Colchão Casal / Queen</strong>
+          <span style="font-size:.8rem;color:#a1a1aa;">Eliminação de manchas, fungos e ácaros</span>
+        </div>
+      </div>
+
+      <!-- Card 3: Automotivo -->
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:14px;overflow:hidden;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#27272a;">
+          <div style="position:relative;">
+            <img src="midia/real/carro-antes.jpg" alt="Bancos do carro antes" style="width:100%;height:165px;object-fit:cover;display:block;">
+            <span style="position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.78);color:#fff;font-size:.7rem;font-weight:700;padding:3px 8px;border-radius:6px;">ANTES</span>
+          </div>
+          <div style="position:relative;">
+            <img src="midia/real/carro-depois.jpg" alt="Bancos do carro depois" style="width:100%;height:165px;object-fit:cover;display:block;">
+            <span style="position:absolute;bottom:8px;right:8px;background:#22c55e;color:#fff;font-size:.7rem;font-weight:700;padding:3px 8px;border-radius:6px;">DEPOIS</span>
+          </div>
+        </div>
+        <div style="padding:12px 14px;">
+          <strong style="display:block;font-size:.95rem;color:#fff;">Bancos e Interior Automotivo</strong>
+          <span style="font-size:.8rem;color:#a1a1aa;">Higienização completa sem encharcar</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Avaliacoes 5 Estrelas -->
+  <div style="background:#141418;border:1px solid rgba(229,193,88,.35);border-radius:18px;padding:28px 22px;">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;">
+      <div>
+        <div style="color:#e5c158;font-size:1.1rem;letter-spacing:2px;margin-bottom:4px;">★★★★★ <strong style="color:#fff;letter-spacing:0;">5,0 / 5,0 no Google</strong></div>
+        <h3 style="font-size:1.35rem;font-weight:800;margin:0;color:#fff;">Mais de 55 clientes satisfeitos em SP e ABC</h3>
+      </div>
+      <a href="/quem-somos.html" style="color:#e5c158;font-size:.86rem;font-weight:700;text-decoration:none;border:1px solid rgba(229,193,88,.4);padding:8px 16px;border-radius:999px;">Ver todas as avaliações →</a>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:22px;">
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:12px;padding:16px;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+          <strong style="font-size:.9rem;color:#fff;">Pedro Grobério</strong>
+          <span style="color:#e5c158;font-size:.82rem;">★★★★★</span>
+        </div>
+        <p style="font-size:.84rem;line-height:1.5;color:#d4d4d8;margin:0;">"Serviço excelente do começo ao fim! Sofá, colchão, poltrona, persianas e tapete ficaram novos de novo! Cheiroso e com aspecto de recém-comprado!"</p>
+      </div>
+
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:12px;padding:16px;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+          <strong style="font-size:.9rem;color:#fff;">Jc Nalin</strong>
+          <span style="color:#e5c158;font-size:.82rem;">★★★★★</span>
+        </div>
+        <p style="font-size:.84rem;line-height:1.5;color:#d4d4d8;margin:0;">"Fizeram a limpeza e impermeabilização do meu sofá com muita qualidade. Equipe profissional, pontual e muito caprichosa. O sofá ficou como novo!"</p>
+      </div>
+
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:12px;padding:16px;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+          <strong style="font-size:.9rem;color:#fff;">Elita Rosa Almeida</strong>
+          <span style="color:#e5c158;font-size:.82rem;">★★★★★</span>
+        </div>
+        <p style="font-size:.84rem;line-height:1.5;color:#d4d4d8;margin:0;">"Serviço de limpeza excelente, tenho 3 gatos e estava com cheiro e muito sujo, estou muito satisfeita!"</p>
+      </div>
+
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:12px;padding:16px;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+          <strong style="font-size:.9rem;color:#fff;">Bruno Nogueira</strong>
+          <span style="color:#e5c158;font-size:.82rem;">★★★★★</span>
+        </div>
+        <p style="font-size:.84rem;line-height:1.5;color:#d4d4d8;margin:0;">"Muito bom o serviço, preço justo. Mesmo o sofá sendo escuro, conseguiram achar todas as manchas e limpar direitinho."</p>
+      </div>
+    </div>
+
+    <div style="text-align:center;">
+      <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="background:#22c55e;color:#fff;border:none;padding:13px 30px;border-radius:999px;font-weight:800;font-size:.95rem;cursor:pointer;">↑ Escolher Serviço e Agendar Agora</button>
+    </div>
+  </div>
+</section>
+<!-- FIM SECAO ANTES E DEPOIS + AVALIACOES -->
+<footer style="background:#12261c;color:#d5e6dc;padding:48px 24px 28px;margin-top:48px;border-top:4px solid #147a43;">
   <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.12);">
     <div>
-      <div style="font-size:1.3rem;font-weight:900;color:#fff;margin-bottom:12px;">🌿 HERBO CLEAN</div>
+      <img src="midia/real/logo-herboclean.jpg" alt="Herbo Clean" style="height:70px;width:auto;object-fit:contain;margin-bottom:12px;border-radius:8px;">
       <p style="font-size:.88rem;line-height:1.6;color:#b8cfc2;">Especialistas em higienização profunda e impermeabilização de sofás, colchões, cadeiras, persianas, veículos e aeronaves. Padrão técnico rigoroso para residências e empresas.</p>
       <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
         <span style="background:rgba(34,197,94,.16);border:1px solid rgba(34,197,94,.4);color:#86efac;font-size:.76rem;font-weight:700;padding:5px 10px;border-radius:999px;">🔒 Página 100% Segura (SSL)</span>
@@ -209,6 +329,11 @@ footer { background: #09090b !important; border-top: 1px solid rgba(212, 175, 55
 </footer>
 <script src="checkout-etapas.js?v=20261226"></script></body>
 </html>
+
+
+
+
+
 
 
 

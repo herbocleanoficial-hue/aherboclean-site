@@ -173,8 +173,70 @@
     <span>🔒 Ambiente Verificado • LGPD & Proteção de Dados</span>
   </div>
 </footer>
+<script>
+(function() {
+  const numWpp = "5511926126244";
+  const textoMsg = encodeURIComponent("Olá! Gostaria de agendar um serviço e realizar o pagamento após a finalização.");
+  const urlWpp = "https://whatsapp.com" + numWpp + "&text=" + textoMsg;
+
+  function criarBotoesWhatsApp() {
+    // 1. Botão grande em destaque abaixo de "Pagamento seguro"
+    if (!document.getElementById("btn-agendar-wpp-hero")) {
+      const todos = Array.from(document.querySelectorAll("div, p, span"));
+      const linhaSeguro = todos.find(el => el.children.length <= 2 && el.textContent.includes("Pagamento seguro:"));
+      
+      if (linhaSeguro) {
+        const container = linhaSeguro.parentElement || linhaSeguro;
+        const box = document.createElement("div");
+        box.style.marginTop = "22px";
+
+        const btnGrande = document.createElement("a");
+        btnGrande.id = "btn-agendar-wpp-hero";
+        btnGrande.href = urlWpp;
+        btnGrande.target = "_blank";
+        btnGrande.rel = "noopener noreferrer";
+        btnGrande.innerHTML = `
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+          </svg>
+          <span>Agendar pelo WhatsApp (Pagar após o serviço)</span>
+        `;
+        btnGrande.style.cssText = "display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:16px 28px;background:linear-gradient(135deg,#25D366 0%,#16a34a 100%);color:#ffffff;border:2px solid #4ade80;border-radius:12px;font-size:18px;font-weight:800;text-decoration:none;box-shadow:0 6px 20px rgba(37,211,102,0.45);cursor:pointer;transition:transform 0.15s ease;";
+        btnGrande.onmouseover = () => btnGrande.style.transform = "scale(1.03)";
+        btnGrande.onmouseout = () => btnGrande.style.transform = "scale(1)";
+
+        box.appendChild(btnGrande);
+        container.appendChild(box);
+      }
+    }
+
+    // 2. Botão no menu superior ao lado de "Consultar Ticket"
+    if (!document.getElementById("btn-agendar-wpp-topo")) {
+      const botoes = Array.from(document.querySelectorAll("button, a"));
+      const btnTicket = botoes.find(b => b.textContent && b.textContent.includes("Consultar Ticket"));
+      
+      if (btnTicket && btnTicket.parentElement) {
+        const btnTopo = document.createElement("a");
+        btnTopo.id = "btn-agendar-wpp-topo";
+        btnTopo.href = urlWpp;
+        btnTopo.target = "_blank";
+        btnTopo.rel = "noopener noreferrer";
+        btnTopo.textContent = "💬 Agendar pelo WhatsApp (Pagar após o serviço)";
+        btnTopo.style.cssText = "display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:8px 16px;background-color:#25D366;color:#ffffff;border:1px solid #1ebe5d;border-radius:9999px;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer;";
+        btnTicket.parentElement.appendChild(btnTopo);
+      }
+    }
+  }
+
+  // Executa agora e continua observando caso o React/Lovable recarregue a tela
+  criarBotoesWhatsApp();
+  const obs = new MutationObserver(criarBotoesWhatsApp);
+  obs.observe(document.body, { childList: true, subtree: true });
+})();
+</script>
 </body>
 </html>
+
 
 
 

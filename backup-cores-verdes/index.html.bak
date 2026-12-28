@@ -1,0 +1,186 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://googletagmanager.com/gtag/js?id=AW-18627323342"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-18627323342');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herboclean-SP | Higienização e Impermeabilização a Domicílio</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #ffffff; color: #12261c; }
+  header { background: #ffffff; border-bottom: 1px solid #e5eee8; position: sticky; top: 0; z-index: 100; }
+  .nav-wrap { max-width: 1180px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 1.05rem; color: #147a43; text-decoration: none; letter-spacing: .04em; }
+  .brand-badge { background: #147a43; color: #fff; width: 28px; height: 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: .85rem; }
+  .switch-box { display: inline-flex; background: #f1f6f3; padding: 4px; border-radius: 10px; border: 1px solid #e1ece5; }
+  .sw-btn { border: none; background: transparent; padding: 6px 14px; border-radius: 7px; font-weight: 700; font-size: .84rem; cursor: pointer; color: #4a5e53; }
+  .sw-btn.active { background: #147a43; color: #ffffff; }
+  .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .btn-outline { background: #ffffff; border: 1px solid #d5e3da; color: #12261c; padding: 7px 14px; border-radius: 9px; font-weight: 700; font-size: .85rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .btn-green { background: #147a43; border: none; color: #ffffff; padding: 8px 16px; border-radius: 9px; font-weight: 700; font-size: .86rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  .hero-band { background: linear-gradient(180deg, #dcf3e4 0%, #eff9f2 100%); border-bottom: 1px solid #dcebe1; padding: 44px 20px 38px; }
+  .hero-inner { max-width: 1180px; margin: 0 auto; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 6px; background: #ffffff; border: 1px solid #cbe3d4; color: #147a43; padding: 5px 12px; border-radius: 999px; font-size: .8rem; font-weight: 700; margin-bottom: 14px; }
+  .hero-inner h1 { font-size: clamp(1.85rem, 4vw, 2.65rem); margin: 0 0 10px; max-width: 680px; line-height: 1.15; color: #12261c; }
+  .hero-inner p { color: #4a5e53; font-size: 1rem; margin: 0 0 18px; max-width: 600px; }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 16px; font-size: .85rem; color: #394d42; font-weight: 600; }
+  .main-wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 70px; }
+  .cat-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+  .cat-header h2 { margin: 0; font-size: 1.2rem; }
+  .reg-select { padding: 8px 12px; border: 1px solid #cde0d4; border-radius: 9px; background: #f8fcf9; font-weight: 600; font-size: .86rem; color: #12261c; }
+  .cats-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .cat-pill { border: 1px solid #dbe7df; background: #ffffff; color: #394d42; padding: 7px 15px; border-radius: 999px; font-weight: 600; font-size: .85rem; cursor: pointer; }
+  .cat-pill.active { background: #147a43; color: #ffffff; border-color: #147a43; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .card { background: #ffffff; border: 1px solid #e2ede6; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 3px 12px rgba(18,38,28,.04); }
+  .card img { width: 100%; height: 185px; object-fit: contain; background: #0b0b0b; padding: 8px; background: #eef6f0; padding: 0; }
+  .card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
+  .card-title { font-size: 1rem; font-weight: 800; margin: 0 0 6px; }
+  .card-desc { font-size: .85rem; color: #566a5f; margin: 0 0 12px; flex: 1; line-height: 1.4; }
+  .card-time { font-size: .8rem; color: #566a5f; margin-bottom: 12px; }
+  .card-price-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .price { font-size: 1.25rem; font-weight: 800; color: #12261c; }
+  .qty { display: inline-flex; align-items: center; border: 1px solid #dbe7df; border-radius: 8px; }
+  .qty button { border: none; background: #f6faf7; width: 28px; height: 28px; font-weight: 800; cursor: pointer; }
+  .qty span { padding: 0 10px; font-weight: 700; font-size: .9rem; }
+  .cnpj-box { background: #f4faf6; border: 1px solid #cbe0d3; border-radius: 12px; padding: 16px; margin-bottom: 20px; display: none; }
+  .cnpj-box.show { display: block; }
+  .cnpj-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .cnpj-inp { flex: 1; min-width: 200px; padding: 9px 12px; border: 1px solid #cde0d4; border-radius: 8px; font-size: .9rem; }
+  .drawer-bg { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 999; display: none; justify-content: flex-end; }
+  .drawer-bg.open { display: flex; }
+  .drawer { width: 100%; max-width: 400px; background: #ffffff; height: 100%; padding: 22px; display: flex; flex-direction: column; overflow-y: auto; }
+</style>
+</head>
+<body>
+
+<header>
+
+  <div class="nav-wrap">
+    <a href="index.html" class="brand"><span class="brand-badge">H</span> HERBO CLEAN</a>
+    <div class="switch-box">
+      <button class="sw-btn active" id="btn-pf" onclick="mudarTipo('Pessoa Física')">🏠 Pessoa Física</button>
+      <button class="sw-btn" id="btn-pj" onclick="mudarTipo('Empresas')">🏢 Empresas</button>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-outline" onclick="abrirCarrinho()">🛒 Carrinho (<span id="cart-count">0</span>)</button>
+      <div id="auth-area"><button class="btn-green" onclick="loginGoogle()">Entrar com Google</button></div>
+    </div>
+  </div>
+</header>
+
+<section class="hero-band">
+  <div class="hero-inner">
+    <div class="eyebrow">✨ Atendimento em domicílio</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;">
+  <div style="flex:1;min-width:280px;">
+    <h1>Selecione o que deseja higienizar ou impermeabilizar</h1>
+    <p>Escolha os serviços, monte o carrinho e finalize o pagamento com sua conta Google para agendar o atendimento.</p>
+    <div class="hero-badges">
+      <span>🛡️ Pagamento seguro: Pix, cartão ou boleto</span>
+      <span>📅 Agendamento online após pagamento</span>
+    </div>
+  </div>
+</section>
+
+<main class="main-wrap">
+  <div class="cnpj-box" id="cnpj-box">
+    <strong style="color:#147a43;">🏢 Atendimento Empresarial — Informe o CNPJ para liberar a contratação:</strong>
+    <div class="cnpj-row">
+      <input type="text" id="cnpj-inp" class="cnpj-inp" placeholder="00.000.000/0000-00" maxlength="18">
+      <button class="btn-green" onclick="consultarCnpj()">Consultar CNPJ</button>
+    </div>
+    <div id="cnpj-status" style="margin-top:8px;font-weight:700;font-size:.88rem;"></div>
+  </div>
+
+  <div class="cat-header">
+    <h2>Catálogo de serviços</h2>
+    <div>
+      <select class="reg-select" id="sel-regiao" onchange="mudarRegiao(this.value)">
+        <option value="abcd">📍 ABC Paulista (SBC, Santo André, SCS, Diadema)</option>
+        <option value="capital">📍 São Paulo - Capital</option>
+        <option value="grande_sp">📍 Grande SP / Litoral / Interior</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="cats-row" id="cats-row"></div>
+  <div class="grid" id="services-grid"></div>
+</main>
+
+<div class="drawer-bg" id="drawer-bg" onclick="if(event.target===this)fecharCarrinho()">
+  <div class="drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5eee8;padding-bottom:12px;margin-bottom:14px;">
+      <h3 style="margin:0;">Seu Carrinho</h3>
+      <button onclick="fecharCarrinho()" style="background:none;border:none;font-size:1.3rem;cursor:pointer;">✕</button>
+    </div>
+    <div id="cart-items" style="flex:1;display:flex;flex-direction:column;gap:10px;"></div>
+    <div style="border-top:1px solid #e5eee8;padding-top:14px;margin-top:14px;">
+      <div style="display:flex;justify-content:space-between;font-weight:800;font-size:1.15rem;margin-bottom:12px;">
+        <span>Total:</span><span id="cart-total">R$ 0,00</span>
+      </div>
+      <div id="cart-action"></div>
+    </div>
+  </div>
+</div>
+
+<script src="loja-lovable.js"></script>
+<script src="chatbot-rapido.js"></script><footer style="background:#12261c;color:#d5e6dc;padding:48px 24px 28px;margin-top:48px;border-top:4px solid #147a43;">
+  <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.12);">
+    <div>
+      <div style="font-size:1.3rem;font-weight:900;color:#fff;margin-bottom:12px;">🌿 HERBO CLEAN</div>
+      <p style="font-size:.88rem;line-height:1.6;color:#b8cfc2;">Especialistas em higienização profunda e impermeabilização de sofás, colchões, cadeiras, persianas, veículos e aeronaves. Padrão técnico rigoroso para residências e empresas.</p>
+      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+        <span style="background:rgba(34,197,94,.16);border:1px solid rgba(34,197,94,.4);color:#86efac;font-size:.76rem;font-weight:700;padding:5px 10px;border-radius:999px;">🔒 Página 100% Segura (SSL)</span>
+        <span style="background:rgba(34,197,94,.16);border:1px solid rgba(34,197,94,.4);color:#86efac;font-size:.76rem;font-weight:700;padding:5px 10px;border-radius:999px;">🛡️ Produtos ANVISA</span>
+      </div>
+    </div>
+
+    <div>
+      <strong style="display:block;color:#fff;font-size:1rem;margin-bottom:12px;">Atendimento e Financeiro</strong>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:9px;font-size:.88rem;color:#b8cfc2;">
+        <li>📧 <a href="mailto:financeiro.herboclean@gmail.com" style="color:#86efac;text-decoration:none;font-weight:600;">financeiro.herboclean@gmail.com</a></li>
+        <li>📱 <a href="https://wa.me" target="_blank" style="color:#d5e6dc;text-decoration:none;">WhatsApp: (11) 92612-6244</a></li>
+        <li>🕒 Segunda a Domingo (Turnos Comercial e Noturno)</li>
+        <li>📍 Santo André, São Bernardo, Mauá, ABC e São Paulo Capital</li>
+      </ul>
+    </div>
+
+    <div>
+      <strong style="display:block;color:#fff;font-size:1rem;margin-bottom:12px;">Segurança e Garantias</strong>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.86rem;color:#b8cfc2;">
+        <li>✓ Checkout protegido com criptografia SSL</li>
+        <li>✓ Pagamento seguro via Asaas (Pix, Cartão 12x e Boleto)</li>
+        <li>✓ Emissão de Nota Fiscal para Pessoa Física e CNPJ</li>
+        <li>✓ Garantia contratual de 7 dias em todos os serviços</li>
+        <li>🔗 <a href="quem-somos.html" style="color:#86efac;text-decoration:none;font-weight:700;">Conheça nossa estrutura e avaliações 5★ →</a></li><li>💼 <a href="#" onclick="abrirTrabalheConosco();return false;" style="color:#86efac;text-decoration:none;font-weight:700;">Trabalhe Conosco (Envie seu currículo) →</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="max-width:1200px;margin:20px auto 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:.8rem;color:#8fa89a;">
+    <span>© 2026 Herbo Clean Higienização e Impermeabilização. Todos os direitos reservados.</span>
+    <span>🔒 Ambiente Verificado • LGPD & Proteção de Dados</span>
+  </div>
+</footer>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
