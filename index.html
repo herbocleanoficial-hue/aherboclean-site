@@ -425,8 +425,33 @@ footer { background: #09090b !important; border-top: 1px solid rgba(212, 175, 55
     </div>
   </div>
 </section>
+<script id="hc-swap-hero-vid">
+  (function() {
+    function trocarGifPorVideo() {
+      const alvo = Array.from(document.querySelectorAll('div, section, figure, aside')).find(el =>
+        el.textContent &&
+        el.textContent.includes('Extração Profunda') &&
+        el.textContent.includes('ANVISA') &&
+        el.offsetWidth > 180 &&
+        el.offsetWidth < 520
+      );
+      if (alvo && !alvo.dataset.vidTrocado) {
+        alvo.dataset.vidTrocado = "1";
+        alvo.innerHTML = `
+          <div style="width:100%;max-width:340px;margin:0 auto;border-radius:16px;overflow:hidden;border:1px solid rgba(212,175,55,0.45);background:#0f0f0f;box-shadow:0 12px 30px rgba(0,0,0,0.45);">
+            <video src="midia/atendimento-hero.mp4" poster="midia/equipe-extracao.jpg" autoplay loop muted playsinline style="width:100%;height:auto;max-height:360px;object-fit:cover;display:block;"></video>
+          </div>`;
+      }
+    }
+    trocarGifPorVideo();
+    const obs = new MutationObserver(trocarGifPorVideo);
+    obs.observe(document.documentElement, { childList: true, subtree: true });
+    setTimeout(() => obs.disconnect(), 8000);
+  })();
+</script>
 </body>
 </html>
+
 
 
 
