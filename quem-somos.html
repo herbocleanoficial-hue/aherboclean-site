@@ -74,6 +74,21 @@ footer { background: #09090b !important; border-top: 1px solid rgba(212, 175, 55
 </style>
   <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
   <link rel="apple-touch-icon" href="/favicon.png">
+<style>
+  .hc-marquee-wrap { overflow: hidden; display: flex; flex-direction: column; gap: 18px; padding: 24px 0; mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent); }
+  .hc-marquee-row { display: flex; gap: 16px; width: max-content; }
+  .hc-marquee-row:hover { animation-play-state: paused; }
+  .hc-left { animation: hcSlideLeft 55s linear infinite; }
+  .hc-right { animation: hcSlideRight 55s linear infinite; }
+  .hc-card { width: 320px; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); flex-shrink: 0; text-align: left; }
+  .hc-card-top { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .hc-card-top img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+  .hc-card-meta { font-size: 12px; color: #64748b; }
+  .hc-card-stars { color: #f59e0b; font-size: 14px; margin-bottom: 6px; }
+  .hc-card p { font-size: 14px; color: #334155; line-height: 1.5; margin: 0; }
+  @keyframes hcSlideLeft { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes hcSlideRight { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+</style>
 </head>
 <body>
   <header>
@@ -185,6 +200,7 @@ footer { background: #09090b !important; border-top: 1px solid rgba(212, 175, 55
 </footer>
 </body>
 </html>
+
 
 
 

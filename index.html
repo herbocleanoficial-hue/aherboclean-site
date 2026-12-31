@@ -102,27 +102,549 @@ footer { background: #09090b !important; border-top: 1px solid rgba(212, 175, 55
 
 <header>
 
-  <div class="nav-wrap">
+  <style>
+  .hc-av-sec, .hc-redes-sec { max-width: 1280px; margin: 36px auto; padding: 26px 20px; background: #0f0f0f; border: 1px solid rgba(212,175,55,0.3); border-radius: 18px; overflow: hidden; }
+  .hc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding: 0 10px; }
+  .hc-top h2 { margin: 0; font-size: 23px; color: #f3f4f6; }
+  .hc-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.45); color: #d4af37; text-decoration: none; font-size: 13px; background: #161616; }
+  .hc-wrap { overflow: hidden; display: flex; flex-direction: column; gap: 14px; mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent); }
+  .hc-row { display: flex; gap: 14px; width: max-content; }
+  .hc-row:hover { animation-play-state: paused; }
+  .hc-l { animation: mL 50s linear infinite; }
+  .hc-r { animation: mR 50s linear infinite; }
+  .hc-it { width: 300px; background: #161616; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 15px; flex-shrink: 0; color: #e5e7eb; font-size: 13px; }
+  .hc-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .hc-hd img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid #d4af37; }
+  .hc-mc { position: relative; height: 230px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(212,175,55,0.3); flex-shrink: 0; }
+  .hc-w { width: 300px; } .hc-t { width: 160px; }
+  .hc-mc img, .hc-mc video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-lbl { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff; font-size: 13px; font-weight: 600; }
+  @keyframes mL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes mR { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+</style>
+<section class="hc-av-sec">
+  <div class="hc-top">
+    <div><div style="color:#f59e0b;font-size:13px;font-weight:700;">★★★★★ 5,0 / 5,0 no Google</div><h2>Mais de 55 clientes satisfeitos em SP e ABC</h2></div>
+    <a class="hc-btn" href="quem-somos.html">Ver todas as avaliações →</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcF1"></div><div class="hc-row hc-r" id="hcF2"></div></div>
+</section>
+<section class="hc-redes-sec">
+  <div class="hc-top">
+    <h2>Nosso trabalho <span style="color:#d4af37;">no dia a dia.</span></h2>
+    <a class="hc-btn" href="https://instagram.com" target="_blank">@herbocleansp</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcR1"></div><div class="hc-row hc-r" id="hcR2"></div></div>
+</section>
+<script>
+  const a1 = [
+    ["Pedro Grobério","midia/00-pedro-grob-rio.jpg","Serviço excelente do começo ao fim, estofados ficaram novos e cheirosos!"],
+    ["Patrick Garcia","midia/01-patrick-garcia.jpg","Qualidade excelente, sofá limpo e perfumado por mais de uma semana."],
+    ["Gabs","midia/02-gabs.jpg","Recomendo demais! Produtos ótimos e atendimento muito atencioso."],
+    ["Bruno Nogueira","midia/04-bruno-nogueira.jpg","Preço justo e conseguiram remover todas as manchas do sofá escuro."],
+    ["Jc Nalin","midia/05-jc-nalin.jpg","Limpeza e impermeabilização feitas com muita qualidade e pontualidade."],
+    ["Gisele de Paula","midia/06-gisele-de-paula-vaz.jpg","Sofá retrátil super limpo, sem manchas e com cheiro maravilhoso."]
+  ];
+  const a2 = [
+    ["Maria Rahman","midia/07-maria-rahman.jpg","Profissionais cuidadosos, pontuais e produtos seguros para pets."],
+    ["Rangel Holanda","midia/08-rangel-pacheco-holanda.jpg","Fiz limpeza e impermeabilização, líquido não absorve nada."],
+    ["Bianca Foganholi","midia/09-bianca-foganholi.jpg","Tiraram manchas antigas do estofado claro que pareciam permanentes."],
+    ["Roberto Freitas","midia/13-roberto-freitas.jpg","Equipe nota 10, pontuais e deixaram sofá e tapete renovados."],
+    ["Livia Costa","midia/16-livia-costa.jpg","Trabalho muito minucioso no colchão e na cabeceira."],
+    ["Elita Almeida","midia/18-elita-rosa-almeida.jpg","Tenho 3 gatos e removeram todo o odor e pelos. Muito satisfeita!"]
+  ];
+  const rAv = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-it"><div class="hc-hd"><img src="${x[1]}"><strong>${x[0]}</strong></div><div style="color:#f59e0b;margin-bottom:4px;">★★★★★</div><p style="margin:0">"${x[2]}"</p></div>`).join("");
+  rAv("hcF1", a1); rAv("hcF2", a2);
+  const m1 = [["w","midia/tapetes.jpg","","Limpeza de tapete"],["t","midia/reel-01.jpg","midia/reel-01.mp4","Limpeza de carpete"],["w","midia/equipe-extracao.jpg","","Injeção e extração"],["t","midia/reel-02.jpg","midia/reel-02.mp4","Cortinas e persianas"],["t","midia/reel-03.jpg","midia/reel-03.mp4","Higienização de sofá"]];
+  const m2 = [["t","midia/reel-04.jpg","midia/reel-04.mp4","Higienização de colchão"],["w","midia/equipe-protecao.jpg","","Proteção aplicada"],["t","midia/reel-05.jpg","midia/reel-05.mp4","Sofá de tecido claro"],["t","midia/reel-00.jpg","midia/reel-00.mp4","Impermeabilização"],["w","midia/equipe-corporativo.jpg","","Cadeiras corporativas"]];
+  const rMd = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-mc hc-${x[0]}">${x[2]?`<video src="${x[2]}" poster="${x[1]}" autoplay loop muted playsinline onerror="this.outerHTML='<img src=\\'${x[1]}\\'>'"></video>`:`<img src="${x[1]}">`}<div class="hc-lbl">${x[3]}</div></div>`).join("");
+  rMd("hcR1", m1); rMd("hcR2", m2);
+</script>
+<div class="nav-wrap">
     <a href="index.html" class="brand"><span class="brand-badge">H</span> HERBO CLEAN</a>
-    <div class="switch-box">
+    <style>
+  .hc-av-sec, .hc-redes-sec { max-width: 1280px; margin: 36px auto; padding: 26px 20px; background: #0f0f0f; border: 1px solid rgba(212,175,55,0.3); border-radius: 18px; overflow: hidden; }
+  .hc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding: 0 10px; }
+  .hc-top h2 { margin: 0; font-size: 23px; color: #f3f4f6; }
+  .hc-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.45); color: #d4af37; text-decoration: none; font-size: 13px; background: #161616; }
+  .hc-wrap { overflow: hidden; display: flex; flex-direction: column; gap: 14px; mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent); }
+  .hc-row { display: flex; gap: 14px; width: max-content; }
+  .hc-row:hover { animation-play-state: paused; }
+  .hc-l { animation: mL 50s linear infinite; }
+  .hc-r { animation: mR 50s linear infinite; }
+  .hc-it { width: 300px; background: #161616; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 15px; flex-shrink: 0; color: #e5e7eb; font-size: 13px; }
+  .hc-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .hc-hd img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid #d4af37; }
+  .hc-mc { position: relative; height: 230px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(212,175,55,0.3); flex-shrink: 0; }
+  .hc-w { width: 300px; } .hc-t { width: 160px; }
+  .hc-mc img, .hc-mc video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-lbl { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff; font-size: 13px; font-weight: 600; }
+  @keyframes mL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes mR { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+</style>
+<section class="hc-av-sec">
+  <div class="hc-top">
+    <div><div style="color:#f59e0b;font-size:13px;font-weight:700;">★★★★★ 5,0 / 5,0 no Google</div><h2>Mais de 55 clientes satisfeitos em SP e ABC</h2></div>
+    <a class="hc-btn" href="quem-somos.html">Ver todas as avaliações →</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcF1"></div><div class="hc-row hc-r" id="hcF2"></div></div>
+</section>
+<section class="hc-redes-sec">
+  <div class="hc-top">
+    <h2>Nosso trabalho <span style="color:#d4af37;">no dia a dia.</span></h2>
+    <a class="hc-btn" href="https://instagram.com" target="_blank">@herbocleansp</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcR1"></div><div class="hc-row hc-r" id="hcR2"></div></div>
+</section>
+<script>
+  const a1 = [
+    ["Pedro Grobério","midia/00-pedro-grob-rio.jpg","Serviço excelente do começo ao fim, estofados ficaram novos e cheirosos!"],
+    ["Patrick Garcia","midia/01-patrick-garcia.jpg","Qualidade excelente, sofá limpo e perfumado por mais de uma semana."],
+    ["Gabs","midia/02-gabs.jpg","Recomendo demais! Produtos ótimos e atendimento muito atencioso."],
+    ["Bruno Nogueira","midia/04-bruno-nogueira.jpg","Preço justo e conseguiram remover todas as manchas do sofá escuro."],
+    ["Jc Nalin","midia/05-jc-nalin.jpg","Limpeza e impermeabilização feitas com muita qualidade e pontualidade."],
+    ["Gisele de Paula","midia/06-gisele-de-paula-vaz.jpg","Sofá retrátil super limpo, sem manchas e com cheiro maravilhoso."]
+  ];
+  const a2 = [
+    ["Maria Rahman","midia/07-maria-rahman.jpg","Profissionais cuidadosos, pontuais e produtos seguros para pets."],
+    ["Rangel Holanda","midia/08-rangel-pacheco-holanda.jpg","Fiz limpeza e impermeabilização, líquido não absorve nada."],
+    ["Bianca Foganholi","midia/09-bianca-foganholi.jpg","Tiraram manchas antigas do estofado claro que pareciam permanentes."],
+    ["Roberto Freitas","midia/13-roberto-freitas.jpg","Equipe nota 10, pontuais e deixaram sofá e tapete renovados."],
+    ["Livia Costa","midia/16-livia-costa.jpg","Trabalho muito minucioso no colchão e na cabeceira."],
+    ["Elita Almeida","midia/18-elita-rosa-almeida.jpg","Tenho 3 gatos e removeram todo o odor e pelos. Muito satisfeita!"]
+  ];
+  const rAv = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-it"><div class="hc-hd"><img src="${x[1]}"><strong>${x[0]}</strong></div><div style="color:#f59e0b;margin-bottom:4px;">★★★★★</div><p style="margin:0">"${x[2]}"</p></div>`).join("");
+  rAv("hcF1", a1); rAv("hcF2", a2);
+  const m1 = [["w","midia/tapetes.jpg","","Limpeza de tapete"],["t","midia/reel-01.jpg","midia/reel-01.mp4","Limpeza de carpete"],["w","midia/equipe-extracao.jpg","","Injeção e extração"],["t","midia/reel-02.jpg","midia/reel-02.mp4","Cortinas e persianas"],["t","midia/reel-03.jpg","midia/reel-03.mp4","Higienização de sofá"]];
+  const m2 = [["t","midia/reel-04.jpg","midia/reel-04.mp4","Higienização de colchão"],["w","midia/equipe-protecao.jpg","","Proteção aplicada"],["t","midia/reel-05.jpg","midia/reel-05.mp4","Sofá de tecido claro"],["t","midia/reel-00.jpg","midia/reel-00.mp4","Impermeabilização"],["w","midia/equipe-corporativo.jpg","","Cadeiras corporativas"]];
+  const rMd = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-mc hc-${x[0]}">${x[2]?`<video src="${x[2]}" poster="${x[1]}" autoplay loop muted playsinline onerror="this.outerHTML='<img src=\\'${x[1]}\\'>'"></video>`:`<img src="${x[1]}">`}<div class="hc-lbl">${x[3]}</div></div>`).join("");
+  rMd("hcR1", m1); rMd("hcR2", m2);
+</script>
+<div class="switch-box">
       <button class="sw-btn active" id="btn-pf" onclick="mudarTipo('Pessoa Física')">🏠 Pessoa Física</button>
       <button class="sw-btn" id="btn-pj" onclick="mudarTipo('Empresas')">🏢 Empresas</button>
     </div>
-    <div class="nav-actions">
+    <style>
+  .hc-av-sec, .hc-redes-sec { max-width: 1280px; margin: 36px auto; padding: 26px 20px; background: #0f0f0f; border: 1px solid rgba(212,175,55,0.3); border-radius: 18px; overflow: hidden; }
+  .hc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding: 0 10px; }
+  .hc-top h2 { margin: 0; font-size: 23px; color: #f3f4f6; }
+  .hc-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.45); color: #d4af37; text-decoration: none; font-size: 13px; background: #161616; }
+  .hc-wrap { overflow: hidden; display: flex; flex-direction: column; gap: 14px; mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent); }
+  .hc-row { display: flex; gap: 14px; width: max-content; }
+  .hc-row:hover { animation-play-state: paused; }
+  .hc-l { animation: mL 50s linear infinite; }
+  .hc-r { animation: mR 50s linear infinite; }
+  .hc-it { width: 300px; background: #161616; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 15px; flex-shrink: 0; color: #e5e7eb; font-size: 13px; }
+  .hc-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .hc-hd img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid #d4af37; }
+  .hc-mc { position: relative; height: 230px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(212,175,55,0.3); flex-shrink: 0; }
+  .hc-w { width: 300px; } .hc-t { width: 160px; }
+  .hc-mc img, .hc-mc video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-lbl { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff; font-size: 13px; font-weight: 600; }
+  @keyframes mL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes mR { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+</style>
+<section class="hc-av-sec">
+  <div class="hc-top">
+    <div><div style="color:#f59e0b;font-size:13px;font-weight:700;">★★★★★ 5,0 / 5,0 no Google</div><h2>Mais de 55 clientes satisfeitos em SP e ABC</h2></div>
+    <a class="hc-btn" href="quem-somos.html">Ver todas as avaliações →</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcF1"></div><div class="hc-row hc-r" id="hcF2"></div></div>
+</section>
+<section class="hc-redes-sec">
+  <div class="hc-top">
+    <h2>Nosso trabalho <span style="color:#d4af37;">no dia a dia.</span></h2>
+    <a class="hc-btn" href="https://instagram.com" target="_blank">@herbocleansp</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcR1"></div><div class="hc-row hc-r" id="hcR2"></div></div>
+</section>
+<script>
+  const a1 = [
+    ["Pedro Grobério","midia/00-pedro-grob-rio.jpg","Serviço excelente do começo ao fim, estofados ficaram novos e cheirosos!"],
+    ["Patrick Garcia","midia/01-patrick-garcia.jpg","Qualidade excelente, sofá limpo e perfumado por mais de uma semana."],
+    ["Gabs","midia/02-gabs.jpg","Recomendo demais! Produtos ótimos e atendimento muito atencioso."],
+    ["Bruno Nogueira","midia/04-bruno-nogueira.jpg","Preço justo e conseguiram remover todas as manchas do sofá escuro."],
+    ["Jc Nalin","midia/05-jc-nalin.jpg","Limpeza e impermeabilização feitas com muita qualidade e pontualidade."],
+    ["Gisele de Paula","midia/06-gisele-de-paula-vaz.jpg","Sofá retrátil super limpo, sem manchas e com cheiro maravilhoso."]
+  ];
+  const a2 = [
+    ["Maria Rahman","midia/07-maria-rahman.jpg","Profissionais cuidadosos, pontuais e produtos seguros para pets."],
+    ["Rangel Holanda","midia/08-rangel-pacheco-holanda.jpg","Fiz limpeza e impermeabilização, líquido não absorve nada."],
+    ["Bianca Foganholi","midia/09-bianca-foganholi.jpg","Tiraram manchas antigas do estofado claro que pareciam permanentes."],
+    ["Roberto Freitas","midia/13-roberto-freitas.jpg","Equipe nota 10, pontuais e deixaram sofá e tapete renovados."],
+    ["Livia Costa","midia/16-livia-costa.jpg","Trabalho muito minucioso no colchão e na cabeceira."],
+    ["Elita Almeida","midia/18-elita-rosa-almeida.jpg","Tenho 3 gatos e removeram todo o odor e pelos. Muito satisfeita!"]
+  ];
+  const rAv = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-it"><div class="hc-hd"><img src="${x[1]}"><strong>${x[0]}</strong></div><div style="color:#f59e0b;margin-bottom:4px;">★★★★★</div><p style="margin:0">"${x[2]}"</p></div>`).join("");
+  rAv("hcF1", a1); rAv("hcF2", a2);
+  const m1 = [["w","midia/tapetes.jpg","","Limpeza de tapete"],["t","midia/reel-01.jpg","midia/reel-01.mp4","Limpeza de carpete"],["w","midia/equipe-extracao.jpg","","Injeção e extração"],["t","midia/reel-02.jpg","midia/reel-02.mp4","Cortinas e persianas"],["t","midia/reel-03.jpg","midia/reel-03.mp4","Higienização de sofá"]];
+  const m2 = [["t","midia/reel-04.jpg","midia/reel-04.mp4","Higienização de colchão"],["w","midia/equipe-protecao.jpg","","Proteção aplicada"],["t","midia/reel-05.jpg","midia/reel-05.mp4","Sofá de tecido claro"],["t","midia/reel-00.jpg","midia/reel-00.mp4","Impermeabilização"],["w","midia/equipe-corporativo.jpg","","Cadeiras corporativas"]];
+  const rMd = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-mc hc-${x[0]}">${x[2]?`<video src="${x[2]}" poster="${x[1]}" autoplay loop muted playsinline onerror="this.outerHTML='<img src=\\'${x[1]}\\'>'"></video>`:`<img src="${x[1]}">`}<div class="hc-lbl">${x[3]}</div></div>`).join("");
+  rMd("hcR1", m1); rMd("hcR2", m2);
+</script>
+<div class="nav-actions">
       <button class="btn-outline" onclick="abrirCarrinho()">🛒 Carrinho (<span id="cart-count">0</span>)</button>
-      <div id="auth-area"><button class="btn-green" onclick="loginGoogle()">Entrar com Google</button></div>
+      <style>
+  .hc-av-sec, .hc-redes-sec { max-width: 1280px; margin: 36px auto; padding: 26px 20px; background: #0f0f0f; border: 1px solid rgba(212,175,55,0.3); border-radius: 18px; overflow: hidden; }
+  .hc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding: 0 10px; }
+  .hc-top h2 { margin: 0; font-size: 23px; color: #f3f4f6; }
+  .hc-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.45); color: #d4af37; text-decoration: none; font-size: 13px; background: #161616; }
+  .hc-wrap { overflow: hidden; display: flex; flex-direction: column; gap: 14px; mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent); }
+  .hc-row { display: flex; gap: 14px; width: max-content; }
+  .hc-row:hover { animation-play-state: paused; }
+  .hc-l { animation: mL 50s linear infinite; }
+  .hc-r { animation: mR 50s linear infinite; }
+  .hc-it { width: 300px; background: #161616; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 15px; flex-shrink: 0; color: #e5e7eb; font-size: 13px; }
+  .hc-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .hc-hd img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid #d4af37; }
+  .hc-mc { position: relative; height: 230px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(212,175,55,0.3); flex-shrink: 0; }
+  .hc-w { width: 300px; } .hc-t { width: 160px; }
+  .hc-mc img, .hc-mc video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-lbl { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff; font-size: 13px; font-weight: 600; }
+  @keyframes mL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes mR { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+</style>
+<section class="hc-av-sec">
+  <div class="hc-top">
+    <div><div style="color:#f59e0b;font-size:13px;font-weight:700;">★★★★★ 5,0 / 5,0 no Google</div><h2>Mais de 55 clientes satisfeitos em SP e ABC</h2></div>
+    <a class="hc-btn" href="quem-somos.html">Ver todas as avaliações →</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcF1"></div><div class="hc-row hc-r" id="hcF2"></div></div>
+</section>
+<section class="hc-redes-sec">
+  <div class="hc-top">
+    <h2>Nosso trabalho <span style="color:#d4af37;">no dia a dia.</span></h2>
+    <a class="hc-btn" href="https://instagram.com" target="_blank">@herbocleansp</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcR1"></div><div class="hc-row hc-r" id="hcR2"></div></div>
+</section>
+<script>
+  const a1 = [
+    ["Pedro Grobério","midia/00-pedro-grob-rio.jpg","Serviço excelente do começo ao fim, estofados ficaram novos e cheirosos!"],
+    ["Patrick Garcia","midia/01-patrick-garcia.jpg","Qualidade excelente, sofá limpo e perfumado por mais de uma semana."],
+    ["Gabs","midia/02-gabs.jpg","Recomendo demais! Produtos ótimos e atendimento muito atencioso."],
+    ["Bruno Nogueira","midia/04-bruno-nogueira.jpg","Preço justo e conseguiram remover todas as manchas do sofá escuro."],
+    ["Jc Nalin","midia/05-jc-nalin.jpg","Limpeza e impermeabilização feitas com muita qualidade e pontualidade."],
+    ["Gisele de Paula","midia/06-gisele-de-paula-vaz.jpg","Sofá retrátil super limpo, sem manchas e com cheiro maravilhoso."]
+  ];
+  const a2 = [
+    ["Maria Rahman","midia/07-maria-rahman.jpg","Profissionais cuidadosos, pontuais e produtos seguros para pets."],
+    ["Rangel Holanda","midia/08-rangel-pacheco-holanda.jpg","Fiz limpeza e impermeabilização, líquido não absorve nada."],
+    ["Bianca Foganholi","midia/09-bianca-foganholi.jpg","Tiraram manchas antigas do estofado claro que pareciam permanentes."],
+    ["Roberto Freitas","midia/13-roberto-freitas.jpg","Equipe nota 10, pontuais e deixaram sofá e tapete renovados."],
+    ["Livia Costa","midia/16-livia-costa.jpg","Trabalho muito minucioso no colchão e na cabeceira."],
+    ["Elita Almeida","midia/18-elita-rosa-almeida.jpg","Tenho 3 gatos e removeram todo o odor e pelos. Muito satisfeita!"]
+  ];
+  const rAv = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-it"><div class="hc-hd"><img src="${x[1]}"><strong>${x[0]}</strong></div><div style="color:#f59e0b;margin-bottom:4px;">★★★★★</div><p style="margin:0">"${x[2]}"</p></div>`).join("");
+  rAv("hcF1", a1); rAv("hcF2", a2);
+  const m1 = [["w","midia/tapetes.jpg","","Limpeza de tapete"],["t","midia/reel-01.jpg","midia/reel-01.mp4","Limpeza de carpete"],["w","midia/equipe-extracao.jpg","","Injeção e extração"],["t","midia/reel-02.jpg","midia/reel-02.mp4","Cortinas e persianas"],["t","midia/reel-03.jpg","midia/reel-03.mp4","Higienização de sofá"]];
+  const m2 = [["t","midia/reel-04.jpg","midia/reel-04.mp4","Higienização de colchão"],["w","midia/equipe-protecao.jpg","","Proteção aplicada"],["t","midia/reel-05.jpg","midia/reel-05.mp4","Sofá de tecido claro"],["t","midia/reel-00.jpg","midia/reel-00.mp4","Impermeabilização"],["w","midia/equipe-corporativo.jpg","","Cadeiras corporativas"]];
+  const rMd = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-mc hc-${x[0]}">${x[2]?`<video src="${x[2]}" poster="${x[1]}" autoplay loop muted playsinline onerror="this.outerHTML='<img src=\\'${x[1]}\\'>'"></video>`:`<img src="${x[1]}">`}<div class="hc-lbl">${x[3]}</div></div>`).join("");
+  rMd("hcR1", m1); rMd("hcR2", m2);
+</script>
+<div id="auth-area"><button class="btn-green" onclick="loginGoogle()">Entrar com Google</button></div>
     </div>
   </div>
 </header>
 
 <section class="hero-band">
-  <div class="hero-inner">
-    <div class="eyebrow">✨ Atendimento em domicílio</div>
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;">
-  <div style="flex:1;min-width:280px;">
+  <style>
+  .hc-av-sec, .hc-redes-sec { max-width: 1280px; margin: 36px auto; padding: 26px 20px; background: #0f0f0f; border: 1px solid rgba(212,175,55,0.3); border-radius: 18px; overflow: hidden; }
+  .hc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding: 0 10px; }
+  .hc-top h2 { margin: 0; font-size: 23px; color: #f3f4f6; }
+  .hc-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.45); color: #d4af37; text-decoration: none; font-size: 13px; background: #161616; }
+  .hc-wrap { overflow: hidden; display: flex; flex-direction: column; gap: 14px; mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent); }
+  .hc-row { display: flex; gap: 14px; width: max-content; }
+  .hc-row:hover { animation-play-state: paused; }
+  .hc-l { animation: mL 50s linear infinite; }
+  .hc-r { animation: mR 50s linear infinite; }
+  .hc-it { width: 300px; background: #161616; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 15px; flex-shrink: 0; color: #e5e7eb; font-size: 13px; }
+  .hc-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .hc-hd img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid #d4af37; }
+  .hc-mc { position: relative; height: 230px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(212,175,55,0.3); flex-shrink: 0; }
+  .hc-w { width: 300px; } .hc-t { width: 160px; }
+  .hc-mc img, .hc-mc video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-lbl { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff; font-size: 13px; font-weight: 600; }
+  @keyframes mL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes mR { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+</style>
+<section class="hc-av-sec">
+  <div class="hc-top">
+    <div><div style="color:#f59e0b;font-size:13px;font-weight:700;">★★★★★ 5,0 / 5,0 no Google</div><h2>Mais de 55 clientes satisfeitos em SP e ABC</h2></div>
+    <a class="hc-btn" href="quem-somos.html">Ver todas as avaliações →</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcF1"></div><div class="hc-row hc-r" id="hcF2"></div></div>
+</section>
+<section class="hc-redes-sec">
+  <div class="hc-top">
+    <h2>Nosso trabalho <span style="color:#d4af37;">no dia a dia.</span></h2>
+    <a class="hc-btn" href="https://instagram.com" target="_blank">@herbocleansp</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcR1"></div><div class="hc-row hc-r" id="hcR2"></div></div>
+</section>
+<script>
+  const a1 = [
+    ["Pedro Grobério","midia/00-pedro-grob-rio.jpg","Serviço excelente do começo ao fim, estofados ficaram novos e cheirosos!"],
+    ["Patrick Garcia","midia/01-patrick-garcia.jpg","Qualidade excelente, sofá limpo e perfumado por mais de uma semana."],
+    ["Gabs","midia/02-gabs.jpg","Recomendo demais! Produtos ótimos e atendimento muito atencioso."],
+    ["Bruno Nogueira","midia/04-bruno-nogueira.jpg","Preço justo e conseguiram remover todas as manchas do sofá escuro."],
+    ["Jc Nalin","midia/05-jc-nalin.jpg","Limpeza e impermeabilização feitas com muita qualidade e pontualidade."],
+    ["Gisele de Paula","midia/06-gisele-de-paula-vaz.jpg","Sofá retrátil super limpo, sem manchas e com cheiro maravilhoso."]
+  ];
+  const a2 = [
+    ["Maria Rahman","midia/07-maria-rahman.jpg","Profissionais cuidadosos, pontuais e produtos seguros para pets."],
+    ["Rangel Holanda","midia/08-rangel-pacheco-holanda.jpg","Fiz limpeza e impermeabilização, líquido não absorve nada."],
+    ["Bianca Foganholi","midia/09-bianca-foganholi.jpg","Tiraram manchas antigas do estofado claro que pareciam permanentes."],
+    ["Roberto Freitas","midia/13-roberto-freitas.jpg","Equipe nota 10, pontuais e deixaram sofá e tapete renovados."],
+    ["Livia Costa","midia/16-livia-costa.jpg","Trabalho muito minucioso no colchão e na cabeceira."],
+    ["Elita Almeida","midia/18-elita-rosa-almeida.jpg","Tenho 3 gatos e removeram todo o odor e pelos. Muito satisfeita!"]
+  ];
+  const rAv = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-it"><div class="hc-hd"><img src="${x[1]}"><strong>${x[0]}</strong></div><div style="color:#f59e0b;margin-bottom:4px;">★★★★★</div><p style="margin:0">"${x[2]}"</p></div>`).join("");
+  rAv("hcF1", a1); rAv("hcF2", a2);
+  const m1 = [["w","midia/tapetes.jpg","","Limpeza de tapete"],["t","midia/reel-01.jpg","midia/reel-01.mp4","Limpeza de carpete"],["w","midia/equipe-extracao.jpg","","Injeção e extração"],["t","midia/reel-02.jpg","midia/reel-02.mp4","Cortinas e persianas"],["t","midia/reel-03.jpg","midia/reel-03.mp4","Higienização de sofá"]];
+  const m2 = [["t","midia/reel-04.jpg","midia/reel-04.mp4","Higienização de colchão"],["w","midia/equipe-protecao.jpg","","Proteção aplicada"],["t","midia/reel-05.jpg","midia/reel-05.mp4","Sofá de tecido claro"],["t","midia/reel-00.jpg","midia/reel-00.mp4","Impermeabilização"],["w","midia/equipe-corporativo.jpg","","Cadeiras corporativas"]];
+  const rMd = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-mc hc-${x[0]}">${x[2]?`<video src="${x[2]}" poster="${x[1]}" autoplay loop muted playsinline onerror="this.outerHTML='<img src=\\'${x[1]}\\'>'"></video>`:`<img src="${x[1]}">`}<div class="hc-lbl">${x[3]}</div></div>`).join("");
+  rMd("hcR1", m1); rMd("hcR2", m2);
+</script>
+<div class="hero-inner">
+    <style>
+  .hc-av-sec, .hc-redes-sec { max-width: 1280px; margin: 36px auto; padding: 26px 20px; background: #0f0f0f; border: 1px solid rgba(212,175,55,0.3); border-radius: 18px; overflow: hidden; }
+  .hc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding: 0 10px; }
+  .hc-top h2 { margin: 0; font-size: 23px; color: #f3f4f6; }
+  .hc-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.45); color: #d4af37; text-decoration: none; font-size: 13px; background: #161616; }
+  .hc-wrap { overflow: hidden; display: flex; flex-direction: column; gap: 14px; mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent); }
+  .hc-row { display: flex; gap: 14px; width: max-content; }
+  .hc-row:hover { animation-play-state: paused; }
+  .hc-l { animation: mL 50s linear infinite; }
+  .hc-r { animation: mR 50s linear infinite; }
+  .hc-it { width: 300px; background: #161616; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 15px; flex-shrink: 0; color: #e5e7eb; font-size: 13px; }
+  .hc-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .hc-hd img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid #d4af37; }
+  .hc-mc { position: relative; height: 230px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(212,175,55,0.3); flex-shrink: 0; }
+  .hc-w { width: 300px; } .hc-t { width: 160px; }
+  .hc-mc img, .hc-mc video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-lbl { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff; font-size: 13px; font-weight: 600; }
+  @keyframes mL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes mR { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+</style>
+<section class="hc-av-sec">
+  <div class="hc-top">
+    <div><div style="color:#f59e0b;font-size:13px;font-weight:700;">★★★★★ 5,0 / 5,0 no Google</div><h2>Mais de 55 clientes satisfeitos em SP e ABC</h2></div>
+    <a class="hc-btn" href="quem-somos.html">Ver todas as avaliações →</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcF1"></div><div class="hc-row hc-r" id="hcF2"></div></div>
+</section>
+<section class="hc-redes-sec">
+  <div class="hc-top">
+    <h2>Nosso trabalho <span style="color:#d4af37;">no dia a dia.</span></h2>
+    <a class="hc-btn" href="https://instagram.com" target="_blank">@herbocleansp</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcR1"></div><div class="hc-row hc-r" id="hcR2"></div></div>
+</section>
+<script>
+  const a1 = [
+    ["Pedro Grobério","midia/00-pedro-grob-rio.jpg","Serviço excelente do começo ao fim, estofados ficaram novos e cheirosos!"],
+    ["Patrick Garcia","midia/01-patrick-garcia.jpg","Qualidade excelente, sofá limpo e perfumado por mais de uma semana."],
+    ["Gabs","midia/02-gabs.jpg","Recomendo demais! Produtos ótimos e atendimento muito atencioso."],
+    ["Bruno Nogueira","midia/04-bruno-nogueira.jpg","Preço justo e conseguiram remover todas as manchas do sofá escuro."],
+    ["Jc Nalin","midia/05-jc-nalin.jpg","Limpeza e impermeabilização feitas com muita qualidade e pontualidade."],
+    ["Gisele de Paula","midia/06-gisele-de-paula-vaz.jpg","Sofá retrátil super limpo, sem manchas e com cheiro maravilhoso."]
+  ];
+  const a2 = [
+    ["Maria Rahman","midia/07-maria-rahman.jpg","Profissionais cuidadosos, pontuais e produtos seguros para pets."],
+    ["Rangel Holanda","midia/08-rangel-pacheco-holanda.jpg","Fiz limpeza e impermeabilização, líquido não absorve nada."],
+    ["Bianca Foganholi","midia/09-bianca-foganholi.jpg","Tiraram manchas antigas do estofado claro que pareciam permanentes."],
+    ["Roberto Freitas","midia/13-roberto-freitas.jpg","Equipe nota 10, pontuais e deixaram sofá e tapete renovados."],
+    ["Livia Costa","midia/16-livia-costa.jpg","Trabalho muito minucioso no colchão e na cabeceira."],
+    ["Elita Almeida","midia/18-elita-rosa-almeida.jpg","Tenho 3 gatos e removeram todo o odor e pelos. Muito satisfeita!"]
+  ];
+  const rAv = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-it"><div class="hc-hd"><img src="${x[1]}"><strong>${x[0]}</strong></div><div style="color:#f59e0b;margin-bottom:4px;">★★★★★</div><p style="margin:0">"${x[2]}"</p></div>`).join("");
+  rAv("hcF1", a1); rAv("hcF2", a2);
+  const m1 = [["w","midia/tapetes.jpg","","Limpeza de tapete"],["t","midia/reel-01.jpg","midia/reel-01.mp4","Limpeza de carpete"],["w","midia/equipe-extracao.jpg","","Injeção e extração"],["t","midia/reel-02.jpg","midia/reel-02.mp4","Cortinas e persianas"],["t","midia/reel-03.jpg","midia/reel-03.mp4","Higienização de sofá"]];
+  const m2 = [["t","midia/reel-04.jpg","midia/reel-04.mp4","Higienização de colchão"],["w","midia/equipe-protecao.jpg","","Proteção aplicada"],["t","midia/reel-05.jpg","midia/reel-05.mp4","Sofá de tecido claro"],["t","midia/reel-00.jpg","midia/reel-00.mp4","Impermeabilização"],["w","midia/equipe-corporativo.jpg","","Cadeiras corporativas"]];
+  const rMd = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-mc hc-${x[0]}">${x[2]?`<video src="${x[2]}" poster="${x[1]}" autoplay loop muted playsinline onerror="this.outerHTML='<img src=\\'${x[1]}\\'>'"></video>`:`<img src="${x[1]}">`}<div class="hc-lbl">${x[3]}</div></div>`).join("");
+  rMd("hcR1", m1); rMd("hcR2", m2);
+</script>
+<div class="eyebrow">✨ Atendimento em domicílio</div>
+    <style>
+  .hc-av-sec, .hc-redes-sec { max-width: 1280px; margin: 36px auto; padding: 26px 20px; background: #0f0f0f; border: 1px solid rgba(212,175,55,0.3); border-radius: 18px; overflow: hidden; }
+  .hc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding: 0 10px; }
+  .hc-top h2 { margin: 0; font-size: 23px; color: #f3f4f6; }
+  .hc-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.45); color: #d4af37; text-decoration: none; font-size: 13px; background: #161616; }
+  .hc-wrap { overflow: hidden; display: flex; flex-direction: column; gap: 14px; mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent); }
+  .hc-row { display: flex; gap: 14px; width: max-content; }
+  .hc-row:hover { animation-play-state: paused; }
+  .hc-l { animation: mL 50s linear infinite; }
+  .hc-r { animation: mR 50s linear infinite; }
+  .hc-it { width: 300px; background: #161616; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 15px; flex-shrink: 0; color: #e5e7eb; font-size: 13px; }
+  .hc-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .hc-hd img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid #d4af37; }
+  .hc-mc { position: relative; height: 230px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(212,175,55,0.3); flex-shrink: 0; }
+  .hc-w { width: 300px; } .hc-t { width: 160px; }
+  .hc-mc img, .hc-mc video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-lbl { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff; font-size: 13px; font-weight: 600; }
+  @keyframes mL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes mR { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+</style>
+<section class="hc-av-sec">
+  <div class="hc-top">
+    <div><div style="color:#f59e0b;font-size:13px;font-weight:700;">★★★★★ 5,0 / 5,0 no Google</div><h2>Mais de 55 clientes satisfeitos em SP e ABC</h2></div>
+    <a class="hc-btn" href="quem-somos.html">Ver todas as avaliações →</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcF1"></div><div class="hc-row hc-r" id="hcF2"></div></div>
+</section>
+<section class="hc-redes-sec">
+  <div class="hc-top">
+    <h2>Nosso trabalho <span style="color:#d4af37;">no dia a dia.</span></h2>
+    <a class="hc-btn" href="https://instagram.com" target="_blank">@herbocleansp</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcR1"></div><div class="hc-row hc-r" id="hcR2"></div></div>
+</section>
+<script>
+  const a1 = [
+    ["Pedro Grobério","midia/00-pedro-grob-rio.jpg","Serviço excelente do começo ao fim, estofados ficaram novos e cheirosos!"],
+    ["Patrick Garcia","midia/01-patrick-garcia.jpg","Qualidade excelente, sofá limpo e perfumado por mais de uma semana."],
+    ["Gabs","midia/02-gabs.jpg","Recomendo demais! Produtos ótimos e atendimento muito atencioso."],
+    ["Bruno Nogueira","midia/04-bruno-nogueira.jpg","Preço justo e conseguiram remover todas as manchas do sofá escuro."],
+    ["Jc Nalin","midia/05-jc-nalin.jpg","Limpeza e impermeabilização feitas com muita qualidade e pontualidade."],
+    ["Gisele de Paula","midia/06-gisele-de-paula-vaz.jpg","Sofá retrátil super limpo, sem manchas e com cheiro maravilhoso."]
+  ];
+  const a2 = [
+    ["Maria Rahman","midia/07-maria-rahman.jpg","Profissionais cuidadosos, pontuais e produtos seguros para pets."],
+    ["Rangel Holanda","midia/08-rangel-pacheco-holanda.jpg","Fiz limpeza e impermeabilização, líquido não absorve nada."],
+    ["Bianca Foganholi","midia/09-bianca-foganholi.jpg","Tiraram manchas antigas do estofado claro que pareciam permanentes."],
+    ["Roberto Freitas","midia/13-roberto-freitas.jpg","Equipe nota 10, pontuais e deixaram sofá e tapete renovados."],
+    ["Livia Costa","midia/16-livia-costa.jpg","Trabalho muito minucioso no colchão e na cabeceira."],
+    ["Elita Almeida","midia/18-elita-rosa-almeida.jpg","Tenho 3 gatos e removeram todo o odor e pelos. Muito satisfeita!"]
+  ];
+  const rAv = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-it"><div class="hc-hd"><img src="${x[1]}"><strong>${x[0]}</strong></div><div style="color:#f59e0b;margin-bottom:4px;">★★★★★</div><p style="margin:0">"${x[2]}"</p></div>`).join("");
+  rAv("hcF1", a1); rAv("hcF2", a2);
+  const m1 = [["w","midia/tapetes.jpg","","Limpeza de tapete"],["t","midia/reel-01.jpg","midia/reel-01.mp4","Limpeza de carpete"],["w","midia/equipe-extracao.jpg","","Injeção e extração"],["t","midia/reel-02.jpg","midia/reel-02.mp4","Cortinas e persianas"],["t","midia/reel-03.jpg","midia/reel-03.mp4","Higienização de sofá"]];
+  const m2 = [["t","midia/reel-04.jpg","midia/reel-04.mp4","Higienização de colchão"],["w","midia/equipe-protecao.jpg","","Proteção aplicada"],["t","midia/reel-05.jpg","midia/reel-05.mp4","Sofá de tecido claro"],["t","midia/reel-00.jpg","midia/reel-00.mp4","Impermeabilização"],["w","midia/equipe-corporativo.jpg","","Cadeiras corporativas"]];
+  const rMd = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-mc hc-${x[0]}">${x[2]?`<video src="${x[2]}" poster="${x[1]}" autoplay loop muted playsinline onerror="this.outerHTML='<img src=\\'${x[1]}\\'>'"></video>`:`<img src="${x[1]}">`}<div class="hc-lbl">${x[3]}</div></div>`).join("");
+  rMd("hcR1", m1); rMd("hcR2", m2);
+</script>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;">
+  <style>
+  .hc-av-sec, .hc-redes-sec { max-width: 1280px; margin: 36px auto; padding: 26px 20px; background: #0f0f0f; border: 1px solid rgba(212,175,55,0.3); border-radius: 18px; overflow: hidden; }
+  .hc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding: 0 10px; }
+  .hc-top h2 { margin: 0; font-size: 23px; color: #f3f4f6; }
+  .hc-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.45); color: #d4af37; text-decoration: none; font-size: 13px; background: #161616; }
+  .hc-wrap { overflow: hidden; display: flex; flex-direction: column; gap: 14px; mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent); }
+  .hc-row { display: flex; gap: 14px; width: max-content; }
+  .hc-row:hover { animation-play-state: paused; }
+  .hc-l { animation: mL 50s linear infinite; }
+  .hc-r { animation: mR 50s linear infinite; }
+  .hc-it { width: 300px; background: #161616; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 15px; flex-shrink: 0; color: #e5e7eb; font-size: 13px; }
+  .hc-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .hc-hd img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid #d4af37; }
+  .hc-mc { position: relative; height: 230px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(212,175,55,0.3); flex-shrink: 0; }
+  .hc-w { width: 300px; } .hc-t { width: 160px; }
+  .hc-mc img, .hc-mc video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-lbl { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff; font-size: 13px; font-weight: 600; }
+  @keyframes mL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes mR { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+</style>
+<section class="hc-av-sec">
+  <div class="hc-top">
+    <div><div style="color:#f59e0b;font-size:13px;font-weight:700;">★★★★★ 5,0 / 5,0 no Google</div><h2>Mais de 55 clientes satisfeitos em SP e ABC</h2></div>
+    <a class="hc-btn" href="quem-somos.html">Ver todas as avaliações →</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcF1"></div><div class="hc-row hc-r" id="hcF2"></div></div>
+</section>
+<section class="hc-redes-sec">
+  <div class="hc-top">
+    <h2>Nosso trabalho <span style="color:#d4af37;">no dia a dia.</span></h2>
+    <a class="hc-btn" href="https://instagram.com" target="_blank">@herbocleansp</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcR1"></div><div class="hc-row hc-r" id="hcR2"></div></div>
+</section>
+<script>
+  const a1 = [
+    ["Pedro Grobério","midia/00-pedro-grob-rio.jpg","Serviço excelente do começo ao fim, estofados ficaram novos e cheirosos!"],
+    ["Patrick Garcia","midia/01-patrick-garcia.jpg","Qualidade excelente, sofá limpo e perfumado por mais de uma semana."],
+    ["Gabs","midia/02-gabs.jpg","Recomendo demais! Produtos ótimos e atendimento muito atencioso."],
+    ["Bruno Nogueira","midia/04-bruno-nogueira.jpg","Preço justo e conseguiram remover todas as manchas do sofá escuro."],
+    ["Jc Nalin","midia/05-jc-nalin.jpg","Limpeza e impermeabilização feitas com muita qualidade e pontualidade."],
+    ["Gisele de Paula","midia/06-gisele-de-paula-vaz.jpg","Sofá retrátil super limpo, sem manchas e com cheiro maravilhoso."]
+  ];
+  const a2 = [
+    ["Maria Rahman","midia/07-maria-rahman.jpg","Profissionais cuidadosos, pontuais e produtos seguros para pets."],
+    ["Rangel Holanda","midia/08-rangel-pacheco-holanda.jpg","Fiz limpeza e impermeabilização, líquido não absorve nada."],
+    ["Bianca Foganholi","midia/09-bianca-foganholi.jpg","Tiraram manchas antigas do estofado claro que pareciam permanentes."],
+    ["Roberto Freitas","midia/13-roberto-freitas.jpg","Equipe nota 10, pontuais e deixaram sofá e tapete renovados."],
+    ["Livia Costa","midia/16-livia-costa.jpg","Trabalho muito minucioso no colchão e na cabeceira."],
+    ["Elita Almeida","midia/18-elita-rosa-almeida.jpg","Tenho 3 gatos e removeram todo o odor e pelos. Muito satisfeita!"]
+  ];
+  const rAv = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-it"><div class="hc-hd"><img src="${x[1]}"><strong>${x[0]}</strong></div><div style="color:#f59e0b;margin-bottom:4px;">★★★★★</div><p style="margin:0">"${x[2]}"</p></div>`).join("");
+  rAv("hcF1", a1); rAv("hcF2", a2);
+  const m1 = [["w","midia/tapetes.jpg","","Limpeza de tapete"],["t","midia/reel-01.jpg","midia/reel-01.mp4","Limpeza de carpete"],["w","midia/equipe-extracao.jpg","","Injeção e extração"],["t","midia/reel-02.jpg","midia/reel-02.mp4","Cortinas e persianas"],["t","midia/reel-03.jpg","midia/reel-03.mp4","Higienização de sofá"]];
+  const m2 = [["t","midia/reel-04.jpg","midia/reel-04.mp4","Higienização de colchão"],["w","midia/equipe-protecao.jpg","","Proteção aplicada"],["t","midia/reel-05.jpg","midia/reel-05.mp4","Sofá de tecido claro"],["t","midia/reel-00.jpg","midia/reel-00.mp4","Impermeabilização"],["w","midia/equipe-corporativo.jpg","","Cadeiras corporativas"]];
+  const rMd = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-mc hc-${x[0]}">${x[2]?`<video src="${x[2]}" poster="${x[1]}" autoplay loop muted playsinline onerror="this.outerHTML='<img src=\\'${x[1]}\\'>'"></video>`:`<img src="${x[1]}">`}<div class="hc-lbl">${x[3]}</div></div>`).join("");
+  rMd("hcR1", m1); rMd("hcR2", m2);
+</script>
+<div style="flex:1;min-width:280px;">
     <h1>Selecione o que deseja higienizar ou impermeabilizar</h1>
     <p>Escolha os serviços, monte o carrinho e finalize o pagamento com sua conta Google para agendar o atendimento.</p>
-    <div class="hero-badges">
+    <style>
+  .hc-av-sec, .hc-redes-sec { max-width: 1280px; margin: 36px auto; padding: 26px 20px; background: #0f0f0f; border: 1px solid rgba(212,175,55,0.3); border-radius: 18px; overflow: hidden; }
+  .hc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding: 0 10px; }
+  .hc-top h2 { margin: 0; font-size: 23px; color: #f3f4f6; }
+  .hc-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.45); color: #d4af37; text-decoration: none; font-size: 13px; background: #161616; }
+  .hc-wrap { overflow: hidden; display: flex; flex-direction: column; gap: 14px; mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent); }
+  .hc-row { display: flex; gap: 14px; width: max-content; }
+  .hc-row:hover { animation-play-state: paused; }
+  .hc-l { animation: mL 50s linear infinite; }
+  .hc-r { animation: mR 50s linear infinite; }
+  .hc-it { width: 300px; background: #161616; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 15px; flex-shrink: 0; color: #e5e7eb; font-size: 13px; }
+  .hc-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .hc-hd img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid #d4af37; }
+  .hc-mc { position: relative; height: 230px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(212,175,55,0.3); flex-shrink: 0; }
+  .hc-w { width: 300px; } .hc-t { width: 160px; }
+  .hc-mc img, .hc-mc video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-lbl { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff; font-size: 13px; font-weight: 600; }
+  @keyframes mL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes mR { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+</style>
+<section class="hc-av-sec">
+  <div class="hc-top">
+    <div><div style="color:#f59e0b;font-size:13px;font-weight:700;">★★★★★ 5,0 / 5,0 no Google</div><h2>Mais de 55 clientes satisfeitos em SP e ABC</h2></div>
+    <a class="hc-btn" href="quem-somos.html">Ver todas as avaliações →</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcF1"></div><div class="hc-row hc-r" id="hcF2"></div></div>
+</section>
+<section class="hc-redes-sec">
+  <div class="hc-top">
+    <h2>Nosso trabalho <span style="color:#d4af37;">no dia a dia.</span></h2>
+    <a class="hc-btn" href="https://instagram.com" target="_blank">@herbocleansp</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcR1"></div><div class="hc-row hc-r" id="hcR2"></div></div>
+</section>
+<script>
+  const a1 = [
+    ["Pedro Grobério","midia/00-pedro-grob-rio.jpg","Serviço excelente do começo ao fim, estofados ficaram novos e cheirosos!"],
+    ["Patrick Garcia","midia/01-patrick-garcia.jpg","Qualidade excelente, sofá limpo e perfumado por mais de uma semana."],
+    ["Gabs","midia/02-gabs.jpg","Recomendo demais! Produtos ótimos e atendimento muito atencioso."],
+    ["Bruno Nogueira","midia/04-bruno-nogueira.jpg","Preço justo e conseguiram remover todas as manchas do sofá escuro."],
+    ["Jc Nalin","midia/05-jc-nalin.jpg","Limpeza e impermeabilização feitas com muita qualidade e pontualidade."],
+    ["Gisele de Paula","midia/06-gisele-de-paula-vaz.jpg","Sofá retrátil super limpo, sem manchas e com cheiro maravilhoso."]
+  ];
+  const a2 = [
+    ["Maria Rahman","midia/07-maria-rahman.jpg","Profissionais cuidadosos, pontuais e produtos seguros para pets."],
+    ["Rangel Holanda","midia/08-rangel-pacheco-holanda.jpg","Fiz limpeza e impermeabilização, líquido não absorve nada."],
+    ["Bianca Foganholi","midia/09-bianca-foganholi.jpg","Tiraram manchas antigas do estofado claro que pareciam permanentes."],
+    ["Roberto Freitas","midia/13-roberto-freitas.jpg","Equipe nota 10, pontuais e deixaram sofá e tapete renovados."],
+    ["Livia Costa","midia/16-livia-costa.jpg","Trabalho muito minucioso no colchão e na cabeceira."],
+    ["Elita Almeida","midia/18-elita-rosa-almeida.jpg","Tenho 3 gatos e removeram todo o odor e pelos. Muito satisfeita!"]
+  ];
+  const rAv = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-it"><div class="hc-hd"><img src="${x[1]}"><strong>${x[0]}</strong></div><div style="color:#f59e0b;margin-bottom:4px;">★★★★★</div><p style="margin:0">"${x[2]}"</p></div>`).join("");
+  rAv("hcF1", a1); rAv("hcF2", a2);
+  const m1 = [["w","midia/tapetes.jpg","","Limpeza de tapete"],["t","midia/reel-01.jpg","midia/reel-01.mp4","Limpeza de carpete"],["w","midia/equipe-extracao.jpg","","Injeção e extração"],["t","midia/reel-02.jpg","midia/reel-02.mp4","Cortinas e persianas"],["t","midia/reel-03.jpg","midia/reel-03.mp4","Higienização de sofá"]];
+  const m2 = [["t","midia/reel-04.jpg","midia/reel-04.mp4","Higienização de colchão"],["w","midia/equipe-protecao.jpg","","Proteção aplicada"],["t","midia/reel-05.jpg","midia/reel-05.mp4","Sofá de tecido claro"],["t","midia/reel-00.jpg","midia/reel-00.mp4","Impermeabilização"],["w","midia/equipe-corporativo.jpg","","Cadeiras corporativas"]];
+  const rMd = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-mc hc-${x[0]}">${x[2]?`<video src="${x[2]}" poster="${x[1]}" autoplay loop muted playsinline onerror="this.outerHTML='<img src=\\'${x[1]}\\'>'"></video>`:`<img src="${x[1]}">`}<div class="hc-lbl">${x[3]}</div></div>`).join("");
+  rMd("hcR1", m1); rMd("hcR2", m2);
+</script>
+<div class="hero-badges">
       <span>🛡️ Pagamento seguro: Pix, cartão ou boleto</span>
       <span>📅 Agendamento online após pagamento</span>
     </div>
@@ -130,18 +652,308 @@ footer { background: #09090b !important; border-top: 1px solid rgba(212, 175, 55
 </section>
 
 <main class="main-wrap">
-  <div class="cnpj-box" id="cnpj-box">
+  <style>
+  .hc-av-sec, .hc-redes-sec { max-width: 1280px; margin: 36px auto; padding: 26px 20px; background: #0f0f0f; border: 1px solid rgba(212,175,55,0.3); border-radius: 18px; overflow: hidden; }
+  .hc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding: 0 10px; }
+  .hc-top h2 { margin: 0; font-size: 23px; color: #f3f4f6; }
+  .hc-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.45); color: #d4af37; text-decoration: none; font-size: 13px; background: #161616; }
+  .hc-wrap { overflow: hidden; display: flex; flex-direction: column; gap: 14px; mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent); }
+  .hc-row { display: flex; gap: 14px; width: max-content; }
+  .hc-row:hover { animation-play-state: paused; }
+  .hc-l { animation: mL 50s linear infinite; }
+  .hc-r { animation: mR 50s linear infinite; }
+  .hc-it { width: 300px; background: #161616; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 15px; flex-shrink: 0; color: #e5e7eb; font-size: 13px; }
+  .hc-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .hc-hd img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid #d4af37; }
+  .hc-mc { position: relative; height: 230px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(212,175,55,0.3); flex-shrink: 0; }
+  .hc-w { width: 300px; } .hc-t { width: 160px; }
+  .hc-mc img, .hc-mc video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-lbl { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff; font-size: 13px; font-weight: 600; }
+  @keyframes mL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes mR { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+</style>
+<section class="hc-av-sec">
+  <div class="hc-top">
+    <div><div style="color:#f59e0b;font-size:13px;font-weight:700;">★★★★★ 5,0 / 5,0 no Google</div><h2>Mais de 55 clientes satisfeitos em SP e ABC</h2></div>
+    <a class="hc-btn" href="quem-somos.html">Ver todas as avaliações →</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcF1"></div><div class="hc-row hc-r" id="hcF2"></div></div>
+</section>
+<section class="hc-redes-sec">
+  <div class="hc-top">
+    <h2>Nosso trabalho <span style="color:#d4af37;">no dia a dia.</span></h2>
+    <a class="hc-btn" href="https://instagram.com" target="_blank">@herbocleansp</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcR1"></div><div class="hc-row hc-r" id="hcR2"></div></div>
+</section>
+<script>
+  const a1 = [
+    ["Pedro Grobério","midia/00-pedro-grob-rio.jpg","Serviço excelente do começo ao fim, estofados ficaram novos e cheirosos!"],
+    ["Patrick Garcia","midia/01-patrick-garcia.jpg","Qualidade excelente, sofá limpo e perfumado por mais de uma semana."],
+    ["Gabs","midia/02-gabs.jpg","Recomendo demais! Produtos ótimos e atendimento muito atencioso."],
+    ["Bruno Nogueira","midia/04-bruno-nogueira.jpg","Preço justo e conseguiram remover todas as manchas do sofá escuro."],
+    ["Jc Nalin","midia/05-jc-nalin.jpg","Limpeza e impermeabilização feitas com muita qualidade e pontualidade."],
+    ["Gisele de Paula","midia/06-gisele-de-paula-vaz.jpg","Sofá retrátil super limpo, sem manchas e com cheiro maravilhoso."]
+  ];
+  const a2 = [
+    ["Maria Rahman","midia/07-maria-rahman.jpg","Profissionais cuidadosos, pontuais e produtos seguros para pets."],
+    ["Rangel Holanda","midia/08-rangel-pacheco-holanda.jpg","Fiz limpeza e impermeabilização, líquido não absorve nada."],
+    ["Bianca Foganholi","midia/09-bianca-foganholi.jpg","Tiraram manchas antigas do estofado claro que pareciam permanentes."],
+    ["Roberto Freitas","midia/13-roberto-freitas.jpg","Equipe nota 10, pontuais e deixaram sofá e tapete renovados."],
+    ["Livia Costa","midia/16-livia-costa.jpg","Trabalho muito minucioso no colchão e na cabeceira."],
+    ["Elita Almeida","midia/18-elita-rosa-almeida.jpg","Tenho 3 gatos e removeram todo o odor e pelos. Muito satisfeita!"]
+  ];
+  const rAv = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-it"><div class="hc-hd"><img src="${x[1]}"><strong>${x[0]}</strong></div><div style="color:#f59e0b;margin-bottom:4px;">★★★★★</div><p style="margin:0">"${x[2]}"</p></div>`).join("");
+  rAv("hcF1", a1); rAv("hcF2", a2);
+  const m1 = [["w","midia/tapetes.jpg","","Limpeza de tapete"],["t","midia/reel-01.jpg","midia/reel-01.mp4","Limpeza de carpete"],["w","midia/equipe-extracao.jpg","","Injeção e extração"],["t","midia/reel-02.jpg","midia/reel-02.mp4","Cortinas e persianas"],["t","midia/reel-03.jpg","midia/reel-03.mp4","Higienização de sofá"]];
+  const m2 = [["t","midia/reel-04.jpg","midia/reel-04.mp4","Higienização de colchão"],["w","midia/equipe-protecao.jpg","","Proteção aplicada"],["t","midia/reel-05.jpg","midia/reel-05.mp4","Sofá de tecido claro"],["t","midia/reel-00.jpg","midia/reel-00.mp4","Impermeabilização"],["w","midia/equipe-corporativo.jpg","","Cadeiras corporativas"]];
+  const rMd = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-mc hc-${x[0]}">${x[2]?`<video src="${x[2]}" poster="${x[1]}" autoplay loop muted playsinline onerror="this.outerHTML='<img src=\\'${x[1]}\\'>'"></video>`:`<img src="${x[1]}">`}<div class="hc-lbl">${x[3]}</div></div>`).join("");
+  rMd("hcR1", m1); rMd("hcR2", m2);
+</script>
+<div class="cnpj-box" id="cnpj-box">
     <strong style="color:#147a43;">🏢 Atendimento Empresarial — Informe o CNPJ para liberar a contratação:</strong>
-    <div class="cnpj-row">
+    <style>
+  .hc-av-sec, .hc-redes-sec { max-width: 1280px; margin: 36px auto; padding: 26px 20px; background: #0f0f0f; border: 1px solid rgba(212,175,55,0.3); border-radius: 18px; overflow: hidden; }
+  .hc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding: 0 10px; }
+  .hc-top h2 { margin: 0; font-size: 23px; color: #f3f4f6; }
+  .hc-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.45); color: #d4af37; text-decoration: none; font-size: 13px; background: #161616; }
+  .hc-wrap { overflow: hidden; display: flex; flex-direction: column; gap: 14px; mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent); }
+  .hc-row { display: flex; gap: 14px; width: max-content; }
+  .hc-row:hover { animation-play-state: paused; }
+  .hc-l { animation: mL 50s linear infinite; }
+  .hc-r { animation: mR 50s linear infinite; }
+  .hc-it { width: 300px; background: #161616; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 15px; flex-shrink: 0; color: #e5e7eb; font-size: 13px; }
+  .hc-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .hc-hd img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid #d4af37; }
+  .hc-mc { position: relative; height: 230px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(212,175,55,0.3); flex-shrink: 0; }
+  .hc-w { width: 300px; } .hc-t { width: 160px; }
+  .hc-mc img, .hc-mc video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-lbl { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff; font-size: 13px; font-weight: 600; }
+  @keyframes mL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes mR { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+</style>
+<section class="hc-av-sec">
+  <div class="hc-top">
+    <div><div style="color:#f59e0b;font-size:13px;font-weight:700;">★★★★★ 5,0 / 5,0 no Google</div><h2>Mais de 55 clientes satisfeitos em SP e ABC</h2></div>
+    <a class="hc-btn" href="quem-somos.html">Ver todas as avaliações →</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcF1"></div><div class="hc-row hc-r" id="hcF2"></div></div>
+</section>
+<section class="hc-redes-sec">
+  <div class="hc-top">
+    <h2>Nosso trabalho <span style="color:#d4af37;">no dia a dia.</span></h2>
+    <a class="hc-btn" href="https://instagram.com" target="_blank">@herbocleansp</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcR1"></div><div class="hc-row hc-r" id="hcR2"></div></div>
+</section>
+<script>
+  const a1 = [
+    ["Pedro Grobério","midia/00-pedro-grob-rio.jpg","Serviço excelente do começo ao fim, estofados ficaram novos e cheirosos!"],
+    ["Patrick Garcia","midia/01-patrick-garcia.jpg","Qualidade excelente, sofá limpo e perfumado por mais de uma semana."],
+    ["Gabs","midia/02-gabs.jpg","Recomendo demais! Produtos ótimos e atendimento muito atencioso."],
+    ["Bruno Nogueira","midia/04-bruno-nogueira.jpg","Preço justo e conseguiram remover todas as manchas do sofá escuro."],
+    ["Jc Nalin","midia/05-jc-nalin.jpg","Limpeza e impermeabilização feitas com muita qualidade e pontualidade."],
+    ["Gisele de Paula","midia/06-gisele-de-paula-vaz.jpg","Sofá retrátil super limpo, sem manchas e com cheiro maravilhoso."]
+  ];
+  const a2 = [
+    ["Maria Rahman","midia/07-maria-rahman.jpg","Profissionais cuidadosos, pontuais e produtos seguros para pets."],
+    ["Rangel Holanda","midia/08-rangel-pacheco-holanda.jpg","Fiz limpeza e impermeabilização, líquido não absorve nada."],
+    ["Bianca Foganholi","midia/09-bianca-foganholi.jpg","Tiraram manchas antigas do estofado claro que pareciam permanentes."],
+    ["Roberto Freitas","midia/13-roberto-freitas.jpg","Equipe nota 10, pontuais e deixaram sofá e tapete renovados."],
+    ["Livia Costa","midia/16-livia-costa.jpg","Trabalho muito minucioso no colchão e na cabeceira."],
+    ["Elita Almeida","midia/18-elita-rosa-almeida.jpg","Tenho 3 gatos e removeram todo o odor e pelos. Muito satisfeita!"]
+  ];
+  const rAv = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-it"><div class="hc-hd"><img src="${x[1]}"><strong>${x[0]}</strong></div><div style="color:#f59e0b;margin-bottom:4px;">★★★★★</div><p style="margin:0">"${x[2]}"</p></div>`).join("");
+  rAv("hcF1", a1); rAv("hcF2", a2);
+  const m1 = [["w","midia/tapetes.jpg","","Limpeza de tapete"],["t","midia/reel-01.jpg","midia/reel-01.mp4","Limpeza de carpete"],["w","midia/equipe-extracao.jpg","","Injeção e extração"],["t","midia/reel-02.jpg","midia/reel-02.mp4","Cortinas e persianas"],["t","midia/reel-03.jpg","midia/reel-03.mp4","Higienização de sofá"]];
+  const m2 = [["t","midia/reel-04.jpg","midia/reel-04.mp4","Higienização de colchão"],["w","midia/equipe-protecao.jpg","","Proteção aplicada"],["t","midia/reel-05.jpg","midia/reel-05.mp4","Sofá de tecido claro"],["t","midia/reel-00.jpg","midia/reel-00.mp4","Impermeabilização"],["w","midia/equipe-corporativo.jpg","","Cadeiras corporativas"]];
+  const rMd = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-mc hc-${x[0]}">${x[2]?`<video src="${x[2]}" poster="${x[1]}" autoplay loop muted playsinline onerror="this.outerHTML='<img src=\\'${x[1]}\\'>'"></video>`:`<img src="${x[1]}">`}<div class="hc-lbl">${x[3]}</div></div>`).join("");
+  rMd("hcR1", m1); rMd("hcR2", m2);
+</script>
+<div class="cnpj-row">
       <input type="text" id="cnpj-inp" class="cnpj-inp" placeholder="00.000.000/0000-00" maxlength="18">
       <button class="btn-green" onclick="consultarCnpj()">Consultar CNPJ</button>
     </div>
-    <div id="cnpj-status" style="margin-top:8px;font-weight:700;font-size:.88rem;"></div>
+    <style>
+  .hc-av-sec, .hc-redes-sec { max-width: 1280px; margin: 36px auto; padding: 26px 20px; background: #0f0f0f; border: 1px solid rgba(212,175,55,0.3); border-radius: 18px; overflow: hidden; }
+  .hc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding: 0 10px; }
+  .hc-top h2 { margin: 0; font-size: 23px; color: #f3f4f6; }
+  .hc-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.45); color: #d4af37; text-decoration: none; font-size: 13px; background: #161616; }
+  .hc-wrap { overflow: hidden; display: flex; flex-direction: column; gap: 14px; mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent); }
+  .hc-row { display: flex; gap: 14px; width: max-content; }
+  .hc-row:hover { animation-play-state: paused; }
+  .hc-l { animation: mL 50s linear infinite; }
+  .hc-r { animation: mR 50s linear infinite; }
+  .hc-it { width: 300px; background: #161616; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 15px; flex-shrink: 0; color: #e5e7eb; font-size: 13px; }
+  .hc-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .hc-hd img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid #d4af37; }
+  .hc-mc { position: relative; height: 230px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(212,175,55,0.3); flex-shrink: 0; }
+  .hc-w { width: 300px; } .hc-t { width: 160px; }
+  .hc-mc img, .hc-mc video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-lbl { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff; font-size: 13px; font-weight: 600; }
+  @keyframes mL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes mR { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+</style>
+<section class="hc-av-sec">
+  <div class="hc-top">
+    <div><div style="color:#f59e0b;font-size:13px;font-weight:700;">★★★★★ 5,0 / 5,0 no Google</div><h2>Mais de 55 clientes satisfeitos em SP e ABC</h2></div>
+    <a class="hc-btn" href="quem-somos.html">Ver todas as avaliações →</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcF1"></div><div class="hc-row hc-r" id="hcF2"></div></div>
+</section>
+<section class="hc-redes-sec">
+  <div class="hc-top">
+    <h2>Nosso trabalho <span style="color:#d4af37;">no dia a dia.</span></h2>
+    <a class="hc-btn" href="https://instagram.com" target="_blank">@herbocleansp</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcR1"></div><div class="hc-row hc-r" id="hcR2"></div></div>
+</section>
+<script>
+  const a1 = [
+    ["Pedro Grobério","midia/00-pedro-grob-rio.jpg","Serviço excelente do começo ao fim, estofados ficaram novos e cheirosos!"],
+    ["Patrick Garcia","midia/01-patrick-garcia.jpg","Qualidade excelente, sofá limpo e perfumado por mais de uma semana."],
+    ["Gabs","midia/02-gabs.jpg","Recomendo demais! Produtos ótimos e atendimento muito atencioso."],
+    ["Bruno Nogueira","midia/04-bruno-nogueira.jpg","Preço justo e conseguiram remover todas as manchas do sofá escuro."],
+    ["Jc Nalin","midia/05-jc-nalin.jpg","Limpeza e impermeabilização feitas com muita qualidade e pontualidade."],
+    ["Gisele de Paula","midia/06-gisele-de-paula-vaz.jpg","Sofá retrátil super limpo, sem manchas e com cheiro maravilhoso."]
+  ];
+  const a2 = [
+    ["Maria Rahman","midia/07-maria-rahman.jpg","Profissionais cuidadosos, pontuais e produtos seguros para pets."],
+    ["Rangel Holanda","midia/08-rangel-pacheco-holanda.jpg","Fiz limpeza e impermeabilização, líquido não absorve nada."],
+    ["Bianca Foganholi","midia/09-bianca-foganholi.jpg","Tiraram manchas antigas do estofado claro que pareciam permanentes."],
+    ["Roberto Freitas","midia/13-roberto-freitas.jpg","Equipe nota 10, pontuais e deixaram sofá e tapete renovados."],
+    ["Livia Costa","midia/16-livia-costa.jpg","Trabalho muito minucioso no colchão e na cabeceira."],
+    ["Elita Almeida","midia/18-elita-rosa-almeida.jpg","Tenho 3 gatos e removeram todo o odor e pelos. Muito satisfeita!"]
+  ];
+  const rAv = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-it"><div class="hc-hd"><img src="${x[1]}"><strong>${x[0]}</strong></div><div style="color:#f59e0b;margin-bottom:4px;">★★★★★</div><p style="margin:0">"${x[2]}"</p></div>`).join("");
+  rAv("hcF1", a1); rAv("hcF2", a2);
+  const m1 = [["w","midia/tapetes.jpg","","Limpeza de tapete"],["t","midia/reel-01.jpg","midia/reel-01.mp4","Limpeza de carpete"],["w","midia/equipe-extracao.jpg","","Injeção e extração"],["t","midia/reel-02.jpg","midia/reel-02.mp4","Cortinas e persianas"],["t","midia/reel-03.jpg","midia/reel-03.mp4","Higienização de sofá"]];
+  const m2 = [["t","midia/reel-04.jpg","midia/reel-04.mp4","Higienização de colchão"],["w","midia/equipe-protecao.jpg","","Proteção aplicada"],["t","midia/reel-05.jpg","midia/reel-05.mp4","Sofá de tecido claro"],["t","midia/reel-00.jpg","midia/reel-00.mp4","Impermeabilização"],["w","midia/equipe-corporativo.jpg","","Cadeiras corporativas"]];
+  const rMd = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-mc hc-${x[0]}">${x[2]?`<video src="${x[2]}" poster="${x[1]}" autoplay loop muted playsinline onerror="this.outerHTML='<img src=\\'${x[1]}\\'>'"></video>`:`<img src="${x[1]}">`}<div class="hc-lbl">${x[3]}</div></div>`).join("");
+  rMd("hcR1", m1); rMd("hcR2", m2);
+</script>
+<div id="cnpj-status" style="margin-top:8px;font-weight:700;font-size:.88rem;"></div>
   </div>
 
-  <div class="cat-header">
+  <style>
+  .hc-av-sec, .hc-redes-sec { max-width: 1280px; margin: 36px auto; padding: 26px 20px; background: #0f0f0f; border: 1px solid rgba(212,175,55,0.3); border-radius: 18px; overflow: hidden; }
+  .hc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding: 0 10px; }
+  .hc-top h2 { margin: 0; font-size: 23px; color: #f3f4f6; }
+  .hc-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.45); color: #d4af37; text-decoration: none; font-size: 13px; background: #161616; }
+  .hc-wrap { overflow: hidden; display: flex; flex-direction: column; gap: 14px; mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent); }
+  .hc-row { display: flex; gap: 14px; width: max-content; }
+  .hc-row:hover { animation-play-state: paused; }
+  .hc-l { animation: mL 50s linear infinite; }
+  .hc-r { animation: mR 50s linear infinite; }
+  .hc-it { width: 300px; background: #161616; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 15px; flex-shrink: 0; color: #e5e7eb; font-size: 13px; }
+  .hc-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .hc-hd img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid #d4af37; }
+  .hc-mc { position: relative; height: 230px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(212,175,55,0.3); flex-shrink: 0; }
+  .hc-w { width: 300px; } .hc-t { width: 160px; }
+  .hc-mc img, .hc-mc video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-lbl { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff; font-size: 13px; font-weight: 600; }
+  @keyframes mL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes mR { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+</style>
+<section class="hc-av-sec">
+  <div class="hc-top">
+    <div><div style="color:#f59e0b;font-size:13px;font-weight:700;">★★★★★ 5,0 / 5,0 no Google</div><h2>Mais de 55 clientes satisfeitos em SP e ABC</h2></div>
+    <a class="hc-btn" href="quem-somos.html">Ver todas as avaliações →</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcF1"></div><div class="hc-row hc-r" id="hcF2"></div></div>
+</section>
+<section class="hc-redes-sec">
+  <div class="hc-top">
+    <h2>Nosso trabalho <span style="color:#d4af37;">no dia a dia.</span></h2>
+    <a class="hc-btn" href="https://instagram.com" target="_blank">@herbocleansp</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcR1"></div><div class="hc-row hc-r" id="hcR2"></div></div>
+</section>
+<script>
+  const a1 = [
+    ["Pedro Grobério","midia/00-pedro-grob-rio.jpg","Serviço excelente do começo ao fim, estofados ficaram novos e cheirosos!"],
+    ["Patrick Garcia","midia/01-patrick-garcia.jpg","Qualidade excelente, sofá limpo e perfumado por mais de uma semana."],
+    ["Gabs","midia/02-gabs.jpg","Recomendo demais! Produtos ótimos e atendimento muito atencioso."],
+    ["Bruno Nogueira","midia/04-bruno-nogueira.jpg","Preço justo e conseguiram remover todas as manchas do sofá escuro."],
+    ["Jc Nalin","midia/05-jc-nalin.jpg","Limpeza e impermeabilização feitas com muita qualidade e pontualidade."],
+    ["Gisele de Paula","midia/06-gisele-de-paula-vaz.jpg","Sofá retrátil super limpo, sem manchas e com cheiro maravilhoso."]
+  ];
+  const a2 = [
+    ["Maria Rahman","midia/07-maria-rahman.jpg","Profissionais cuidadosos, pontuais e produtos seguros para pets."],
+    ["Rangel Holanda","midia/08-rangel-pacheco-holanda.jpg","Fiz limpeza e impermeabilização, líquido não absorve nada."],
+    ["Bianca Foganholi","midia/09-bianca-foganholi.jpg","Tiraram manchas antigas do estofado claro que pareciam permanentes."],
+    ["Roberto Freitas","midia/13-roberto-freitas.jpg","Equipe nota 10, pontuais e deixaram sofá e tapete renovados."],
+    ["Livia Costa","midia/16-livia-costa.jpg","Trabalho muito minucioso no colchão e na cabeceira."],
+    ["Elita Almeida","midia/18-elita-rosa-almeida.jpg","Tenho 3 gatos e removeram todo o odor e pelos. Muito satisfeita!"]
+  ];
+  const rAv = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-it"><div class="hc-hd"><img src="${x[1]}"><strong>${x[0]}</strong></div><div style="color:#f59e0b;margin-bottom:4px;">★★★★★</div><p style="margin:0">"${x[2]}"</p></div>`).join("");
+  rAv("hcF1", a1); rAv("hcF2", a2);
+  const m1 = [["w","midia/tapetes.jpg","","Limpeza de tapete"],["t","midia/reel-01.jpg","midia/reel-01.mp4","Limpeza de carpete"],["w","midia/equipe-extracao.jpg","","Injeção e extração"],["t","midia/reel-02.jpg","midia/reel-02.mp4","Cortinas e persianas"],["t","midia/reel-03.jpg","midia/reel-03.mp4","Higienização de sofá"]];
+  const m2 = [["t","midia/reel-04.jpg","midia/reel-04.mp4","Higienização de colchão"],["w","midia/equipe-protecao.jpg","","Proteção aplicada"],["t","midia/reel-05.jpg","midia/reel-05.mp4","Sofá de tecido claro"],["t","midia/reel-00.jpg","midia/reel-00.mp4","Impermeabilização"],["w","midia/equipe-corporativo.jpg","","Cadeiras corporativas"]];
+  const rMd = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-mc hc-${x[0]}">${x[2]?`<video src="${x[2]}" poster="${x[1]}" autoplay loop muted playsinline onerror="this.outerHTML='<img src=\\'${x[1]}\\'>'"></video>`:`<img src="${x[1]}">`}<div class="hc-lbl">${x[3]}</div></div>`).join("");
+  rMd("hcR1", m1); rMd("hcR2", m2);
+</script>
+<div class="cat-header">
     <h2>Catálogo de serviços</h2>
-    <div>
+    <style>
+  .hc-av-sec, .hc-redes-sec { max-width: 1280px; margin: 36px auto; padding: 26px 20px; background: #0f0f0f; border: 1px solid rgba(212,175,55,0.3); border-radius: 18px; overflow: hidden; }
+  .hc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding: 0 10px; }
+  .hc-top h2 { margin: 0; font-size: 23px; color: #f3f4f6; }
+  .hc-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.45); color: #d4af37; text-decoration: none; font-size: 13px; background: #161616; }
+  .hc-wrap { overflow: hidden; display: flex; flex-direction: column; gap: 14px; mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent); }
+  .hc-row { display: flex; gap: 14px; width: max-content; }
+  .hc-row:hover { animation-play-state: paused; }
+  .hc-l { animation: mL 50s linear infinite; }
+  .hc-r { animation: mR 50s linear infinite; }
+  .hc-it { width: 300px; background: #161616; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 15px; flex-shrink: 0; color: #e5e7eb; font-size: 13px; }
+  .hc-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .hc-hd img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid #d4af37; }
+  .hc-mc { position: relative; height: 230px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(212,175,55,0.3); flex-shrink: 0; }
+  .hc-w { width: 300px; } .hc-t { width: 160px; }
+  .hc-mc img, .hc-mc video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-lbl { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff; font-size: 13px; font-weight: 600; }
+  @keyframes mL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes mR { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+</style>
+<section class="hc-av-sec">
+  <div class="hc-top">
+    <div><div style="color:#f59e0b;font-size:13px;font-weight:700;">★★★★★ 5,0 / 5,0 no Google</div><h2>Mais de 55 clientes satisfeitos em SP e ABC</h2></div>
+    <a class="hc-btn" href="quem-somos.html">Ver todas as avaliações →</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcF1"></div><div class="hc-row hc-r" id="hcF2"></div></div>
+</section>
+<section class="hc-redes-sec">
+  <div class="hc-top">
+    <h2>Nosso trabalho <span style="color:#d4af37;">no dia a dia.</span></h2>
+    <a class="hc-btn" href="https://instagram.com" target="_blank">@herbocleansp</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcR1"></div><div class="hc-row hc-r" id="hcR2"></div></div>
+</section>
+<script>
+  const a1 = [
+    ["Pedro Grobério","midia/00-pedro-grob-rio.jpg","Serviço excelente do começo ao fim, estofados ficaram novos e cheirosos!"],
+    ["Patrick Garcia","midia/01-patrick-garcia.jpg","Qualidade excelente, sofá limpo e perfumado por mais de uma semana."],
+    ["Gabs","midia/02-gabs.jpg","Recomendo demais! Produtos ótimos e atendimento muito atencioso."],
+    ["Bruno Nogueira","midia/04-bruno-nogueira.jpg","Preço justo e conseguiram remover todas as manchas do sofá escuro."],
+    ["Jc Nalin","midia/05-jc-nalin.jpg","Limpeza e impermeabilização feitas com muita qualidade e pontualidade."],
+    ["Gisele de Paula","midia/06-gisele-de-paula-vaz.jpg","Sofá retrátil super limpo, sem manchas e com cheiro maravilhoso."]
+  ];
+  const a2 = [
+    ["Maria Rahman","midia/07-maria-rahman.jpg","Profissionais cuidadosos, pontuais e produtos seguros para pets."],
+    ["Rangel Holanda","midia/08-rangel-pacheco-holanda.jpg","Fiz limpeza e impermeabilização, líquido não absorve nada."],
+    ["Bianca Foganholi","midia/09-bianca-foganholi.jpg","Tiraram manchas antigas do estofado claro que pareciam permanentes."],
+    ["Roberto Freitas","midia/13-roberto-freitas.jpg","Equipe nota 10, pontuais e deixaram sofá e tapete renovados."],
+    ["Livia Costa","midia/16-livia-costa.jpg","Trabalho muito minucioso no colchão e na cabeceira."],
+    ["Elita Almeida","midia/18-elita-rosa-almeida.jpg","Tenho 3 gatos e removeram todo o odor e pelos. Muito satisfeita!"]
+  ];
+  const rAv = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-it"><div class="hc-hd"><img src="${x[1]}"><strong>${x[0]}</strong></div><div style="color:#f59e0b;margin-bottom:4px;">★★★★★</div><p style="margin:0">"${x[2]}"</p></div>`).join("");
+  rAv("hcF1", a1); rAv("hcF2", a2);
+  const m1 = [["w","midia/tapetes.jpg","","Limpeza de tapete"],["t","midia/reel-01.jpg","midia/reel-01.mp4","Limpeza de carpete"],["w","midia/equipe-extracao.jpg","","Injeção e extração"],["t","midia/reel-02.jpg","midia/reel-02.mp4","Cortinas e persianas"],["t","midia/reel-03.jpg","midia/reel-03.mp4","Higienização de sofá"]];
+  const m2 = [["t","midia/reel-04.jpg","midia/reel-04.mp4","Higienização de colchão"],["w","midia/equipe-protecao.jpg","","Proteção aplicada"],["t","midia/reel-05.jpg","midia/reel-05.mp4","Sofá de tecido claro"],["t","midia/reel-00.jpg","midia/reel-00.mp4","Impermeabilização"],["w","midia/equipe-corporativo.jpg","","Cadeiras corporativas"]];
+  const rMd = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-mc hc-${x[0]}">${x[2]?`<video src="${x[2]}" poster="${x[1]}" autoplay loop muted playsinline onerror="this.outerHTML='<img src=\\'${x[1]}\\'>'"></video>`:`<img src="${x[1]}">`}<div class="hc-lbl">${x[3]}</div></div>`).join("");
+  rMd("hcR1", m1); rMd("hcR2", m2);
+</script>
+<div>
       <select class="reg-select" id="sel-regiao" onchange="mudarRegiao(this.value)">
         <option value="abcd">📍 ABC Paulista (SBC, Santo André, SCS, Diadema)</option>
         <option value="capital">📍 São Paulo - Capital</option>
@@ -150,22 +962,544 @@ footer { background: #09090b !important; border-top: 1px solid rgba(212, 175, 55
     </div>
   </div>
 
-  <div class="cats-row" id="cats-row"></div>
-  <div class="grid" id="services-grid"></div>
+  <style>
+  .hc-av-sec, .hc-redes-sec { max-width: 1280px; margin: 36px auto; padding: 26px 20px; background: #0f0f0f; border: 1px solid rgba(212,175,55,0.3); border-radius: 18px; overflow: hidden; }
+  .hc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding: 0 10px; }
+  .hc-top h2 { margin: 0; font-size: 23px; color: #f3f4f6; }
+  .hc-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.45); color: #d4af37; text-decoration: none; font-size: 13px; background: #161616; }
+  .hc-wrap { overflow: hidden; display: flex; flex-direction: column; gap: 14px; mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent); }
+  .hc-row { display: flex; gap: 14px; width: max-content; }
+  .hc-row:hover { animation-play-state: paused; }
+  .hc-l { animation: mL 50s linear infinite; }
+  .hc-r { animation: mR 50s linear infinite; }
+  .hc-it { width: 300px; background: #161616; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 15px; flex-shrink: 0; color: #e5e7eb; font-size: 13px; }
+  .hc-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .hc-hd img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid #d4af37; }
+  .hc-mc { position: relative; height: 230px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(212,175,55,0.3); flex-shrink: 0; }
+  .hc-w { width: 300px; } .hc-t { width: 160px; }
+  .hc-mc img, .hc-mc video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-lbl { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff; font-size: 13px; font-weight: 600; }
+  @keyframes mL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes mR { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+</style>
+<section class="hc-av-sec">
+  <div class="hc-top">
+    <div><div style="color:#f59e0b;font-size:13px;font-weight:700;">★★★★★ 5,0 / 5,0 no Google</div><h2>Mais de 55 clientes satisfeitos em SP e ABC</h2></div>
+    <a class="hc-btn" href="quem-somos.html">Ver todas as avaliações →</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcF1"></div><div class="hc-row hc-r" id="hcF2"></div></div>
+</section>
+<section class="hc-redes-sec">
+  <div class="hc-top">
+    <h2>Nosso trabalho <span style="color:#d4af37;">no dia a dia.</span></h2>
+    <a class="hc-btn" href="https://instagram.com" target="_blank">@herbocleansp</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcR1"></div><div class="hc-row hc-r" id="hcR2"></div></div>
+</section>
+<script>
+  const a1 = [
+    ["Pedro Grobério","midia/00-pedro-grob-rio.jpg","Serviço excelente do começo ao fim, estofados ficaram novos e cheirosos!"],
+    ["Patrick Garcia","midia/01-patrick-garcia.jpg","Qualidade excelente, sofá limpo e perfumado por mais de uma semana."],
+    ["Gabs","midia/02-gabs.jpg","Recomendo demais! Produtos ótimos e atendimento muito atencioso."],
+    ["Bruno Nogueira","midia/04-bruno-nogueira.jpg","Preço justo e conseguiram remover todas as manchas do sofá escuro."],
+    ["Jc Nalin","midia/05-jc-nalin.jpg","Limpeza e impermeabilização feitas com muita qualidade e pontualidade."],
+    ["Gisele de Paula","midia/06-gisele-de-paula-vaz.jpg","Sofá retrátil super limpo, sem manchas e com cheiro maravilhoso."]
+  ];
+  const a2 = [
+    ["Maria Rahman","midia/07-maria-rahman.jpg","Profissionais cuidadosos, pontuais e produtos seguros para pets."],
+    ["Rangel Holanda","midia/08-rangel-pacheco-holanda.jpg","Fiz limpeza e impermeabilização, líquido não absorve nada."],
+    ["Bianca Foganholi","midia/09-bianca-foganholi.jpg","Tiraram manchas antigas do estofado claro que pareciam permanentes."],
+    ["Roberto Freitas","midia/13-roberto-freitas.jpg","Equipe nota 10, pontuais e deixaram sofá e tapete renovados."],
+    ["Livia Costa","midia/16-livia-costa.jpg","Trabalho muito minucioso no colchão e na cabeceira."],
+    ["Elita Almeida","midia/18-elita-rosa-almeida.jpg","Tenho 3 gatos e removeram todo o odor e pelos. Muito satisfeita!"]
+  ];
+  const rAv = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-it"><div class="hc-hd"><img src="${x[1]}"><strong>${x[0]}</strong></div><div style="color:#f59e0b;margin-bottom:4px;">★★★★★</div><p style="margin:0">"${x[2]}"</p></div>`).join("");
+  rAv("hcF1", a1); rAv("hcF2", a2);
+  const m1 = [["w","midia/tapetes.jpg","","Limpeza de tapete"],["t","midia/reel-01.jpg","midia/reel-01.mp4","Limpeza de carpete"],["w","midia/equipe-extracao.jpg","","Injeção e extração"],["t","midia/reel-02.jpg","midia/reel-02.mp4","Cortinas e persianas"],["t","midia/reel-03.jpg","midia/reel-03.mp4","Higienização de sofá"]];
+  const m2 = [["t","midia/reel-04.jpg","midia/reel-04.mp4","Higienização de colchão"],["w","midia/equipe-protecao.jpg","","Proteção aplicada"],["t","midia/reel-05.jpg","midia/reel-05.mp4","Sofá de tecido claro"],["t","midia/reel-00.jpg","midia/reel-00.mp4","Impermeabilização"],["w","midia/equipe-corporativo.jpg","","Cadeiras corporativas"]];
+  const rMd = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-mc hc-${x[0]}">${x[2]?`<video src="${x[2]}" poster="${x[1]}" autoplay loop muted playsinline onerror="this.outerHTML='<img src=\\'${x[1]}\\'>'"></video>`:`<img src="${x[1]}">`}<div class="hc-lbl">${x[3]}</div></div>`).join("");
+  rMd("hcR1", m1); rMd("hcR2", m2);
+</script>
+<div class="cats-row" id="cats-row"></div>
+  <style>
+  .hc-av-sec, .hc-redes-sec { max-width: 1280px; margin: 36px auto; padding: 26px 20px; background: #0f0f0f; border: 1px solid rgba(212,175,55,0.3); border-radius: 18px; overflow: hidden; }
+  .hc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding: 0 10px; }
+  .hc-top h2 { margin: 0; font-size: 23px; color: #f3f4f6; }
+  .hc-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.45); color: #d4af37; text-decoration: none; font-size: 13px; background: #161616; }
+  .hc-wrap { overflow: hidden; display: flex; flex-direction: column; gap: 14px; mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent); }
+  .hc-row { display: flex; gap: 14px; width: max-content; }
+  .hc-row:hover { animation-play-state: paused; }
+  .hc-l { animation: mL 50s linear infinite; }
+  .hc-r { animation: mR 50s linear infinite; }
+  .hc-it { width: 300px; background: #161616; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 15px; flex-shrink: 0; color: #e5e7eb; font-size: 13px; }
+  .hc-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .hc-hd img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid #d4af37; }
+  .hc-mc { position: relative; height: 230px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(212,175,55,0.3); flex-shrink: 0; }
+  .hc-w { width: 300px; } .hc-t { width: 160px; }
+  .hc-mc img, .hc-mc video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-lbl { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff; font-size: 13px; font-weight: 600; }
+  @keyframes mL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes mR { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+</style>
+<section class="hc-av-sec">
+  <div class="hc-top">
+    <div><div style="color:#f59e0b;font-size:13px;font-weight:700;">★★★★★ 5,0 / 5,0 no Google</div><h2>Mais de 55 clientes satisfeitos em SP e ABC</h2></div>
+    <a class="hc-btn" href="quem-somos.html">Ver todas as avaliações →</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcF1"></div><div class="hc-row hc-r" id="hcF2"></div></div>
+</section>
+<section class="hc-redes-sec">
+  <div class="hc-top">
+    <h2>Nosso trabalho <span style="color:#d4af37;">no dia a dia.</span></h2>
+    <a class="hc-btn" href="https://instagram.com" target="_blank">@herbocleansp</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcR1"></div><div class="hc-row hc-r" id="hcR2"></div></div>
+</section>
+<script>
+  const a1 = [
+    ["Pedro Grobério","midia/00-pedro-grob-rio.jpg","Serviço excelente do começo ao fim, estofados ficaram novos e cheirosos!"],
+    ["Patrick Garcia","midia/01-patrick-garcia.jpg","Qualidade excelente, sofá limpo e perfumado por mais de uma semana."],
+    ["Gabs","midia/02-gabs.jpg","Recomendo demais! Produtos ótimos e atendimento muito atencioso."],
+    ["Bruno Nogueira","midia/04-bruno-nogueira.jpg","Preço justo e conseguiram remover todas as manchas do sofá escuro."],
+    ["Jc Nalin","midia/05-jc-nalin.jpg","Limpeza e impermeabilização feitas com muita qualidade e pontualidade."],
+    ["Gisele de Paula","midia/06-gisele-de-paula-vaz.jpg","Sofá retrátil super limpo, sem manchas e com cheiro maravilhoso."]
+  ];
+  const a2 = [
+    ["Maria Rahman","midia/07-maria-rahman.jpg","Profissionais cuidadosos, pontuais e produtos seguros para pets."],
+    ["Rangel Holanda","midia/08-rangel-pacheco-holanda.jpg","Fiz limpeza e impermeabilização, líquido não absorve nada."],
+    ["Bianca Foganholi","midia/09-bianca-foganholi.jpg","Tiraram manchas antigas do estofado claro que pareciam permanentes."],
+    ["Roberto Freitas","midia/13-roberto-freitas.jpg","Equipe nota 10, pontuais e deixaram sofá e tapete renovados."],
+    ["Livia Costa","midia/16-livia-costa.jpg","Trabalho muito minucioso no colchão e na cabeceira."],
+    ["Elita Almeida","midia/18-elita-rosa-almeida.jpg","Tenho 3 gatos e removeram todo o odor e pelos. Muito satisfeita!"]
+  ];
+  const rAv = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-it"><div class="hc-hd"><img src="${x[1]}"><strong>${x[0]}</strong></div><div style="color:#f59e0b;margin-bottom:4px;">★★★★★</div><p style="margin:0">"${x[2]}"</p></div>`).join("");
+  rAv("hcF1", a1); rAv("hcF2", a2);
+  const m1 = [["w","midia/tapetes.jpg","","Limpeza de tapete"],["t","midia/reel-01.jpg","midia/reel-01.mp4","Limpeza de carpete"],["w","midia/equipe-extracao.jpg","","Injeção e extração"],["t","midia/reel-02.jpg","midia/reel-02.mp4","Cortinas e persianas"],["t","midia/reel-03.jpg","midia/reel-03.mp4","Higienização de sofá"]];
+  const m2 = [["t","midia/reel-04.jpg","midia/reel-04.mp4","Higienização de colchão"],["w","midia/equipe-protecao.jpg","","Proteção aplicada"],["t","midia/reel-05.jpg","midia/reel-05.mp4","Sofá de tecido claro"],["t","midia/reel-00.jpg","midia/reel-00.mp4","Impermeabilização"],["w","midia/equipe-corporativo.jpg","","Cadeiras corporativas"]];
+  const rMd = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-mc hc-${x[0]}">${x[2]?`<video src="${x[2]}" poster="${x[1]}" autoplay loop muted playsinline onerror="this.outerHTML='<img src=\\'${x[1]}\\'>'"></video>`:`<img src="${x[1]}">`}<div class="hc-lbl">${x[3]}</div></div>`).join("");
+  rMd("hcR1", m1); rMd("hcR2", m2);
+</script>
+<div class="grid" id="services-grid"></div>
 </main>
 
+<style>
+  .hc-av-sec, .hc-redes-sec { max-width: 1280px; margin: 36px auto; padding: 26px 20px; background: #0f0f0f; border: 1px solid rgba(212,175,55,0.3); border-radius: 18px; overflow: hidden; }
+  .hc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding: 0 10px; }
+  .hc-top h2 { margin: 0; font-size: 23px; color: #f3f4f6; }
+  .hc-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.45); color: #d4af37; text-decoration: none; font-size: 13px; background: #161616; }
+  .hc-wrap { overflow: hidden; display: flex; flex-direction: column; gap: 14px; mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent); }
+  .hc-row { display: flex; gap: 14px; width: max-content; }
+  .hc-row:hover { animation-play-state: paused; }
+  .hc-l { animation: mL 50s linear infinite; }
+  .hc-r { animation: mR 50s linear infinite; }
+  .hc-it { width: 300px; background: #161616; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 15px; flex-shrink: 0; color: #e5e7eb; font-size: 13px; }
+  .hc-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .hc-hd img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid #d4af37; }
+  .hc-mc { position: relative; height: 230px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(212,175,55,0.3); flex-shrink: 0; }
+  .hc-w { width: 300px; } .hc-t { width: 160px; }
+  .hc-mc img, .hc-mc video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-lbl { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff; font-size: 13px; font-weight: 600; }
+  @keyframes mL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes mR { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+</style>
+<section class="hc-av-sec">
+  <div class="hc-top">
+    <div><div style="color:#f59e0b;font-size:13px;font-weight:700;">★★★★★ 5,0 / 5,0 no Google</div><h2>Mais de 55 clientes satisfeitos em SP e ABC</h2></div>
+    <a class="hc-btn" href="quem-somos.html">Ver todas as avaliações →</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcF1"></div><div class="hc-row hc-r" id="hcF2"></div></div>
+</section>
+<section class="hc-redes-sec">
+  <div class="hc-top">
+    <h2>Nosso trabalho <span style="color:#d4af37;">no dia a dia.</span></h2>
+    <a class="hc-btn" href="https://instagram.com" target="_blank">@herbocleansp</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcR1"></div><div class="hc-row hc-r" id="hcR2"></div></div>
+</section>
+<script>
+  const a1 = [
+    ["Pedro Grobério","midia/00-pedro-grob-rio.jpg","Serviço excelente do começo ao fim, estofados ficaram novos e cheirosos!"],
+    ["Patrick Garcia","midia/01-patrick-garcia.jpg","Qualidade excelente, sofá limpo e perfumado por mais de uma semana."],
+    ["Gabs","midia/02-gabs.jpg","Recomendo demais! Produtos ótimos e atendimento muito atencioso."],
+    ["Bruno Nogueira","midia/04-bruno-nogueira.jpg","Preço justo e conseguiram remover todas as manchas do sofá escuro."],
+    ["Jc Nalin","midia/05-jc-nalin.jpg","Limpeza e impermeabilização feitas com muita qualidade e pontualidade."],
+    ["Gisele de Paula","midia/06-gisele-de-paula-vaz.jpg","Sofá retrátil super limpo, sem manchas e com cheiro maravilhoso."]
+  ];
+  const a2 = [
+    ["Maria Rahman","midia/07-maria-rahman.jpg","Profissionais cuidadosos, pontuais e produtos seguros para pets."],
+    ["Rangel Holanda","midia/08-rangel-pacheco-holanda.jpg","Fiz limpeza e impermeabilização, líquido não absorve nada."],
+    ["Bianca Foganholi","midia/09-bianca-foganholi.jpg","Tiraram manchas antigas do estofado claro que pareciam permanentes."],
+    ["Roberto Freitas","midia/13-roberto-freitas.jpg","Equipe nota 10, pontuais e deixaram sofá e tapete renovados."],
+    ["Livia Costa","midia/16-livia-costa.jpg","Trabalho muito minucioso no colchão e na cabeceira."],
+    ["Elita Almeida","midia/18-elita-rosa-almeida.jpg","Tenho 3 gatos e removeram todo o odor e pelos. Muito satisfeita!"]
+  ];
+  const rAv = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-it"><div class="hc-hd"><img src="${x[1]}"><strong>${x[0]}</strong></div><div style="color:#f59e0b;margin-bottom:4px;">★★★★★</div><p style="margin:0">"${x[2]}"</p></div>`).join("");
+  rAv("hcF1", a1); rAv("hcF2", a2);
+  const m1 = [["w","midia/tapetes.jpg","","Limpeza de tapete"],["t","midia/reel-01.jpg","midia/reel-01.mp4","Limpeza de carpete"],["w","midia/equipe-extracao.jpg","","Injeção e extração"],["t","midia/reel-02.jpg","midia/reel-02.mp4","Cortinas e persianas"],["t","midia/reel-03.jpg","midia/reel-03.mp4","Higienização de sofá"]];
+  const m2 = [["t","midia/reel-04.jpg","midia/reel-04.mp4","Higienização de colchão"],["w","midia/equipe-protecao.jpg","","Proteção aplicada"],["t","midia/reel-05.jpg","midia/reel-05.mp4","Sofá de tecido claro"],["t","midia/reel-00.jpg","midia/reel-00.mp4","Impermeabilização"],["w","midia/equipe-corporativo.jpg","","Cadeiras corporativas"]];
+  const rMd = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-mc hc-${x[0]}">${x[2]?`<video src="${x[2]}" poster="${x[1]}" autoplay loop muted playsinline onerror="this.outerHTML='<img src=\\'${x[1]}\\'>'"></video>`:`<img src="${x[1]}">`}<div class="hc-lbl">${x[3]}</div></div>`).join("");
+  rMd("hcR1", m1); rMd("hcR2", m2);
+</script>
 <div class="drawer-bg" id="drawer-bg" onclick="if(event.target===this)fecharCarrinho()">
-  <div class="drawer">
-    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5eee8;padding-bottom:12px;margin-bottom:14px;">
+  <style>
+  .hc-av-sec, .hc-redes-sec { max-width: 1280px; margin: 36px auto; padding: 26px 20px; background: #0f0f0f; border: 1px solid rgba(212,175,55,0.3); border-radius: 18px; overflow: hidden; }
+  .hc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding: 0 10px; }
+  .hc-top h2 { margin: 0; font-size: 23px; color: #f3f4f6; }
+  .hc-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.45); color: #d4af37; text-decoration: none; font-size: 13px; background: #161616; }
+  .hc-wrap { overflow: hidden; display: flex; flex-direction: column; gap: 14px; mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent); }
+  .hc-row { display: flex; gap: 14px; width: max-content; }
+  .hc-row:hover { animation-play-state: paused; }
+  .hc-l { animation: mL 50s linear infinite; }
+  .hc-r { animation: mR 50s linear infinite; }
+  .hc-it { width: 300px; background: #161616; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 15px; flex-shrink: 0; color: #e5e7eb; font-size: 13px; }
+  .hc-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .hc-hd img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid #d4af37; }
+  .hc-mc { position: relative; height: 230px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(212,175,55,0.3); flex-shrink: 0; }
+  .hc-w { width: 300px; } .hc-t { width: 160px; }
+  .hc-mc img, .hc-mc video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-lbl { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff; font-size: 13px; font-weight: 600; }
+  @keyframes mL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes mR { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+</style>
+<section class="hc-av-sec">
+  <div class="hc-top">
+    <div><div style="color:#f59e0b;font-size:13px;font-weight:700;">★★★★★ 5,0 / 5,0 no Google</div><h2>Mais de 55 clientes satisfeitos em SP e ABC</h2></div>
+    <a class="hc-btn" href="quem-somos.html">Ver todas as avaliações →</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcF1"></div><div class="hc-row hc-r" id="hcF2"></div></div>
+</section>
+<section class="hc-redes-sec">
+  <div class="hc-top">
+    <h2>Nosso trabalho <span style="color:#d4af37;">no dia a dia.</span></h2>
+    <a class="hc-btn" href="https://instagram.com" target="_blank">@herbocleansp</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcR1"></div><div class="hc-row hc-r" id="hcR2"></div></div>
+</section>
+<script>
+  const a1 = [
+    ["Pedro Grobério","midia/00-pedro-grob-rio.jpg","Serviço excelente do começo ao fim, estofados ficaram novos e cheirosos!"],
+    ["Patrick Garcia","midia/01-patrick-garcia.jpg","Qualidade excelente, sofá limpo e perfumado por mais de uma semana."],
+    ["Gabs","midia/02-gabs.jpg","Recomendo demais! Produtos ótimos e atendimento muito atencioso."],
+    ["Bruno Nogueira","midia/04-bruno-nogueira.jpg","Preço justo e conseguiram remover todas as manchas do sofá escuro."],
+    ["Jc Nalin","midia/05-jc-nalin.jpg","Limpeza e impermeabilização feitas com muita qualidade e pontualidade."],
+    ["Gisele de Paula","midia/06-gisele-de-paula-vaz.jpg","Sofá retrátil super limpo, sem manchas e com cheiro maravilhoso."]
+  ];
+  const a2 = [
+    ["Maria Rahman","midia/07-maria-rahman.jpg","Profissionais cuidadosos, pontuais e produtos seguros para pets."],
+    ["Rangel Holanda","midia/08-rangel-pacheco-holanda.jpg","Fiz limpeza e impermeabilização, líquido não absorve nada."],
+    ["Bianca Foganholi","midia/09-bianca-foganholi.jpg","Tiraram manchas antigas do estofado claro que pareciam permanentes."],
+    ["Roberto Freitas","midia/13-roberto-freitas.jpg","Equipe nota 10, pontuais e deixaram sofá e tapete renovados."],
+    ["Livia Costa","midia/16-livia-costa.jpg","Trabalho muito minucioso no colchão e na cabeceira."],
+    ["Elita Almeida","midia/18-elita-rosa-almeida.jpg","Tenho 3 gatos e removeram todo o odor e pelos. Muito satisfeita!"]
+  ];
+  const rAv = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-it"><div class="hc-hd"><img src="${x[1]}"><strong>${x[0]}</strong></div><div style="color:#f59e0b;margin-bottom:4px;">★★★★★</div><p style="margin:0">"${x[2]}"</p></div>`).join("");
+  rAv("hcF1", a1); rAv("hcF2", a2);
+  const m1 = [["w","midia/tapetes.jpg","","Limpeza de tapete"],["t","midia/reel-01.jpg","midia/reel-01.mp4","Limpeza de carpete"],["w","midia/equipe-extracao.jpg","","Injeção e extração"],["t","midia/reel-02.jpg","midia/reel-02.mp4","Cortinas e persianas"],["t","midia/reel-03.jpg","midia/reel-03.mp4","Higienização de sofá"]];
+  const m2 = [["t","midia/reel-04.jpg","midia/reel-04.mp4","Higienização de colchão"],["w","midia/equipe-protecao.jpg","","Proteção aplicada"],["t","midia/reel-05.jpg","midia/reel-05.mp4","Sofá de tecido claro"],["t","midia/reel-00.jpg","midia/reel-00.mp4","Impermeabilização"],["w","midia/equipe-corporativo.jpg","","Cadeiras corporativas"]];
+  const rMd = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-mc hc-${x[0]}">${x[2]?`<video src="${x[2]}" poster="${x[1]}" autoplay loop muted playsinline onerror="this.outerHTML='<img src=\\'${x[1]}\\'>'"></video>`:`<img src="${x[1]}">`}<div class="hc-lbl">${x[3]}</div></div>`).join("");
+  rMd("hcR1", m1); rMd("hcR2", m2);
+</script>
+<div class="drawer">
+    <style>
+  .hc-av-sec, .hc-redes-sec { max-width: 1280px; margin: 36px auto; padding: 26px 20px; background: #0f0f0f; border: 1px solid rgba(212,175,55,0.3); border-radius: 18px; overflow: hidden; }
+  .hc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding: 0 10px; }
+  .hc-top h2 { margin: 0; font-size: 23px; color: #f3f4f6; }
+  .hc-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.45); color: #d4af37; text-decoration: none; font-size: 13px; background: #161616; }
+  .hc-wrap { overflow: hidden; display: flex; flex-direction: column; gap: 14px; mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent); }
+  .hc-row { display: flex; gap: 14px; width: max-content; }
+  .hc-row:hover { animation-play-state: paused; }
+  .hc-l { animation: mL 50s linear infinite; }
+  .hc-r { animation: mR 50s linear infinite; }
+  .hc-it { width: 300px; background: #161616; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 15px; flex-shrink: 0; color: #e5e7eb; font-size: 13px; }
+  .hc-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .hc-hd img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid #d4af37; }
+  .hc-mc { position: relative; height: 230px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(212,175,55,0.3); flex-shrink: 0; }
+  .hc-w { width: 300px; } .hc-t { width: 160px; }
+  .hc-mc img, .hc-mc video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-lbl { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff; font-size: 13px; font-weight: 600; }
+  @keyframes mL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes mR { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+</style>
+<section class="hc-av-sec">
+  <div class="hc-top">
+    <div><div style="color:#f59e0b;font-size:13px;font-weight:700;">★★★★★ 5,0 / 5,0 no Google</div><h2>Mais de 55 clientes satisfeitos em SP e ABC</h2></div>
+    <a class="hc-btn" href="quem-somos.html">Ver todas as avaliações →</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcF1"></div><div class="hc-row hc-r" id="hcF2"></div></div>
+</section>
+<section class="hc-redes-sec">
+  <div class="hc-top">
+    <h2>Nosso trabalho <span style="color:#d4af37;">no dia a dia.</span></h2>
+    <a class="hc-btn" href="https://instagram.com" target="_blank">@herbocleansp</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcR1"></div><div class="hc-row hc-r" id="hcR2"></div></div>
+</section>
+<script>
+  const a1 = [
+    ["Pedro Grobério","midia/00-pedro-grob-rio.jpg","Serviço excelente do começo ao fim, estofados ficaram novos e cheirosos!"],
+    ["Patrick Garcia","midia/01-patrick-garcia.jpg","Qualidade excelente, sofá limpo e perfumado por mais de uma semana."],
+    ["Gabs","midia/02-gabs.jpg","Recomendo demais! Produtos ótimos e atendimento muito atencioso."],
+    ["Bruno Nogueira","midia/04-bruno-nogueira.jpg","Preço justo e conseguiram remover todas as manchas do sofá escuro."],
+    ["Jc Nalin","midia/05-jc-nalin.jpg","Limpeza e impermeabilização feitas com muita qualidade e pontualidade."],
+    ["Gisele de Paula","midia/06-gisele-de-paula-vaz.jpg","Sofá retrátil super limpo, sem manchas e com cheiro maravilhoso."]
+  ];
+  const a2 = [
+    ["Maria Rahman","midia/07-maria-rahman.jpg","Profissionais cuidadosos, pontuais e produtos seguros para pets."],
+    ["Rangel Holanda","midia/08-rangel-pacheco-holanda.jpg","Fiz limpeza e impermeabilização, líquido não absorve nada."],
+    ["Bianca Foganholi","midia/09-bianca-foganholi.jpg","Tiraram manchas antigas do estofado claro que pareciam permanentes."],
+    ["Roberto Freitas","midia/13-roberto-freitas.jpg","Equipe nota 10, pontuais e deixaram sofá e tapete renovados."],
+    ["Livia Costa","midia/16-livia-costa.jpg","Trabalho muito minucioso no colchão e na cabeceira."],
+    ["Elita Almeida","midia/18-elita-rosa-almeida.jpg","Tenho 3 gatos e removeram todo o odor e pelos. Muito satisfeita!"]
+  ];
+  const rAv = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-it"><div class="hc-hd"><img src="${x[1]}"><strong>${x[0]}</strong></div><div style="color:#f59e0b;margin-bottom:4px;">★★★★★</div><p style="margin:0">"${x[2]}"</p></div>`).join("");
+  rAv("hcF1", a1); rAv("hcF2", a2);
+  const m1 = [["w","midia/tapetes.jpg","","Limpeza de tapete"],["t","midia/reel-01.jpg","midia/reel-01.mp4","Limpeza de carpete"],["w","midia/equipe-extracao.jpg","","Injeção e extração"],["t","midia/reel-02.jpg","midia/reel-02.mp4","Cortinas e persianas"],["t","midia/reel-03.jpg","midia/reel-03.mp4","Higienização de sofá"]];
+  const m2 = [["t","midia/reel-04.jpg","midia/reel-04.mp4","Higienização de colchão"],["w","midia/equipe-protecao.jpg","","Proteção aplicada"],["t","midia/reel-05.jpg","midia/reel-05.mp4","Sofá de tecido claro"],["t","midia/reel-00.jpg","midia/reel-00.mp4","Impermeabilização"],["w","midia/equipe-corporativo.jpg","","Cadeiras corporativas"]];
+  const rMd = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-mc hc-${x[0]}">${x[2]?`<video src="${x[2]}" poster="${x[1]}" autoplay loop muted playsinline onerror="this.outerHTML='<img src=\\'${x[1]}\\'>'"></video>`:`<img src="${x[1]}">`}<div class="hc-lbl">${x[3]}</div></div>`).join("");
+  rMd("hcR1", m1); rMd("hcR2", m2);
+</script>
+<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5eee8;padding-bottom:12px;margin-bottom:14px;">
       <h3 style="margin:0;">Seu Carrinho</h3>
       <button onclick="fecharCarrinho()" style="background:none;border:none;font-size:1.3rem;cursor:pointer;">✕</button>
     </div>
-    <div id="cart-items" style="flex:1;display:flex;flex-direction:column;gap:10px;"></div>
-    <div style="border-top:1px solid #e5eee8;padding-top:14px;margin-top:14px;">
-      <div style="display:flex;justify-content:space-between;font-weight:800;font-size:1.15rem;margin-bottom:12px;">
+    <style>
+  .hc-av-sec, .hc-redes-sec { max-width: 1280px; margin: 36px auto; padding: 26px 20px; background: #0f0f0f; border: 1px solid rgba(212,175,55,0.3); border-radius: 18px; overflow: hidden; }
+  .hc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding: 0 10px; }
+  .hc-top h2 { margin: 0; font-size: 23px; color: #f3f4f6; }
+  .hc-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.45); color: #d4af37; text-decoration: none; font-size: 13px; background: #161616; }
+  .hc-wrap { overflow: hidden; display: flex; flex-direction: column; gap: 14px; mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent); }
+  .hc-row { display: flex; gap: 14px; width: max-content; }
+  .hc-row:hover { animation-play-state: paused; }
+  .hc-l { animation: mL 50s linear infinite; }
+  .hc-r { animation: mR 50s linear infinite; }
+  .hc-it { width: 300px; background: #161616; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 15px; flex-shrink: 0; color: #e5e7eb; font-size: 13px; }
+  .hc-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .hc-hd img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid #d4af37; }
+  .hc-mc { position: relative; height: 230px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(212,175,55,0.3); flex-shrink: 0; }
+  .hc-w { width: 300px; } .hc-t { width: 160px; }
+  .hc-mc img, .hc-mc video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-lbl { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff; font-size: 13px; font-weight: 600; }
+  @keyframes mL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes mR { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+</style>
+<section class="hc-av-sec">
+  <div class="hc-top">
+    <div><div style="color:#f59e0b;font-size:13px;font-weight:700;">★★★★★ 5,0 / 5,0 no Google</div><h2>Mais de 55 clientes satisfeitos em SP e ABC</h2></div>
+    <a class="hc-btn" href="quem-somos.html">Ver todas as avaliações →</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcF1"></div><div class="hc-row hc-r" id="hcF2"></div></div>
+</section>
+<section class="hc-redes-sec">
+  <div class="hc-top">
+    <h2>Nosso trabalho <span style="color:#d4af37;">no dia a dia.</span></h2>
+    <a class="hc-btn" href="https://instagram.com" target="_blank">@herbocleansp</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcR1"></div><div class="hc-row hc-r" id="hcR2"></div></div>
+</section>
+<script>
+  const a1 = [
+    ["Pedro Grobério","midia/00-pedro-grob-rio.jpg","Serviço excelente do começo ao fim, estofados ficaram novos e cheirosos!"],
+    ["Patrick Garcia","midia/01-patrick-garcia.jpg","Qualidade excelente, sofá limpo e perfumado por mais de uma semana."],
+    ["Gabs","midia/02-gabs.jpg","Recomendo demais! Produtos ótimos e atendimento muito atencioso."],
+    ["Bruno Nogueira","midia/04-bruno-nogueira.jpg","Preço justo e conseguiram remover todas as manchas do sofá escuro."],
+    ["Jc Nalin","midia/05-jc-nalin.jpg","Limpeza e impermeabilização feitas com muita qualidade e pontualidade."],
+    ["Gisele de Paula","midia/06-gisele-de-paula-vaz.jpg","Sofá retrátil super limpo, sem manchas e com cheiro maravilhoso."]
+  ];
+  const a2 = [
+    ["Maria Rahman","midia/07-maria-rahman.jpg","Profissionais cuidadosos, pontuais e produtos seguros para pets."],
+    ["Rangel Holanda","midia/08-rangel-pacheco-holanda.jpg","Fiz limpeza e impermeabilização, líquido não absorve nada."],
+    ["Bianca Foganholi","midia/09-bianca-foganholi.jpg","Tiraram manchas antigas do estofado claro que pareciam permanentes."],
+    ["Roberto Freitas","midia/13-roberto-freitas.jpg","Equipe nota 10, pontuais e deixaram sofá e tapete renovados."],
+    ["Livia Costa","midia/16-livia-costa.jpg","Trabalho muito minucioso no colchão e na cabeceira."],
+    ["Elita Almeida","midia/18-elita-rosa-almeida.jpg","Tenho 3 gatos e removeram todo o odor e pelos. Muito satisfeita!"]
+  ];
+  const rAv = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-it"><div class="hc-hd"><img src="${x[1]}"><strong>${x[0]}</strong></div><div style="color:#f59e0b;margin-bottom:4px;">★★★★★</div><p style="margin:0">"${x[2]}"</p></div>`).join("");
+  rAv("hcF1", a1); rAv("hcF2", a2);
+  const m1 = [["w","midia/tapetes.jpg","","Limpeza de tapete"],["t","midia/reel-01.jpg","midia/reel-01.mp4","Limpeza de carpete"],["w","midia/equipe-extracao.jpg","","Injeção e extração"],["t","midia/reel-02.jpg","midia/reel-02.mp4","Cortinas e persianas"],["t","midia/reel-03.jpg","midia/reel-03.mp4","Higienização de sofá"]];
+  const m2 = [["t","midia/reel-04.jpg","midia/reel-04.mp4","Higienização de colchão"],["w","midia/equipe-protecao.jpg","","Proteção aplicada"],["t","midia/reel-05.jpg","midia/reel-05.mp4","Sofá de tecido claro"],["t","midia/reel-00.jpg","midia/reel-00.mp4","Impermeabilização"],["w","midia/equipe-corporativo.jpg","","Cadeiras corporativas"]];
+  const rMd = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-mc hc-${x[0]}">${x[2]?`<video src="${x[2]}" poster="${x[1]}" autoplay loop muted playsinline onerror="this.outerHTML='<img src=\\'${x[1]}\\'>'"></video>`:`<img src="${x[1]}">`}<div class="hc-lbl">${x[3]}</div></div>`).join("");
+  rMd("hcR1", m1); rMd("hcR2", m2);
+</script>
+<div id="cart-items" style="flex:1;display:flex;flex-direction:column;gap:10px;"></div>
+    <style>
+  .hc-av-sec, .hc-redes-sec { max-width: 1280px; margin: 36px auto; padding: 26px 20px; background: #0f0f0f; border: 1px solid rgba(212,175,55,0.3); border-radius: 18px; overflow: hidden; }
+  .hc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding: 0 10px; }
+  .hc-top h2 { margin: 0; font-size: 23px; color: #f3f4f6; }
+  .hc-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.45); color: #d4af37; text-decoration: none; font-size: 13px; background: #161616; }
+  .hc-wrap { overflow: hidden; display: flex; flex-direction: column; gap: 14px; mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent); }
+  .hc-row { display: flex; gap: 14px; width: max-content; }
+  .hc-row:hover { animation-play-state: paused; }
+  .hc-l { animation: mL 50s linear infinite; }
+  .hc-r { animation: mR 50s linear infinite; }
+  .hc-it { width: 300px; background: #161616; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 15px; flex-shrink: 0; color: #e5e7eb; font-size: 13px; }
+  .hc-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .hc-hd img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid #d4af37; }
+  .hc-mc { position: relative; height: 230px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(212,175,55,0.3); flex-shrink: 0; }
+  .hc-w { width: 300px; } .hc-t { width: 160px; }
+  .hc-mc img, .hc-mc video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-lbl { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff; font-size: 13px; font-weight: 600; }
+  @keyframes mL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes mR { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+</style>
+<section class="hc-av-sec">
+  <div class="hc-top">
+    <div><div style="color:#f59e0b;font-size:13px;font-weight:700;">★★★★★ 5,0 / 5,0 no Google</div><h2>Mais de 55 clientes satisfeitos em SP e ABC</h2></div>
+    <a class="hc-btn" href="quem-somos.html">Ver todas as avaliações →</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcF1"></div><div class="hc-row hc-r" id="hcF2"></div></div>
+</section>
+<section class="hc-redes-sec">
+  <div class="hc-top">
+    <h2>Nosso trabalho <span style="color:#d4af37;">no dia a dia.</span></h2>
+    <a class="hc-btn" href="https://instagram.com" target="_blank">@herbocleansp</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcR1"></div><div class="hc-row hc-r" id="hcR2"></div></div>
+</section>
+<script>
+  const a1 = [
+    ["Pedro Grobério","midia/00-pedro-grob-rio.jpg","Serviço excelente do começo ao fim, estofados ficaram novos e cheirosos!"],
+    ["Patrick Garcia","midia/01-patrick-garcia.jpg","Qualidade excelente, sofá limpo e perfumado por mais de uma semana."],
+    ["Gabs","midia/02-gabs.jpg","Recomendo demais! Produtos ótimos e atendimento muito atencioso."],
+    ["Bruno Nogueira","midia/04-bruno-nogueira.jpg","Preço justo e conseguiram remover todas as manchas do sofá escuro."],
+    ["Jc Nalin","midia/05-jc-nalin.jpg","Limpeza e impermeabilização feitas com muita qualidade e pontualidade."],
+    ["Gisele de Paula","midia/06-gisele-de-paula-vaz.jpg","Sofá retrátil super limpo, sem manchas e com cheiro maravilhoso."]
+  ];
+  const a2 = [
+    ["Maria Rahman","midia/07-maria-rahman.jpg","Profissionais cuidadosos, pontuais e produtos seguros para pets."],
+    ["Rangel Holanda","midia/08-rangel-pacheco-holanda.jpg","Fiz limpeza e impermeabilização, líquido não absorve nada."],
+    ["Bianca Foganholi","midia/09-bianca-foganholi.jpg","Tiraram manchas antigas do estofado claro que pareciam permanentes."],
+    ["Roberto Freitas","midia/13-roberto-freitas.jpg","Equipe nota 10, pontuais e deixaram sofá e tapete renovados."],
+    ["Livia Costa","midia/16-livia-costa.jpg","Trabalho muito minucioso no colchão e na cabeceira."],
+    ["Elita Almeida","midia/18-elita-rosa-almeida.jpg","Tenho 3 gatos e removeram todo o odor e pelos. Muito satisfeita!"]
+  ];
+  const rAv = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-it"><div class="hc-hd"><img src="${x[1]}"><strong>${x[0]}</strong></div><div style="color:#f59e0b;margin-bottom:4px;">★★★★★</div><p style="margin:0">"${x[2]}"</p></div>`).join("");
+  rAv("hcF1", a1); rAv("hcF2", a2);
+  const m1 = [["w","midia/tapetes.jpg","","Limpeza de tapete"],["t","midia/reel-01.jpg","midia/reel-01.mp4","Limpeza de carpete"],["w","midia/equipe-extracao.jpg","","Injeção e extração"],["t","midia/reel-02.jpg","midia/reel-02.mp4","Cortinas e persianas"],["t","midia/reel-03.jpg","midia/reel-03.mp4","Higienização de sofá"]];
+  const m2 = [["t","midia/reel-04.jpg","midia/reel-04.mp4","Higienização de colchão"],["w","midia/equipe-protecao.jpg","","Proteção aplicada"],["t","midia/reel-05.jpg","midia/reel-05.mp4","Sofá de tecido claro"],["t","midia/reel-00.jpg","midia/reel-00.mp4","Impermeabilização"],["w","midia/equipe-corporativo.jpg","","Cadeiras corporativas"]];
+  const rMd = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-mc hc-${x[0]}">${x[2]?`<video src="${x[2]}" poster="${x[1]}" autoplay loop muted playsinline onerror="this.outerHTML='<img src=\\'${x[1]}\\'>'"></video>`:`<img src="${x[1]}">`}<div class="hc-lbl">${x[3]}</div></div>`).join("");
+  rMd("hcR1", m1); rMd("hcR2", m2);
+</script>
+<div style="border-top:1px solid #e5eee8;padding-top:14px;margin-top:14px;">
+      <style>
+  .hc-av-sec, .hc-redes-sec { max-width: 1280px; margin: 36px auto; padding: 26px 20px; background: #0f0f0f; border: 1px solid rgba(212,175,55,0.3); border-radius: 18px; overflow: hidden; }
+  .hc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding: 0 10px; }
+  .hc-top h2 { margin: 0; font-size: 23px; color: #f3f4f6; }
+  .hc-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.45); color: #d4af37; text-decoration: none; font-size: 13px; background: #161616; }
+  .hc-wrap { overflow: hidden; display: flex; flex-direction: column; gap: 14px; mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent); }
+  .hc-row { display: flex; gap: 14px; width: max-content; }
+  .hc-row:hover { animation-play-state: paused; }
+  .hc-l { animation: mL 50s linear infinite; }
+  .hc-r { animation: mR 50s linear infinite; }
+  .hc-it { width: 300px; background: #161616; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 15px; flex-shrink: 0; color: #e5e7eb; font-size: 13px; }
+  .hc-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .hc-hd img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid #d4af37; }
+  .hc-mc { position: relative; height: 230px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(212,175,55,0.3); flex-shrink: 0; }
+  .hc-w { width: 300px; } .hc-t { width: 160px; }
+  .hc-mc img, .hc-mc video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-lbl { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff; font-size: 13px; font-weight: 600; }
+  @keyframes mL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes mR { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+</style>
+<section class="hc-av-sec">
+  <div class="hc-top">
+    <div><div style="color:#f59e0b;font-size:13px;font-weight:700;">★★★★★ 5,0 / 5,0 no Google</div><h2>Mais de 55 clientes satisfeitos em SP e ABC</h2></div>
+    <a class="hc-btn" href="quem-somos.html">Ver todas as avaliações →</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcF1"></div><div class="hc-row hc-r" id="hcF2"></div></div>
+</section>
+<section class="hc-redes-sec">
+  <div class="hc-top">
+    <h2>Nosso trabalho <span style="color:#d4af37;">no dia a dia.</span></h2>
+    <a class="hc-btn" href="https://instagram.com" target="_blank">@herbocleansp</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcR1"></div><div class="hc-row hc-r" id="hcR2"></div></div>
+</section>
+<script>
+  const a1 = [
+    ["Pedro Grobério","midia/00-pedro-grob-rio.jpg","Serviço excelente do começo ao fim, estofados ficaram novos e cheirosos!"],
+    ["Patrick Garcia","midia/01-patrick-garcia.jpg","Qualidade excelente, sofá limpo e perfumado por mais de uma semana."],
+    ["Gabs","midia/02-gabs.jpg","Recomendo demais! Produtos ótimos e atendimento muito atencioso."],
+    ["Bruno Nogueira","midia/04-bruno-nogueira.jpg","Preço justo e conseguiram remover todas as manchas do sofá escuro."],
+    ["Jc Nalin","midia/05-jc-nalin.jpg","Limpeza e impermeabilização feitas com muita qualidade e pontualidade."],
+    ["Gisele de Paula","midia/06-gisele-de-paula-vaz.jpg","Sofá retrátil super limpo, sem manchas e com cheiro maravilhoso."]
+  ];
+  const a2 = [
+    ["Maria Rahman","midia/07-maria-rahman.jpg","Profissionais cuidadosos, pontuais e produtos seguros para pets."],
+    ["Rangel Holanda","midia/08-rangel-pacheco-holanda.jpg","Fiz limpeza e impermeabilização, líquido não absorve nada."],
+    ["Bianca Foganholi","midia/09-bianca-foganholi.jpg","Tiraram manchas antigas do estofado claro que pareciam permanentes."],
+    ["Roberto Freitas","midia/13-roberto-freitas.jpg","Equipe nota 10, pontuais e deixaram sofá e tapete renovados."],
+    ["Livia Costa","midia/16-livia-costa.jpg","Trabalho muito minucioso no colchão e na cabeceira."],
+    ["Elita Almeida","midia/18-elita-rosa-almeida.jpg","Tenho 3 gatos e removeram todo o odor e pelos. Muito satisfeita!"]
+  ];
+  const rAv = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-it"><div class="hc-hd"><img src="${x[1]}"><strong>${x[0]}</strong></div><div style="color:#f59e0b;margin-bottom:4px;">★★★★★</div><p style="margin:0">"${x[2]}"</p></div>`).join("");
+  rAv("hcF1", a1); rAv("hcF2", a2);
+  const m1 = [["w","midia/tapetes.jpg","","Limpeza de tapete"],["t","midia/reel-01.jpg","midia/reel-01.mp4","Limpeza de carpete"],["w","midia/equipe-extracao.jpg","","Injeção e extração"],["t","midia/reel-02.jpg","midia/reel-02.mp4","Cortinas e persianas"],["t","midia/reel-03.jpg","midia/reel-03.mp4","Higienização de sofá"]];
+  const m2 = [["t","midia/reel-04.jpg","midia/reel-04.mp4","Higienização de colchão"],["w","midia/equipe-protecao.jpg","","Proteção aplicada"],["t","midia/reel-05.jpg","midia/reel-05.mp4","Sofá de tecido claro"],["t","midia/reel-00.jpg","midia/reel-00.mp4","Impermeabilização"],["w","midia/equipe-corporativo.jpg","","Cadeiras corporativas"]];
+  const rMd = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-mc hc-${x[0]}">${x[2]?`<video src="${x[2]}" poster="${x[1]}" autoplay loop muted playsinline onerror="this.outerHTML='<img src=\\'${x[1]}\\'>'"></video>`:`<img src="${x[1]}">`}<div class="hc-lbl">${x[3]}</div></div>`).join("");
+  rMd("hcR1", m1); rMd("hcR2", m2);
+</script>
+<div style="display:flex;justify-content:space-between;font-weight:800;font-size:1.15rem;margin-bottom:12px;">
         <span>Total:</span><span id="cart-total">R$ 0,00</span>
       </div>
-      <div id="cart-action"></div>
+      <style>
+  .hc-av-sec, .hc-redes-sec { max-width: 1280px; margin: 36px auto; padding: 26px 20px; background: #0f0f0f; border: 1px solid rgba(212,175,55,0.3); border-radius: 18px; overflow: hidden; }
+  .hc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding: 0 10px; }
+  .hc-top h2 { margin: 0; font-size: 23px; color: #f3f4f6; }
+  .hc-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.45); color: #d4af37; text-decoration: none; font-size: 13px; background: #161616; }
+  .hc-wrap { overflow: hidden; display: flex; flex-direction: column; gap: 14px; mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent); }
+  .hc-row { display: flex; gap: 14px; width: max-content; }
+  .hc-row:hover { animation-play-state: paused; }
+  .hc-l { animation: mL 50s linear infinite; }
+  .hc-r { animation: mR 50s linear infinite; }
+  .hc-it { width: 300px; background: #161616; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 15px; flex-shrink: 0; color: #e5e7eb; font-size: 13px; }
+  .hc-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .hc-hd img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid #d4af37; }
+  .hc-mc { position: relative; height: 230px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(212,175,55,0.3); flex-shrink: 0; }
+  .hc-w { width: 300px; } .hc-t { width: 160px; }
+  .hc-mc img, .hc-mc video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-lbl { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff; font-size: 13px; font-weight: 600; }
+  @keyframes mL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes mR { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+</style>
+<section class="hc-av-sec">
+  <div class="hc-top">
+    <div><div style="color:#f59e0b;font-size:13px;font-weight:700;">★★★★★ 5,0 / 5,0 no Google</div><h2>Mais de 55 clientes satisfeitos em SP e ABC</h2></div>
+    <a class="hc-btn" href="quem-somos.html">Ver todas as avaliações →</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcF1"></div><div class="hc-row hc-r" id="hcF2"></div></div>
+</section>
+<section class="hc-redes-sec">
+  <div class="hc-top">
+    <h2>Nosso trabalho <span style="color:#d4af37;">no dia a dia.</span></h2>
+    <a class="hc-btn" href="https://instagram.com" target="_blank">@herbocleansp</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcR1"></div><div class="hc-row hc-r" id="hcR2"></div></div>
+</section>
+<script>
+  const a1 = [
+    ["Pedro Grobério","midia/00-pedro-grob-rio.jpg","Serviço excelente do começo ao fim, estofados ficaram novos e cheirosos!"],
+    ["Patrick Garcia","midia/01-patrick-garcia.jpg","Qualidade excelente, sofá limpo e perfumado por mais de uma semana."],
+    ["Gabs","midia/02-gabs.jpg","Recomendo demais! Produtos ótimos e atendimento muito atencioso."],
+    ["Bruno Nogueira","midia/04-bruno-nogueira.jpg","Preço justo e conseguiram remover todas as manchas do sofá escuro."],
+    ["Jc Nalin","midia/05-jc-nalin.jpg","Limpeza e impermeabilização feitas com muita qualidade e pontualidade."],
+    ["Gisele de Paula","midia/06-gisele-de-paula-vaz.jpg","Sofá retrátil super limpo, sem manchas e com cheiro maravilhoso."]
+  ];
+  const a2 = [
+    ["Maria Rahman","midia/07-maria-rahman.jpg","Profissionais cuidadosos, pontuais e produtos seguros para pets."],
+    ["Rangel Holanda","midia/08-rangel-pacheco-holanda.jpg","Fiz limpeza e impermeabilização, líquido não absorve nada."],
+    ["Bianca Foganholi","midia/09-bianca-foganholi.jpg","Tiraram manchas antigas do estofado claro que pareciam permanentes."],
+    ["Roberto Freitas","midia/13-roberto-freitas.jpg","Equipe nota 10, pontuais e deixaram sofá e tapete renovados."],
+    ["Livia Costa","midia/16-livia-costa.jpg","Trabalho muito minucioso no colchão e na cabeceira."],
+    ["Elita Almeida","midia/18-elita-rosa-almeida.jpg","Tenho 3 gatos e removeram todo o odor e pelos. Muito satisfeita!"]
+  ];
+  const rAv = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-it"><div class="hc-hd"><img src="${x[1]}"><strong>${x[0]}</strong></div><div style="color:#f59e0b;margin-bottom:4px;">★★★★★</div><p style="margin:0">"${x[2]}"</p></div>`).join("");
+  rAv("hcF1", a1); rAv("hcF2", a2);
+  const m1 = [["w","midia/tapetes.jpg","","Limpeza de tapete"],["t","midia/reel-01.jpg","midia/reel-01.mp4","Limpeza de carpete"],["w","midia/equipe-extracao.jpg","","Injeção e extração"],["t","midia/reel-02.jpg","midia/reel-02.mp4","Cortinas e persianas"],["t","midia/reel-03.jpg","midia/reel-03.mp4","Higienização de sofá"]];
+  const m2 = [["t","midia/reel-04.jpg","midia/reel-04.mp4","Higienização de colchão"],["w","midia/equipe-protecao.jpg","","Proteção aplicada"],["t","midia/reel-05.jpg","midia/reel-05.mp4","Sofá de tecido claro"],["t","midia/reel-00.jpg","midia/reel-00.mp4","Impermeabilização"],["w","midia/equipe-corporativo.jpg","","Cadeiras corporativas"]];
+  const rMd = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-mc hc-${x[0]}">${x[2]?`<video src="${x[2]}" poster="${x[1]}" autoplay loop muted playsinline onerror="this.outerHTML='<img src=\\'${x[1]}\\'>'"></video>`:`<img src="${x[1]}">`}<div class="hc-lbl">${x[3]}</div></div>`).join("");
+  rMd("hcR1", m1); rMd("hcR2", m2);
+</script>
+<div id="cart-action"></div>
     </div>
   </div>
 </div>
@@ -185,8 +1519,124 @@ footer { background: #09090b !important; border-top: 1px solid rgba(212, 175, 55
   .ad-d { background: #10b981; color: #fff; }
   .ad-cap { padding: 12px 16px; color: #f3f4f6; font-size: 14px; font-weight: 600; text-transform: capitalize; }
 </style>
+<style>
+  .hc-av-sec, .hc-redes-sec { max-width: 1280px; margin: 36px auto; padding: 26px 20px; background: #0f0f0f; border: 1px solid rgba(212,175,55,0.3); border-radius: 18px; overflow: hidden; }
+  .hc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding: 0 10px; }
+  .hc-top h2 { margin: 0; font-size: 23px; color: #f3f4f6; }
+  .hc-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.45); color: #d4af37; text-decoration: none; font-size: 13px; background: #161616; }
+  .hc-wrap { overflow: hidden; display: flex; flex-direction: column; gap: 14px; mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent); }
+  .hc-row { display: flex; gap: 14px; width: max-content; }
+  .hc-row:hover { animation-play-state: paused; }
+  .hc-l { animation: mL 50s linear infinite; }
+  .hc-r { animation: mR 50s linear infinite; }
+  .hc-it { width: 300px; background: #161616; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 15px; flex-shrink: 0; color: #e5e7eb; font-size: 13px; }
+  .hc-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .hc-hd img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid #d4af37; }
+  .hc-mc { position: relative; height: 230px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(212,175,55,0.3); flex-shrink: 0; }
+  .hc-w { width: 300px; } .hc-t { width: 160px; }
+  .hc-mc img, .hc-mc video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-lbl { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff; font-size: 13px; font-weight: 600; }
+  @keyframes mL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes mR { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+</style>
+<section class="hc-av-sec">
+  <div class="hc-top">
+    <div><div style="color:#f59e0b;font-size:13px;font-weight:700;">★★★★★ 5,0 / 5,0 no Google</div><h2>Mais de 55 clientes satisfeitos em SP e ABC</h2></div>
+    <a class="hc-btn" href="quem-somos.html">Ver todas as avaliações →</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcF1"></div><div class="hc-row hc-r" id="hcF2"></div></div>
+</section>
+<section class="hc-redes-sec">
+  <div class="hc-top">
+    <h2>Nosso trabalho <span style="color:#d4af37;">no dia a dia.</span></h2>
+    <a class="hc-btn" href="https://instagram.com" target="_blank">@herbocleansp</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcR1"></div><div class="hc-row hc-r" id="hcR2"></div></div>
+</section>
+<script>
+  const a1 = [
+    ["Pedro Grobério","midia/00-pedro-grob-rio.jpg","Serviço excelente do começo ao fim, estofados ficaram novos e cheirosos!"],
+    ["Patrick Garcia","midia/01-patrick-garcia.jpg","Qualidade excelente, sofá limpo e perfumado por mais de uma semana."],
+    ["Gabs","midia/02-gabs.jpg","Recomendo demais! Produtos ótimos e atendimento muito atencioso."],
+    ["Bruno Nogueira","midia/04-bruno-nogueira.jpg","Preço justo e conseguiram remover todas as manchas do sofá escuro."],
+    ["Jc Nalin","midia/05-jc-nalin.jpg","Limpeza e impermeabilização feitas com muita qualidade e pontualidade."],
+    ["Gisele de Paula","midia/06-gisele-de-paula-vaz.jpg","Sofá retrátil super limpo, sem manchas e com cheiro maravilhoso."]
+  ];
+  const a2 = [
+    ["Maria Rahman","midia/07-maria-rahman.jpg","Profissionais cuidadosos, pontuais e produtos seguros para pets."],
+    ["Rangel Holanda","midia/08-rangel-pacheco-holanda.jpg","Fiz limpeza e impermeabilização, líquido não absorve nada."],
+    ["Bianca Foganholi","midia/09-bianca-foganholi.jpg","Tiraram manchas antigas do estofado claro que pareciam permanentes."],
+    ["Roberto Freitas","midia/13-roberto-freitas.jpg","Equipe nota 10, pontuais e deixaram sofá e tapete renovados."],
+    ["Livia Costa","midia/16-livia-costa.jpg","Trabalho muito minucioso no colchão e na cabeceira."],
+    ["Elita Almeida","midia/18-elita-rosa-almeida.jpg","Tenho 3 gatos e removeram todo o odor e pelos. Muito satisfeita!"]
+  ];
+  const rAv = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-it"><div class="hc-hd"><img src="${x[1]}"><strong>${x[0]}</strong></div><div style="color:#f59e0b;margin-bottom:4px;">★★★★★</div><p style="margin:0">"${x[2]}"</p></div>`).join("");
+  rAv("hcF1", a1); rAv("hcF2", a2);
+  const m1 = [["w","midia/tapetes.jpg","","Limpeza de tapete"],["t","midia/reel-01.jpg","midia/reel-01.mp4","Limpeza de carpete"],["w","midia/equipe-extracao.jpg","","Injeção e extração"],["t","midia/reel-02.jpg","midia/reel-02.mp4","Cortinas e persianas"],["t","midia/reel-03.jpg","midia/reel-03.mp4","Higienização de sofá"]];
+  const m2 = [["t","midia/reel-04.jpg","midia/reel-04.mp4","Higienização de colchão"],["w","midia/equipe-protecao.jpg","","Proteção aplicada"],["t","midia/reel-05.jpg","midia/reel-05.mp4","Sofá de tecido claro"],["t","midia/reel-00.jpg","midia/reel-00.mp4","Impermeabilização"],["w","midia/equipe-corporativo.jpg","","Cadeiras corporativas"]];
+  const rMd = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-mc hc-${x[0]}">${x[2]?`<video src="${x[2]}" poster="${x[1]}" autoplay loop muted playsinline onerror="this.outerHTML='<img src=\\'${x[1]}\\'>'"></video>`:`<img src="${x[1]}">`}<div class="hc-lbl">${x[3]}</div></div>`).join("");
+  rMd("hcR1", m1); rMd("hcR2", m2);
+</script>
 <div class="ad-wrap">
-  <div class="ad-grid" id="adGrid"></div>
+  <style>
+  .hc-av-sec, .hc-redes-sec { max-width: 1280px; margin: 36px auto; padding: 26px 20px; background: #0f0f0f; border: 1px solid rgba(212,175,55,0.3); border-radius: 18px; overflow: hidden; }
+  .hc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding: 0 10px; }
+  .hc-top h2 { margin: 0; font-size: 23px; color: #f3f4f6; }
+  .hc-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.45); color: #d4af37; text-decoration: none; font-size: 13px; background: #161616; }
+  .hc-wrap { overflow: hidden; display: flex; flex-direction: column; gap: 14px; mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent); }
+  .hc-row { display: flex; gap: 14px; width: max-content; }
+  .hc-row:hover { animation-play-state: paused; }
+  .hc-l { animation: mL 50s linear infinite; }
+  .hc-r { animation: mR 50s linear infinite; }
+  .hc-it { width: 300px; background: #161616; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 15px; flex-shrink: 0; color: #e5e7eb; font-size: 13px; }
+  .hc-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .hc-hd img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid #d4af37; }
+  .hc-mc { position: relative; height: 230px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(212,175,55,0.3); flex-shrink: 0; }
+  .hc-w { width: 300px; } .hc-t { width: 160px; }
+  .hc-mc img, .hc-mc video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-lbl { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff; font-size: 13px; font-weight: 600; }
+  @keyframes mL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes mR { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+</style>
+<section class="hc-av-sec">
+  <div class="hc-top">
+    <div><div style="color:#f59e0b;font-size:13px;font-weight:700;">★★★★★ 5,0 / 5,0 no Google</div><h2>Mais de 55 clientes satisfeitos em SP e ABC</h2></div>
+    <a class="hc-btn" href="quem-somos.html">Ver todas as avaliações →</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcF1"></div><div class="hc-row hc-r" id="hcF2"></div></div>
+</section>
+<section class="hc-redes-sec">
+  <div class="hc-top">
+    <h2>Nosso trabalho <span style="color:#d4af37;">no dia a dia.</span></h2>
+    <a class="hc-btn" href="https://instagram.com" target="_blank">@herbocleansp</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcR1"></div><div class="hc-row hc-r" id="hcR2"></div></div>
+</section>
+<script>
+  const a1 = [
+    ["Pedro Grobério","midia/00-pedro-grob-rio.jpg","Serviço excelente do começo ao fim, estofados ficaram novos e cheirosos!"],
+    ["Patrick Garcia","midia/01-patrick-garcia.jpg","Qualidade excelente, sofá limpo e perfumado por mais de uma semana."],
+    ["Gabs","midia/02-gabs.jpg","Recomendo demais! Produtos ótimos e atendimento muito atencioso."],
+    ["Bruno Nogueira","midia/04-bruno-nogueira.jpg","Preço justo e conseguiram remover todas as manchas do sofá escuro."],
+    ["Jc Nalin","midia/05-jc-nalin.jpg","Limpeza e impermeabilização feitas com muita qualidade e pontualidade."],
+    ["Gisele de Paula","midia/06-gisele-de-paula-vaz.jpg","Sofá retrátil super limpo, sem manchas e com cheiro maravilhoso."]
+  ];
+  const a2 = [
+    ["Maria Rahman","midia/07-maria-rahman.jpg","Profissionais cuidadosos, pontuais e produtos seguros para pets."],
+    ["Rangel Holanda","midia/08-rangel-pacheco-holanda.jpg","Fiz limpeza e impermeabilização, líquido não absorve nada."],
+    ["Bianca Foganholi","midia/09-bianca-foganholi.jpg","Tiraram manchas antigas do estofado claro que pareciam permanentes."],
+    ["Roberto Freitas","midia/13-roberto-freitas.jpg","Equipe nota 10, pontuais e deixaram sofá e tapete renovados."],
+    ["Livia Costa","midia/16-livia-costa.jpg","Trabalho muito minucioso no colchão e na cabeceira."],
+    ["Elita Almeida","midia/18-elita-rosa-almeida.jpg","Tenho 3 gatos e removeram todo o odor e pelos. Muito satisfeita!"]
+  ];
+  const rAv = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-it"><div class="hc-hd"><img src="${x[1]}"><strong>${x[0]}</strong></div><div style="color:#f59e0b;margin-bottom:4px;">★★★★★</div><p style="margin:0">"${x[2]}"</p></div>`).join("");
+  rAv("hcF1", a1); rAv("hcF2", a2);
+  const m1 = [["w","midia/tapetes.jpg","","Limpeza de tapete"],["t","midia/reel-01.jpg","midia/reel-01.mp4","Limpeza de carpete"],["w","midia/equipe-extracao.jpg","","Injeção e extração"],["t","midia/reel-02.jpg","midia/reel-02.mp4","Cortinas e persianas"],["t","midia/reel-03.jpg","midia/reel-03.mp4","Higienização de sofá"]];
+  const m2 = [["t","midia/reel-04.jpg","midia/reel-04.mp4","Higienização de colchão"],["w","midia/equipe-protecao.jpg","","Proteção aplicada"],["t","midia/reel-05.jpg","midia/reel-05.mp4","Sofá de tecido claro"],["t","midia/reel-00.jpg","midia/reel-00.mp4","Impermeabilização"],["w","midia/equipe-corporativo.jpg","","Cadeiras corporativas"]];
+  const rMd = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-mc hc-${x[0]}">${x[2]?`<video src="${x[2]}" poster="${x[1]}" autoplay loop muted playsinline onerror="this.outerHTML='<img src=\\'${x[1]}\\'>'"></video>`:`<img src="${x[1]}">`}<div class="hc-lbl">${x[3]}</div></div>`).join("");
+  rMd("hcR1", m1); rMd("hcR2", m2);
+</script>
+<div class="ad-grid" id="adGrid"></div>
 </div>
 <script>
   const itensGaleria = [
@@ -247,12 +1697,302 @@ footer { background: #09090b !important; border-top: 1px solid rgba(212, 175, 55
     if (!g) return;
     const lista = (!cat || cat === 'todos') ? itensGaleria : itensGaleria.filter(i => i.cat === cat);
     g.innerHTML = lista.map(i => 
-      <div class="ad-card">
-        <div class="ad-imgs">
-          <div class="ad-box"><img src="" alt="Antes"><span class="ad-tag ad-a">ANTES</span></div>
-          <div class="ad-box"><img src="" alt="Depois"><span class="ad-tag ad-d">DEPOIS</span></div>
+      <style>
+  .hc-av-sec, .hc-redes-sec { max-width: 1280px; margin: 36px auto; padding: 26px 20px; background: #0f0f0f; border: 1px solid rgba(212,175,55,0.3); border-radius: 18px; overflow: hidden; }
+  .hc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding: 0 10px; }
+  .hc-top h2 { margin: 0; font-size: 23px; color: #f3f4f6; }
+  .hc-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.45); color: #d4af37; text-decoration: none; font-size: 13px; background: #161616; }
+  .hc-wrap { overflow: hidden; display: flex; flex-direction: column; gap: 14px; mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent); }
+  .hc-row { display: flex; gap: 14px; width: max-content; }
+  .hc-row:hover { animation-play-state: paused; }
+  .hc-l { animation: mL 50s linear infinite; }
+  .hc-r { animation: mR 50s linear infinite; }
+  .hc-it { width: 300px; background: #161616; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 15px; flex-shrink: 0; color: #e5e7eb; font-size: 13px; }
+  .hc-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .hc-hd img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid #d4af37; }
+  .hc-mc { position: relative; height: 230px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(212,175,55,0.3); flex-shrink: 0; }
+  .hc-w { width: 300px; } .hc-t { width: 160px; }
+  .hc-mc img, .hc-mc video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-lbl { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff; font-size: 13px; font-weight: 600; }
+  @keyframes mL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes mR { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+</style>
+<section class="hc-av-sec">
+  <div class="hc-top">
+    <div><div style="color:#f59e0b;font-size:13px;font-weight:700;">★★★★★ 5,0 / 5,0 no Google</div><h2>Mais de 55 clientes satisfeitos em SP e ABC</h2></div>
+    <a class="hc-btn" href="quem-somos.html">Ver todas as avaliações →</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcF1"></div><div class="hc-row hc-r" id="hcF2"></div></div>
+</section>
+<section class="hc-redes-sec">
+  <div class="hc-top">
+    <h2>Nosso trabalho <span style="color:#d4af37;">no dia a dia.</span></h2>
+    <a class="hc-btn" href="https://instagram.com" target="_blank">@herbocleansp</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcR1"></div><div class="hc-row hc-r" id="hcR2"></div></div>
+</section>
+<script>
+  const a1 = [
+    ["Pedro Grobério","midia/00-pedro-grob-rio.jpg","Serviço excelente do começo ao fim, estofados ficaram novos e cheirosos!"],
+    ["Patrick Garcia","midia/01-patrick-garcia.jpg","Qualidade excelente, sofá limpo e perfumado por mais de uma semana."],
+    ["Gabs","midia/02-gabs.jpg","Recomendo demais! Produtos ótimos e atendimento muito atencioso."],
+    ["Bruno Nogueira","midia/04-bruno-nogueira.jpg","Preço justo e conseguiram remover todas as manchas do sofá escuro."],
+    ["Jc Nalin","midia/05-jc-nalin.jpg","Limpeza e impermeabilização feitas com muita qualidade e pontualidade."],
+    ["Gisele de Paula","midia/06-gisele-de-paula-vaz.jpg","Sofá retrátil super limpo, sem manchas e com cheiro maravilhoso."]
+  ];
+  const a2 = [
+    ["Maria Rahman","midia/07-maria-rahman.jpg","Profissionais cuidadosos, pontuais e produtos seguros para pets."],
+    ["Rangel Holanda","midia/08-rangel-pacheco-holanda.jpg","Fiz limpeza e impermeabilização, líquido não absorve nada."],
+    ["Bianca Foganholi","midia/09-bianca-foganholi.jpg","Tiraram manchas antigas do estofado claro que pareciam permanentes."],
+    ["Roberto Freitas","midia/13-roberto-freitas.jpg","Equipe nota 10, pontuais e deixaram sofá e tapete renovados."],
+    ["Livia Costa","midia/16-livia-costa.jpg","Trabalho muito minucioso no colchão e na cabeceira."],
+    ["Elita Almeida","midia/18-elita-rosa-almeida.jpg","Tenho 3 gatos e removeram todo o odor e pelos. Muito satisfeita!"]
+  ];
+  const rAv = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-it"><div class="hc-hd"><img src="${x[1]}"><strong>${x[0]}</strong></div><div style="color:#f59e0b;margin-bottom:4px;">★★★★★</div><p style="margin:0">"${x[2]}"</p></div>`).join("");
+  rAv("hcF1", a1); rAv("hcF2", a2);
+  const m1 = [["w","midia/tapetes.jpg","","Limpeza de tapete"],["t","midia/reel-01.jpg","midia/reel-01.mp4","Limpeza de carpete"],["w","midia/equipe-extracao.jpg","","Injeção e extração"],["t","midia/reel-02.jpg","midia/reel-02.mp4","Cortinas e persianas"],["t","midia/reel-03.jpg","midia/reel-03.mp4","Higienização de sofá"]];
+  const m2 = [["t","midia/reel-04.jpg","midia/reel-04.mp4","Higienização de colchão"],["w","midia/equipe-protecao.jpg","","Proteção aplicada"],["t","midia/reel-05.jpg","midia/reel-05.mp4","Sofá de tecido claro"],["t","midia/reel-00.jpg","midia/reel-00.mp4","Impermeabilização"],["w","midia/equipe-corporativo.jpg","","Cadeiras corporativas"]];
+  const rMd = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-mc hc-${x[0]}">${x[2]?`<video src="${x[2]}" poster="${x[1]}" autoplay loop muted playsinline onerror="this.outerHTML='<img src=\\'${x[1]}\\'>'"></video>`:`<img src="${x[1]}">`}<div class="hc-lbl">${x[3]}</div></div>`).join("");
+  rMd("hcR1", m1); rMd("hcR2", m2);
+</script>
+<div class="ad-card">
+        <style>
+  .hc-av-sec, .hc-redes-sec { max-width: 1280px; margin: 36px auto; padding: 26px 20px; background: #0f0f0f; border: 1px solid rgba(212,175,55,0.3); border-radius: 18px; overflow: hidden; }
+  .hc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding: 0 10px; }
+  .hc-top h2 { margin: 0; font-size: 23px; color: #f3f4f6; }
+  .hc-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.45); color: #d4af37; text-decoration: none; font-size: 13px; background: #161616; }
+  .hc-wrap { overflow: hidden; display: flex; flex-direction: column; gap: 14px; mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent); }
+  .hc-row { display: flex; gap: 14px; width: max-content; }
+  .hc-row:hover { animation-play-state: paused; }
+  .hc-l { animation: mL 50s linear infinite; }
+  .hc-r { animation: mR 50s linear infinite; }
+  .hc-it { width: 300px; background: #161616; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 15px; flex-shrink: 0; color: #e5e7eb; font-size: 13px; }
+  .hc-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .hc-hd img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid #d4af37; }
+  .hc-mc { position: relative; height: 230px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(212,175,55,0.3); flex-shrink: 0; }
+  .hc-w { width: 300px; } .hc-t { width: 160px; }
+  .hc-mc img, .hc-mc video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-lbl { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff; font-size: 13px; font-weight: 600; }
+  @keyframes mL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes mR { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+</style>
+<section class="hc-av-sec">
+  <div class="hc-top">
+    <div><div style="color:#f59e0b;font-size:13px;font-weight:700;">★★★★★ 5,0 / 5,0 no Google</div><h2>Mais de 55 clientes satisfeitos em SP e ABC</h2></div>
+    <a class="hc-btn" href="quem-somos.html">Ver todas as avaliações →</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcF1"></div><div class="hc-row hc-r" id="hcF2"></div></div>
+</section>
+<section class="hc-redes-sec">
+  <div class="hc-top">
+    <h2>Nosso trabalho <span style="color:#d4af37;">no dia a dia.</span></h2>
+    <a class="hc-btn" href="https://instagram.com" target="_blank">@herbocleansp</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcR1"></div><div class="hc-row hc-r" id="hcR2"></div></div>
+</section>
+<script>
+  const a1 = [
+    ["Pedro Grobério","midia/00-pedro-grob-rio.jpg","Serviço excelente do começo ao fim, estofados ficaram novos e cheirosos!"],
+    ["Patrick Garcia","midia/01-patrick-garcia.jpg","Qualidade excelente, sofá limpo e perfumado por mais de uma semana."],
+    ["Gabs","midia/02-gabs.jpg","Recomendo demais! Produtos ótimos e atendimento muito atencioso."],
+    ["Bruno Nogueira","midia/04-bruno-nogueira.jpg","Preço justo e conseguiram remover todas as manchas do sofá escuro."],
+    ["Jc Nalin","midia/05-jc-nalin.jpg","Limpeza e impermeabilização feitas com muita qualidade e pontualidade."],
+    ["Gisele de Paula","midia/06-gisele-de-paula-vaz.jpg","Sofá retrátil super limpo, sem manchas e com cheiro maravilhoso."]
+  ];
+  const a2 = [
+    ["Maria Rahman","midia/07-maria-rahman.jpg","Profissionais cuidadosos, pontuais e produtos seguros para pets."],
+    ["Rangel Holanda","midia/08-rangel-pacheco-holanda.jpg","Fiz limpeza e impermeabilização, líquido não absorve nada."],
+    ["Bianca Foganholi","midia/09-bianca-foganholi.jpg","Tiraram manchas antigas do estofado claro que pareciam permanentes."],
+    ["Roberto Freitas","midia/13-roberto-freitas.jpg","Equipe nota 10, pontuais e deixaram sofá e tapete renovados."],
+    ["Livia Costa","midia/16-livia-costa.jpg","Trabalho muito minucioso no colchão e na cabeceira."],
+    ["Elita Almeida","midia/18-elita-rosa-almeida.jpg","Tenho 3 gatos e removeram todo o odor e pelos. Muito satisfeita!"]
+  ];
+  const rAv = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-it"><div class="hc-hd"><img src="${x[1]}"><strong>${x[0]}</strong></div><div style="color:#f59e0b;margin-bottom:4px;">★★★★★</div><p style="margin:0">"${x[2]}"</p></div>`).join("");
+  rAv("hcF1", a1); rAv("hcF2", a2);
+  const m1 = [["w","midia/tapetes.jpg","","Limpeza de tapete"],["t","midia/reel-01.jpg","midia/reel-01.mp4","Limpeza de carpete"],["w","midia/equipe-extracao.jpg","","Injeção e extração"],["t","midia/reel-02.jpg","midia/reel-02.mp4","Cortinas e persianas"],["t","midia/reel-03.jpg","midia/reel-03.mp4","Higienização de sofá"]];
+  const m2 = [["t","midia/reel-04.jpg","midia/reel-04.mp4","Higienização de colchão"],["w","midia/equipe-protecao.jpg","","Proteção aplicada"],["t","midia/reel-05.jpg","midia/reel-05.mp4","Sofá de tecido claro"],["t","midia/reel-00.jpg","midia/reel-00.mp4","Impermeabilização"],["w","midia/equipe-corporativo.jpg","","Cadeiras corporativas"]];
+  const rMd = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-mc hc-${x[0]}">${x[2]?`<video src="${x[2]}" poster="${x[1]}" autoplay loop muted playsinline onerror="this.outerHTML='<img src=\\'${x[1]}\\'>'"></video>`:`<img src="${x[1]}">`}<div class="hc-lbl">${x[3]}</div></div>`).join("");
+  rMd("hcR1", m1); rMd("hcR2", m2);
+</script>
+<div class="ad-imgs">
+          <style>
+  .hc-av-sec, .hc-redes-sec { max-width: 1280px; margin: 36px auto; padding: 26px 20px; background: #0f0f0f; border: 1px solid rgba(212,175,55,0.3); border-radius: 18px; overflow: hidden; }
+  .hc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding: 0 10px; }
+  .hc-top h2 { margin: 0; font-size: 23px; color: #f3f4f6; }
+  .hc-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.45); color: #d4af37; text-decoration: none; font-size: 13px; background: #161616; }
+  .hc-wrap { overflow: hidden; display: flex; flex-direction: column; gap: 14px; mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent); }
+  .hc-row { display: flex; gap: 14px; width: max-content; }
+  .hc-row:hover { animation-play-state: paused; }
+  .hc-l { animation: mL 50s linear infinite; }
+  .hc-r { animation: mR 50s linear infinite; }
+  .hc-it { width: 300px; background: #161616; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 15px; flex-shrink: 0; color: #e5e7eb; font-size: 13px; }
+  .hc-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .hc-hd img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid #d4af37; }
+  .hc-mc { position: relative; height: 230px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(212,175,55,0.3); flex-shrink: 0; }
+  .hc-w { width: 300px; } .hc-t { width: 160px; }
+  .hc-mc img, .hc-mc video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-lbl { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff; font-size: 13px; font-weight: 600; }
+  @keyframes mL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes mR { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+</style>
+<section class="hc-av-sec">
+  <div class="hc-top">
+    <div><div style="color:#f59e0b;font-size:13px;font-weight:700;">★★★★★ 5,0 / 5,0 no Google</div><h2>Mais de 55 clientes satisfeitos em SP e ABC</h2></div>
+    <a class="hc-btn" href="quem-somos.html">Ver todas as avaliações →</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcF1"></div><div class="hc-row hc-r" id="hcF2"></div></div>
+</section>
+<section class="hc-redes-sec">
+  <div class="hc-top">
+    <h2>Nosso trabalho <span style="color:#d4af37;">no dia a dia.</span></h2>
+    <a class="hc-btn" href="https://instagram.com" target="_blank">@herbocleansp</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcR1"></div><div class="hc-row hc-r" id="hcR2"></div></div>
+</section>
+<script>
+  const a1 = [
+    ["Pedro Grobério","midia/00-pedro-grob-rio.jpg","Serviço excelente do começo ao fim, estofados ficaram novos e cheirosos!"],
+    ["Patrick Garcia","midia/01-patrick-garcia.jpg","Qualidade excelente, sofá limpo e perfumado por mais de uma semana."],
+    ["Gabs","midia/02-gabs.jpg","Recomendo demais! Produtos ótimos e atendimento muito atencioso."],
+    ["Bruno Nogueira","midia/04-bruno-nogueira.jpg","Preço justo e conseguiram remover todas as manchas do sofá escuro."],
+    ["Jc Nalin","midia/05-jc-nalin.jpg","Limpeza e impermeabilização feitas com muita qualidade e pontualidade."],
+    ["Gisele de Paula","midia/06-gisele-de-paula-vaz.jpg","Sofá retrátil super limpo, sem manchas e com cheiro maravilhoso."]
+  ];
+  const a2 = [
+    ["Maria Rahman","midia/07-maria-rahman.jpg","Profissionais cuidadosos, pontuais e produtos seguros para pets."],
+    ["Rangel Holanda","midia/08-rangel-pacheco-holanda.jpg","Fiz limpeza e impermeabilização, líquido não absorve nada."],
+    ["Bianca Foganholi","midia/09-bianca-foganholi.jpg","Tiraram manchas antigas do estofado claro que pareciam permanentes."],
+    ["Roberto Freitas","midia/13-roberto-freitas.jpg","Equipe nota 10, pontuais e deixaram sofá e tapete renovados."],
+    ["Livia Costa","midia/16-livia-costa.jpg","Trabalho muito minucioso no colchão e na cabeceira."],
+    ["Elita Almeida","midia/18-elita-rosa-almeida.jpg","Tenho 3 gatos e removeram todo o odor e pelos. Muito satisfeita!"]
+  ];
+  const rAv = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-it"><div class="hc-hd"><img src="${x[1]}"><strong>${x[0]}</strong></div><div style="color:#f59e0b;margin-bottom:4px;">★★★★★</div><p style="margin:0">"${x[2]}"</p></div>`).join("");
+  rAv("hcF1", a1); rAv("hcF2", a2);
+  const m1 = [["w","midia/tapetes.jpg","","Limpeza de tapete"],["t","midia/reel-01.jpg","midia/reel-01.mp4","Limpeza de carpete"],["w","midia/equipe-extracao.jpg","","Injeção e extração"],["t","midia/reel-02.jpg","midia/reel-02.mp4","Cortinas e persianas"],["t","midia/reel-03.jpg","midia/reel-03.mp4","Higienização de sofá"]];
+  const m2 = [["t","midia/reel-04.jpg","midia/reel-04.mp4","Higienização de colchão"],["w","midia/equipe-protecao.jpg","","Proteção aplicada"],["t","midia/reel-05.jpg","midia/reel-05.mp4","Sofá de tecido claro"],["t","midia/reel-00.jpg","midia/reel-00.mp4","Impermeabilização"],["w","midia/equipe-corporativo.jpg","","Cadeiras corporativas"]];
+  const rMd = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-mc hc-${x[0]}">${x[2]?`<video src="${x[2]}" poster="${x[1]}" autoplay loop muted playsinline onerror="this.outerHTML='<img src=\\'${x[1]}\\'>'"></video>`:`<img src="${x[1]}">`}<div class="hc-lbl">${x[3]}</div></div>`).join("");
+  rMd("hcR1", m1); rMd("hcR2", m2);
+</script>
+<div class="ad-box"><img src="" alt="Antes"><span class="ad-tag ad-a">ANTES</span></div>
+          <style>
+  .hc-av-sec, .hc-redes-sec { max-width: 1280px; margin: 36px auto; padding: 26px 20px; background: #0f0f0f; border: 1px solid rgba(212,175,55,0.3); border-radius: 18px; overflow: hidden; }
+  .hc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding: 0 10px; }
+  .hc-top h2 { margin: 0; font-size: 23px; color: #f3f4f6; }
+  .hc-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.45); color: #d4af37; text-decoration: none; font-size: 13px; background: #161616; }
+  .hc-wrap { overflow: hidden; display: flex; flex-direction: column; gap: 14px; mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent); }
+  .hc-row { display: flex; gap: 14px; width: max-content; }
+  .hc-row:hover { animation-play-state: paused; }
+  .hc-l { animation: mL 50s linear infinite; }
+  .hc-r { animation: mR 50s linear infinite; }
+  .hc-it { width: 300px; background: #161616; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 15px; flex-shrink: 0; color: #e5e7eb; font-size: 13px; }
+  .hc-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .hc-hd img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid #d4af37; }
+  .hc-mc { position: relative; height: 230px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(212,175,55,0.3); flex-shrink: 0; }
+  .hc-w { width: 300px; } .hc-t { width: 160px; }
+  .hc-mc img, .hc-mc video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-lbl { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff; font-size: 13px; font-weight: 600; }
+  @keyframes mL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes mR { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+</style>
+<section class="hc-av-sec">
+  <div class="hc-top">
+    <div><div style="color:#f59e0b;font-size:13px;font-weight:700;">★★★★★ 5,0 / 5,0 no Google</div><h2>Mais de 55 clientes satisfeitos em SP e ABC</h2></div>
+    <a class="hc-btn" href="quem-somos.html">Ver todas as avaliações →</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcF1"></div><div class="hc-row hc-r" id="hcF2"></div></div>
+</section>
+<section class="hc-redes-sec">
+  <div class="hc-top">
+    <h2>Nosso trabalho <span style="color:#d4af37;">no dia a dia.</span></h2>
+    <a class="hc-btn" href="https://instagram.com" target="_blank">@herbocleansp</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcR1"></div><div class="hc-row hc-r" id="hcR2"></div></div>
+</section>
+<script>
+  const a1 = [
+    ["Pedro Grobério","midia/00-pedro-grob-rio.jpg","Serviço excelente do começo ao fim, estofados ficaram novos e cheirosos!"],
+    ["Patrick Garcia","midia/01-patrick-garcia.jpg","Qualidade excelente, sofá limpo e perfumado por mais de uma semana."],
+    ["Gabs","midia/02-gabs.jpg","Recomendo demais! Produtos ótimos e atendimento muito atencioso."],
+    ["Bruno Nogueira","midia/04-bruno-nogueira.jpg","Preço justo e conseguiram remover todas as manchas do sofá escuro."],
+    ["Jc Nalin","midia/05-jc-nalin.jpg","Limpeza e impermeabilização feitas com muita qualidade e pontualidade."],
+    ["Gisele de Paula","midia/06-gisele-de-paula-vaz.jpg","Sofá retrátil super limpo, sem manchas e com cheiro maravilhoso."]
+  ];
+  const a2 = [
+    ["Maria Rahman","midia/07-maria-rahman.jpg","Profissionais cuidadosos, pontuais e produtos seguros para pets."],
+    ["Rangel Holanda","midia/08-rangel-pacheco-holanda.jpg","Fiz limpeza e impermeabilização, líquido não absorve nada."],
+    ["Bianca Foganholi","midia/09-bianca-foganholi.jpg","Tiraram manchas antigas do estofado claro que pareciam permanentes."],
+    ["Roberto Freitas","midia/13-roberto-freitas.jpg","Equipe nota 10, pontuais e deixaram sofá e tapete renovados."],
+    ["Livia Costa","midia/16-livia-costa.jpg","Trabalho muito minucioso no colchão e na cabeceira."],
+    ["Elita Almeida","midia/18-elita-rosa-almeida.jpg","Tenho 3 gatos e removeram todo o odor e pelos. Muito satisfeita!"]
+  ];
+  const rAv = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-it"><div class="hc-hd"><img src="${x[1]}"><strong>${x[0]}</strong></div><div style="color:#f59e0b;margin-bottom:4px;">★★★★★</div><p style="margin:0">"${x[2]}"</p></div>`).join("");
+  rAv("hcF1", a1); rAv("hcF2", a2);
+  const m1 = [["w","midia/tapetes.jpg","","Limpeza de tapete"],["t","midia/reel-01.jpg","midia/reel-01.mp4","Limpeza de carpete"],["w","midia/equipe-extracao.jpg","","Injeção e extração"],["t","midia/reel-02.jpg","midia/reel-02.mp4","Cortinas e persianas"],["t","midia/reel-03.jpg","midia/reel-03.mp4","Higienização de sofá"]];
+  const m2 = [["t","midia/reel-04.jpg","midia/reel-04.mp4","Higienização de colchão"],["w","midia/equipe-protecao.jpg","","Proteção aplicada"],["t","midia/reel-05.jpg","midia/reel-05.mp4","Sofá de tecido claro"],["t","midia/reel-00.jpg","midia/reel-00.mp4","Impermeabilização"],["w","midia/equipe-corporativo.jpg","","Cadeiras corporativas"]];
+  const rMd = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-mc hc-${x[0]}">${x[2]?`<video src="${x[2]}" poster="${x[1]}" autoplay loop muted playsinline onerror="this.outerHTML='<img src=\\'${x[1]}\\'>'"></video>`:`<img src="${x[1]}">`}<div class="hc-lbl">${x[3]}</div></div>`).join("");
+  rMd("hcR1", m1); rMd("hcR2", m2);
+</script>
+<div class="ad-box"><img src="" alt="Depois"><span class="ad-tag ad-d">DEPOIS</span></div>
         </div>
-        <div class="ad-cap"></div>
+        <style>
+  .hc-av-sec, .hc-redes-sec { max-width: 1280px; margin: 36px auto; padding: 26px 20px; background: #0f0f0f; border: 1px solid rgba(212,175,55,0.3); border-radius: 18px; overflow: hidden; }
+  .hc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding: 0 10px; }
+  .hc-top h2 { margin: 0; font-size: 23px; color: #f3f4f6; }
+  .hc-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.45); color: #d4af37; text-decoration: none; font-size: 13px; background: #161616; }
+  .hc-wrap { overflow: hidden; display: flex; flex-direction: column; gap: 14px; mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent); }
+  .hc-row { display: flex; gap: 14px; width: max-content; }
+  .hc-row:hover { animation-play-state: paused; }
+  .hc-l { animation: mL 50s linear infinite; }
+  .hc-r { animation: mR 50s linear infinite; }
+  .hc-it { width: 300px; background: #161616; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 15px; flex-shrink: 0; color: #e5e7eb; font-size: 13px; }
+  .hc-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .hc-hd img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid #d4af37; }
+  .hc-mc { position: relative; height: 230px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(212,175,55,0.3); flex-shrink: 0; }
+  .hc-w { width: 300px; } .hc-t { width: 160px; }
+  .hc-mc img, .hc-mc video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-lbl { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff; font-size: 13px; font-weight: 600; }
+  @keyframes mL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes mR { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+</style>
+<section class="hc-av-sec">
+  <div class="hc-top">
+    <div><div style="color:#f59e0b;font-size:13px;font-weight:700;">★★★★★ 5,0 / 5,0 no Google</div><h2>Mais de 55 clientes satisfeitos em SP e ABC</h2></div>
+    <a class="hc-btn" href="quem-somos.html">Ver todas as avaliações →</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcF1"></div><div class="hc-row hc-r" id="hcF2"></div></div>
+</section>
+<section class="hc-redes-sec">
+  <div class="hc-top">
+    <h2>Nosso trabalho <span style="color:#d4af37;">no dia a dia.</span></h2>
+    <a class="hc-btn" href="https://instagram.com" target="_blank">@herbocleansp</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcR1"></div><div class="hc-row hc-r" id="hcR2"></div></div>
+</section>
+<script>
+  const a1 = [
+    ["Pedro Grobério","midia/00-pedro-grob-rio.jpg","Serviço excelente do começo ao fim, estofados ficaram novos e cheirosos!"],
+    ["Patrick Garcia","midia/01-patrick-garcia.jpg","Qualidade excelente, sofá limpo e perfumado por mais de uma semana."],
+    ["Gabs","midia/02-gabs.jpg","Recomendo demais! Produtos ótimos e atendimento muito atencioso."],
+    ["Bruno Nogueira","midia/04-bruno-nogueira.jpg","Preço justo e conseguiram remover todas as manchas do sofá escuro."],
+    ["Jc Nalin","midia/05-jc-nalin.jpg","Limpeza e impermeabilização feitas com muita qualidade e pontualidade."],
+    ["Gisele de Paula","midia/06-gisele-de-paula-vaz.jpg","Sofá retrátil super limpo, sem manchas e com cheiro maravilhoso."]
+  ];
+  const a2 = [
+    ["Maria Rahman","midia/07-maria-rahman.jpg","Profissionais cuidadosos, pontuais e produtos seguros para pets."],
+    ["Rangel Holanda","midia/08-rangel-pacheco-holanda.jpg","Fiz limpeza e impermeabilização, líquido não absorve nada."],
+    ["Bianca Foganholi","midia/09-bianca-foganholi.jpg","Tiraram manchas antigas do estofado claro que pareciam permanentes."],
+    ["Roberto Freitas","midia/13-roberto-freitas.jpg","Equipe nota 10, pontuais e deixaram sofá e tapete renovados."],
+    ["Livia Costa","midia/16-livia-costa.jpg","Trabalho muito minucioso no colchão e na cabeceira."],
+    ["Elita Almeida","midia/18-elita-rosa-almeida.jpg","Tenho 3 gatos e removeram todo o odor e pelos. Muito satisfeita!"]
+  ];
+  const rAv = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-it"><div class="hc-hd"><img src="${x[1]}"><strong>${x[0]}</strong></div><div style="color:#f59e0b;margin-bottom:4px;">★★★★★</div><p style="margin:0">"${x[2]}"</p></div>`).join("");
+  rAv("hcF1", a1); rAv("hcF2", a2);
+  const m1 = [["w","midia/tapetes.jpg","","Limpeza de tapete"],["t","midia/reel-01.jpg","midia/reel-01.mp4","Limpeza de carpete"],["w","midia/equipe-extracao.jpg","","Injeção e extração"],["t","midia/reel-02.jpg","midia/reel-02.mp4","Cortinas e persianas"],["t","midia/reel-03.jpg","midia/reel-03.mp4","Higienização de sofá"]];
+  const m2 = [["t","midia/reel-04.jpg","midia/reel-04.mp4","Higienização de colchão"],["w","midia/equipe-protecao.jpg","","Proteção aplicada"],["t","midia/reel-05.jpg","midia/reel-05.mp4","Sofá de tecido claro"],["t","midia/reel-00.jpg","midia/reel-00.mp4","Impermeabilização"],["w","midia/equipe-corporativo.jpg","","Cadeiras corporativas"]];
+  const rMd = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-mc hc-${x[0]}">${x[2]?`<video src="${x[2]}" poster="${x[1]}" autoplay loop muted playsinline onerror="this.outerHTML='<img src=\\'${x[1]}\\'>'"></video>`:`<img src="${x[1]}">`}<div class="hc-lbl">${x[3]}</div></div>`).join("");
+  rMd("hcR1", m1); rMd("hcR2", m2);
+</script>
+<div class="ad-cap"></div>
       </div>).join('');
   }
   renderGaleria('todos');
@@ -268,9 +2008,183 @@ footer { background: #09090b !important; border-top: 1px solid rgba(212, 175, 55
     else if (txt.includes('automotivo')) btn.onclick = (e) => { e.preventDefault(); renderGaleria('carro'); };
   });
 </script>
+<style>
+  .hc-av-sec, .hc-redes-sec { max-width: 1280px; margin: 36px auto; padding: 26px 20px; background: #0f0f0f; border: 1px solid rgba(212,175,55,0.3); border-radius: 18px; overflow: hidden; }
+  .hc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding: 0 10px; }
+  .hc-top h2 { margin: 0; font-size: 23px; color: #f3f4f6; }
+  .hc-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.45); color: #d4af37; text-decoration: none; font-size: 13px; background: #161616; }
+  .hc-wrap { overflow: hidden; display: flex; flex-direction: column; gap: 14px; mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent); }
+  .hc-row { display: flex; gap: 14px; width: max-content; }
+  .hc-row:hover { animation-play-state: paused; }
+  .hc-l { animation: mL 50s linear infinite; }
+  .hc-r { animation: mR 50s linear infinite; }
+  .hc-it { width: 300px; background: #161616; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 15px; flex-shrink: 0; color: #e5e7eb; font-size: 13px; }
+  .hc-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .hc-hd img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid #d4af37; }
+  .hc-mc { position: relative; height: 230px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(212,175,55,0.3); flex-shrink: 0; }
+  .hc-w { width: 300px; } .hc-t { width: 160px; }
+  .hc-mc img, .hc-mc video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-lbl { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff; font-size: 13px; font-weight: 600; }
+  @keyframes mL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes mR { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+</style>
+<section class="hc-av-sec">
+  <div class="hc-top">
+    <div><div style="color:#f59e0b;font-size:13px;font-weight:700;">★★★★★ 5,0 / 5,0 no Google</div><h2>Mais de 55 clientes satisfeitos em SP e ABC</h2></div>
+    <a class="hc-btn" href="quem-somos.html">Ver todas as avaliações →</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcF1"></div><div class="hc-row hc-r" id="hcF2"></div></div>
+</section>
+<section class="hc-redes-sec">
+  <div class="hc-top">
+    <h2>Nosso trabalho <span style="color:#d4af37;">no dia a dia.</span></h2>
+    <a class="hc-btn" href="https://instagram.com" target="_blank">@herbocleansp</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcR1"></div><div class="hc-row hc-r" id="hcR2"></div></div>
+</section>
+<script>
+  const a1 = [
+    ["Pedro Grobério","midia/00-pedro-grob-rio.jpg","Serviço excelente do começo ao fim, estofados ficaram novos e cheirosos!"],
+    ["Patrick Garcia","midia/01-patrick-garcia.jpg","Qualidade excelente, sofá limpo e perfumado por mais de uma semana."],
+    ["Gabs","midia/02-gabs.jpg","Recomendo demais! Produtos ótimos e atendimento muito atencioso."],
+    ["Bruno Nogueira","midia/04-bruno-nogueira.jpg","Preço justo e conseguiram remover todas as manchas do sofá escuro."],
+    ["Jc Nalin","midia/05-jc-nalin.jpg","Limpeza e impermeabilização feitas com muita qualidade e pontualidade."],
+    ["Gisele de Paula","midia/06-gisele-de-paula-vaz.jpg","Sofá retrátil super limpo, sem manchas e com cheiro maravilhoso."]
+  ];
+  const a2 = [
+    ["Maria Rahman","midia/07-maria-rahman.jpg","Profissionais cuidadosos, pontuais e produtos seguros para pets."],
+    ["Rangel Holanda","midia/08-rangel-pacheco-holanda.jpg","Fiz limpeza e impermeabilização, líquido não absorve nada."],
+    ["Bianca Foganholi","midia/09-bianca-foganholi.jpg","Tiraram manchas antigas do estofado claro que pareciam permanentes."],
+    ["Roberto Freitas","midia/13-roberto-freitas.jpg","Equipe nota 10, pontuais e deixaram sofá e tapete renovados."],
+    ["Livia Costa","midia/16-livia-costa.jpg","Trabalho muito minucioso no colchão e na cabeceira."],
+    ["Elita Almeida","midia/18-elita-rosa-almeida.jpg","Tenho 3 gatos e removeram todo o odor e pelos. Muito satisfeita!"]
+  ];
+  const rAv = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-it"><div class="hc-hd"><img src="${x[1]}"><strong>${x[0]}</strong></div><div style="color:#f59e0b;margin-bottom:4px;">★★★★★</div><p style="margin:0">"${x[2]}"</p></div>`).join("");
+  rAv("hcF1", a1); rAv("hcF2", a2);
+  const m1 = [["w","midia/tapetes.jpg","","Limpeza de tapete"],["t","midia/reel-01.jpg","midia/reel-01.mp4","Limpeza de carpete"],["w","midia/equipe-extracao.jpg","","Injeção e extração"],["t","midia/reel-02.jpg","midia/reel-02.mp4","Cortinas e persianas"],["t","midia/reel-03.jpg","midia/reel-03.mp4","Higienização de sofá"]];
+  const m2 = [["t","midia/reel-04.jpg","midia/reel-04.mp4","Higienização de colchão"],["w","midia/equipe-protecao.jpg","","Proteção aplicada"],["t","midia/reel-05.jpg","midia/reel-05.mp4","Sofá de tecido claro"],["t","midia/reel-00.jpg","midia/reel-00.mp4","Impermeabilização"],["w","midia/equipe-corporativo.jpg","","Cadeiras corporativas"]];
+  const rMd = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-mc hc-${x[0]}">${x[2]?`<video src="${x[2]}" poster="${x[1]}" autoplay loop muted playsinline onerror="this.outerHTML='<img src=\\'${x[1]}\\'>'"></video>`:`<img src="${x[1]}">`}<div class="hc-lbl">${x[3]}</div></div>`).join("");
+  rMd("hcR1", m1); rMd("hcR2", m2);
+</script>
 <footer style="background:#12261c;color:#d5e6dc;padding:48px 24px 28px;margin-top:48px;border-top:4px solid #147a43;">
-  <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.12);">
-    <div>
+  <style>
+  .hc-av-sec, .hc-redes-sec { max-width: 1280px; margin: 36px auto; padding: 26px 20px; background: #0f0f0f; border: 1px solid rgba(212,175,55,0.3); border-radius: 18px; overflow: hidden; }
+  .hc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding: 0 10px; }
+  .hc-top h2 { margin: 0; font-size: 23px; color: #f3f4f6; }
+  .hc-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.45); color: #d4af37; text-decoration: none; font-size: 13px; background: #161616; }
+  .hc-wrap { overflow: hidden; display: flex; flex-direction: column; gap: 14px; mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent); }
+  .hc-row { display: flex; gap: 14px; width: max-content; }
+  .hc-row:hover { animation-play-state: paused; }
+  .hc-l { animation: mL 50s linear infinite; }
+  .hc-r { animation: mR 50s linear infinite; }
+  .hc-it { width: 300px; background: #161616; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 15px; flex-shrink: 0; color: #e5e7eb; font-size: 13px; }
+  .hc-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .hc-hd img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid #d4af37; }
+  .hc-mc { position: relative; height: 230px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(212,175,55,0.3); flex-shrink: 0; }
+  .hc-w { width: 300px; } .hc-t { width: 160px; }
+  .hc-mc img, .hc-mc video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-lbl { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff; font-size: 13px; font-weight: 600; }
+  @keyframes mL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes mR { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+</style>
+<section class="hc-av-sec">
+  <div class="hc-top">
+    <div><div style="color:#f59e0b;font-size:13px;font-weight:700;">★★★★★ 5,0 / 5,0 no Google</div><h2>Mais de 55 clientes satisfeitos em SP e ABC</h2></div>
+    <a class="hc-btn" href="quem-somos.html">Ver todas as avaliações →</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcF1"></div><div class="hc-row hc-r" id="hcF2"></div></div>
+</section>
+<section class="hc-redes-sec">
+  <div class="hc-top">
+    <h2>Nosso trabalho <span style="color:#d4af37;">no dia a dia.</span></h2>
+    <a class="hc-btn" href="https://instagram.com" target="_blank">@herbocleansp</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcR1"></div><div class="hc-row hc-r" id="hcR2"></div></div>
+</section>
+<script>
+  const a1 = [
+    ["Pedro Grobério","midia/00-pedro-grob-rio.jpg","Serviço excelente do começo ao fim, estofados ficaram novos e cheirosos!"],
+    ["Patrick Garcia","midia/01-patrick-garcia.jpg","Qualidade excelente, sofá limpo e perfumado por mais de uma semana."],
+    ["Gabs","midia/02-gabs.jpg","Recomendo demais! Produtos ótimos e atendimento muito atencioso."],
+    ["Bruno Nogueira","midia/04-bruno-nogueira.jpg","Preço justo e conseguiram remover todas as manchas do sofá escuro."],
+    ["Jc Nalin","midia/05-jc-nalin.jpg","Limpeza e impermeabilização feitas com muita qualidade e pontualidade."],
+    ["Gisele de Paula","midia/06-gisele-de-paula-vaz.jpg","Sofá retrátil super limpo, sem manchas e com cheiro maravilhoso."]
+  ];
+  const a2 = [
+    ["Maria Rahman","midia/07-maria-rahman.jpg","Profissionais cuidadosos, pontuais e produtos seguros para pets."],
+    ["Rangel Holanda","midia/08-rangel-pacheco-holanda.jpg","Fiz limpeza e impermeabilização, líquido não absorve nada."],
+    ["Bianca Foganholi","midia/09-bianca-foganholi.jpg","Tiraram manchas antigas do estofado claro que pareciam permanentes."],
+    ["Roberto Freitas","midia/13-roberto-freitas.jpg","Equipe nota 10, pontuais e deixaram sofá e tapete renovados."],
+    ["Livia Costa","midia/16-livia-costa.jpg","Trabalho muito minucioso no colchão e na cabeceira."],
+    ["Elita Almeida","midia/18-elita-rosa-almeida.jpg","Tenho 3 gatos e removeram todo o odor e pelos. Muito satisfeita!"]
+  ];
+  const rAv = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-it"><div class="hc-hd"><img src="${x[1]}"><strong>${x[0]}</strong></div><div style="color:#f59e0b;margin-bottom:4px;">★★★★★</div><p style="margin:0">"${x[2]}"</p></div>`).join("");
+  rAv("hcF1", a1); rAv("hcF2", a2);
+  const m1 = [["w","midia/tapetes.jpg","","Limpeza de tapete"],["t","midia/reel-01.jpg","midia/reel-01.mp4","Limpeza de carpete"],["w","midia/equipe-extracao.jpg","","Injeção e extração"],["t","midia/reel-02.jpg","midia/reel-02.mp4","Cortinas e persianas"],["t","midia/reel-03.jpg","midia/reel-03.mp4","Higienização de sofá"]];
+  const m2 = [["t","midia/reel-04.jpg","midia/reel-04.mp4","Higienização de colchão"],["w","midia/equipe-protecao.jpg","","Proteção aplicada"],["t","midia/reel-05.jpg","midia/reel-05.mp4","Sofá de tecido claro"],["t","midia/reel-00.jpg","midia/reel-00.mp4","Impermeabilização"],["w","midia/equipe-corporativo.jpg","","Cadeiras corporativas"]];
+  const rMd = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-mc hc-${x[0]}">${x[2]?`<video src="${x[2]}" poster="${x[1]}" autoplay loop muted playsinline onerror="this.outerHTML='<img src=\\'${x[1]}\\'>'"></video>`:`<img src="${x[1]}">`}<div class="hc-lbl">${x[3]}</div></div>`).join("");
+  rMd("hcR1", m1); rMd("hcR2", m2);
+</script>
+<div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.12);">
+    <style>
+  .hc-av-sec, .hc-redes-sec { max-width: 1280px; margin: 36px auto; padding: 26px 20px; background: #0f0f0f; border: 1px solid rgba(212,175,55,0.3); border-radius: 18px; overflow: hidden; }
+  .hc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding: 0 10px; }
+  .hc-top h2 { margin: 0; font-size: 23px; color: #f3f4f6; }
+  .hc-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.45); color: #d4af37; text-decoration: none; font-size: 13px; background: #161616; }
+  .hc-wrap { overflow: hidden; display: flex; flex-direction: column; gap: 14px; mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent); }
+  .hc-row { display: flex; gap: 14px; width: max-content; }
+  .hc-row:hover { animation-play-state: paused; }
+  .hc-l { animation: mL 50s linear infinite; }
+  .hc-r { animation: mR 50s linear infinite; }
+  .hc-it { width: 300px; background: #161616; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; padding: 15px; flex-shrink: 0; color: #e5e7eb; font-size: 13px; }
+  .hc-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .hc-hd img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid #d4af37; }
+  .hc-mc { position: relative; height: 230px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(212,175,55,0.3); flex-shrink: 0; }
+  .hc-w { width: 300px; } .hc-t { width: 160px; }
+  .hc-mc img, .hc-mc video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-lbl { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 12px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); color: #fff; font-size: 13px; font-weight: 600; }
+  @keyframes mL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes mR { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+</style>
+<section class="hc-av-sec">
+  <div class="hc-top">
+    <div><div style="color:#f59e0b;font-size:13px;font-weight:700;">★★★★★ 5,0 / 5,0 no Google</div><h2>Mais de 55 clientes satisfeitos em SP e ABC</h2></div>
+    <a class="hc-btn" href="quem-somos.html">Ver todas as avaliações →</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcF1"></div><div class="hc-row hc-r" id="hcF2"></div></div>
+</section>
+<section class="hc-redes-sec">
+  <div class="hc-top">
+    <h2>Nosso trabalho <span style="color:#d4af37;">no dia a dia.</span></h2>
+    <a class="hc-btn" href="https://instagram.com" target="_blank">@herbocleansp</a>
+  </div>
+  <div class="hc-wrap"><div class="hc-row hc-l" id="hcR1"></div><div class="hc-row hc-r" id="hcR2"></div></div>
+</section>
+<script>
+  const a1 = [
+    ["Pedro Grobério","midia/00-pedro-grob-rio.jpg","Serviço excelente do começo ao fim, estofados ficaram novos e cheirosos!"],
+    ["Patrick Garcia","midia/01-patrick-garcia.jpg","Qualidade excelente, sofá limpo e perfumado por mais de uma semana."],
+    ["Gabs","midia/02-gabs.jpg","Recomendo demais! Produtos ótimos e atendimento muito atencioso."],
+    ["Bruno Nogueira","midia/04-bruno-nogueira.jpg","Preço justo e conseguiram remover todas as manchas do sofá escuro."],
+    ["Jc Nalin","midia/05-jc-nalin.jpg","Limpeza e impermeabilização feitas com muita qualidade e pontualidade."],
+    ["Gisele de Paula","midia/06-gisele-de-paula-vaz.jpg","Sofá retrátil super limpo, sem manchas e com cheiro maravilhoso."]
+  ];
+  const a2 = [
+    ["Maria Rahman","midia/07-maria-rahman.jpg","Profissionais cuidadosos, pontuais e produtos seguros para pets."],
+    ["Rangel Holanda","midia/08-rangel-pacheco-holanda.jpg","Fiz limpeza e impermeabilização, líquido não absorve nada."],
+    ["Bianca Foganholi","midia/09-bianca-foganholi.jpg","Tiraram manchas antigas do estofado claro que pareciam permanentes."],
+    ["Roberto Freitas","midia/13-roberto-freitas.jpg","Equipe nota 10, pontuais e deixaram sofá e tapete renovados."],
+    ["Livia Costa","midia/16-livia-costa.jpg","Trabalho muito minucioso no colchão e na cabeceira."],
+    ["Elita Almeida","midia/18-elita-rosa-almeida.jpg","Tenho 3 gatos e removeram todo o odor e pelos. Muito satisfeita!"]
+  ];
+  const rAv = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-it"><div class="hc-hd"><img src="${x[1]}"><strong>${x[0]}</strong></div><div style="color:#f59e0b;margin-bottom:4px;">★★★★★</div><p style="margin:0">"${x[2]}"</p></div>`).join("");
+  rAv("hcF1", a1); rAv("hcF2", a2);
+  const m1 = [["w","midia/tapetes.jpg","","Limpeza de tapete"],["t","midia/reel-01.jpg","midia/reel-01.mp4","Limpeza de carpete"],["w","midia/equipe-extracao.jpg","","Injeção e extração"],["t","midia/reel-02.jpg","midia/reel-02.mp4","Cortinas e persianas"],["t","midia/reel-03.jpg","midia/reel-03.mp4","Higienização de sofá"]];
+  const m2 = [["t","midia/reel-04.jpg","midia/reel-04.mp4","Higienização de colchão"],["w","midia/equipe-protecao.jpg","","Proteção aplicada"],["t","midia/reel-05.jpg","midia/reel-05.mp4","Sofá de tecido claro"],["t","midia/reel-00.jpg","midia/reel-00.mp4","Impermeabilização"],["w","midia/equipe-corporativo.jpg","","Cadeiras corporativas"]];
+  const rMd = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-mc hc-${x[0]}">${x[2]?`<video src="${x[2]}" poster="${x[1]}" autoplay loop muted playsinline onerror="this.outerHTML='<img src=\\'${x[1]}\\'>'"></video>`:`<img src="${x[1]}">`}<div class="hc-lbl">${x[3]}</div></div>`).join("");
+  rMd("hcR1", m1); rMd("hcR2", m2);
+</script>
+<div>
       <img src="midia/real/logo-herboclean.jpg" alt="Herbo Clean" style="height:70px;width:auto;object-fit:contain;margin-bottom:12px;border-radius:8px;">
       <p style="font-size:.88rem;line-height:1.6;color:#b8cfc2;">Especialistas em higienização profunda e impermeabilização de sofás, colchões, cadeiras, persianas, veículos e aeronaves. Padrão técnico rigoroso para residências e empresas.</p>
       <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
@@ -369,6 +2283,7 @@ footer { background: #09090b !important; border-top: 1px solid rgba(212, 175, 55
 </script>
 </body>
 </html>
+
 
 
 

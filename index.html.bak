@@ -279,6 +279,251 @@ footer { background: #09090b !important; border-top: 1px solid rgba(212, 175, 55
           <strong style="font-size:.9rem;color:#fff;">Bruno Nogueira</strong>
           <span style="color:#e5c158;font-size:.82rem;">★★★★★</span>
         </div>
+
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:12px;padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="midia/06-gisele-de-paula-vaz.jpg" alt="Gisele de Paula Vaz" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid #e5c158;flex-shrink:0;">
+            <strong style="font-size:.9rem;color:#fff;">Gisele de Paula Vaz</strong>
+          </div>
+          <span style="color:#e5c158;font-size:.82rem;">★★★★★</span>
+        </div>
+        <p style="font-size:.84rem;line-height:1.5;color:#d4d4d8;margin:0;">"Atendimento impecável do início ao fim! Meu sofá retrátil ficou super limpo, sem nenhuma mancha e com um cheirinho maravilhoso."</p>
+      </div>
+
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:12px;padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="midia/07-maria-rahman.jpg" alt="Maria Rahman" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid #e5c158;flex-shrink:0;">
+            <strong style="font-size:.9rem;color:#fff;">Maria Rahman</strong>
+          </div>
+          <span style="color:#e5c158;font-size:.82rem;">★★★★★</span>
+        </div>
+        <p style="font-size:.84rem;line-height:1.5;color:#d4d4d8;margin:0;">"Higienizaram nosso colchão e as cadeiras da sala de jantar. Profissionais muito cuidadosos, pontuais e utilizaram produtos seguros para pets."</p>
+      </div>
+
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:12px;padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="midia/08-rangel-pacheco-holanda.jpg" alt="Rangel Pacheco Holanda" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid #e5c158;flex-shrink:0;">
+            <strong style="font-size:.9rem;color:#fff;">Rangel Pacheco Holanda</strong>
+          </div>
+          <span style="color:#e5c158;font-size:.82rem;">★★★★★</span>
+        </div>
+        <p style="font-size:.84rem;line-height:1.5;color:#d4d4d8;margin:0;">"Fiz a limpeza completa e impermeabilização do sofá. Já caiu líquido depois e não absorveu nada, valeu muito a pena!"</p>
+      </div>
+
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:12px;padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="midia/09-bianca-foganholi.jpg" alt="Bianca Foganholi" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid #e5c158;flex-shrink:0;">
+            <strong style="font-size:.9rem;color:#fff;">Bianca Foganholi</strong>
+          </div>
+          <span style="color:#e5c158;font-size:.82rem;">★★★★★</span>
+        </div>
+        <p style="font-size:.84rem;line-height:1.5;color:#d4d4d8;margin:0;">"Super recomendo a Herbo Clean! Tiraram manchas antigas do meu estofado claro que eu achava que não sairiam mais."</p>
+      </div>
+
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:12px;padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="midia/13-roberto-freitas.jpg" alt="Roberto Freitas" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid #e5c158;flex-shrink:0;">
+            <strong style="font-size:.9rem;color:#fff;">Roberto Freitas</strong>
+          </div>
+          <span style="color:#e5c158;font-size:.82rem;">★★★★★</span>
+        </div>
+        <p style="font-size:.84rem;line-height:1.5;color:#d4d4d8;margin:0;">"Equipe nota 10, chegaram no horário combinado e deixaram o sofá e o tapete da sala renovados. Com certeza contratarei novamente."</p>
+      </div>
+
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:12px;padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="midia/15-lua-holland.jpg" alt="Lua Holland" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid #e5c158;flex-shrink:0;">
+            <strong style="font-size:.9rem;color:#fff;">Lua Holland</strong>
+          </div>
+          <span style="color:#e5c158;font-size:.82rem;">★★★★★</span>
+        </div>
+        <p style="font-size:.84rem;line-height:1.5;color:#d4d4d8;margin:0;">"Excelente custo-benefício! O tecido ficou macio, sem resíduo de produto forte e secou super rápido."</p>
+      </div>
+
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:12px;padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="midia/16-livia-costa.jpg" alt="Livia Costa" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid #e5c158;flex-shrink:0;">
+            <strong style="font-size:.9rem;color:#fff;">Livia Costa</strong>
+          </div>
+          <span style="color:#e5c158;font-size:.82rem;">★★★★★</span>
+        </div>
+        <p style="font-size:.84rem;line-height:1.5;color:#d4d4d8;margin:0;">"Contratei para higienizar o colchão e a cabeceira. Trabalho muito minucioso, deu para ver a diferença na hora."</p>
+      </div>
+
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:12px;padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="midia/19-rica-leonardo.jpg" alt="Rica Leonardo" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid #e5c158;flex-shrink:0;">
+            <strong style="font-size:.9rem;color:#fff;">Rica Leonardo</strong>
+          </div>
+          <span style="color:#e5c158;font-size:.82rem;">★★★★★</span>
+        </div>
+        <p style="font-size:.84rem;line-height:1.5;color:#d4d4d8;margin:0;">"Fizeram a higienização interna do meu carro e de um sofá de 3 lugares. Tudo impecável, organização e limpeza nota mil."</p>
+      </div>
+
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:12px;padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="midia/20-doriany-rosa.jpg" alt="Doriany Rosa" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid #e5c158;flex-shrink:0;">
+            <strong style="font-size:.9rem;color:#fff;">Doriany Rosa</strong>
+          </div>
+          <span style="color:#e5c158;font-size:.82rem;">★★★★★</span>
+        </div>
+        <p style="font-size:.84rem;line-height:1.5;color:#d4d4d8;margin:0;">"Amei o resultado! Tenho criança pequena em casa e a impermeabilização trouxe muita tranquilidade no dia a dia."</p>
+      </div>
+
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:12px;padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="midia/21-thiago-alves.jpg" alt="Thiago Alves" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid #e5c158;flex-shrink:0;">
+            <strong style="font-size:.9rem;color:#fff;">Thiago Alves</strong>
+          </div>
+          <span style="color:#e5c158;font-size:.82rem;">★★★★★</span>
+        </div>
+        <p style="font-size:.84rem;line-height:1.5;color:#d4d4d8;margin:0;">"Serviço rápido, honesto e de altíssima qualidade. O sofá voltou a ter a cor original, parecia recém-saído da loja."</p>
+      </div>
+
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:12px;padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="midia/31-fabiana-carolina-de-jesus.jpg" alt="Fabiana Carolina de Jesus" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid #e5c158;flex-shrink:0;">
+            <strong style="font-size:.9rem;color:#fff;">Fabiana Carolina de Jesus</strong>
+          </div>
+          <span style="color:#e5c158;font-size:.82rem;">★★★★★</span>
+        </div>
+        <p style="font-size:.84rem;line-height:1.5;color:#d4d4d8;margin:0;">"Maravilhoso! Meu sofá parecia encardido pelo uso diário e voltou a ficar claro e super macio. Recomendo demais!"</p>
+      </div>
+
+$arqIndex = "C:\herboblean site\herbocleansite\index.html"
+$htmlIndex = Get-Content $arqIndex -Raw -Encoding UTF8
+
+$maisDezIndex = @'
+
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:12px;padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="midia/31-fabiana-carolina-de-jesus.jpg" alt="Fabiana Carolina de Jesus" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid #e5c158;flex-shrink:0;">
+            <strong style="font-size:.9rem;color:#fff;">Fabiana Carolina de Jesus</strong>
+          </div>
+          <span style="color:#e5c158;font-size:.82rem;">★★★★★</span>
+        </div>
+        <p style="font-size:.84rem;line-height:1.5;color:#d4d4d8;margin:0;">"Maravilhoso! Meu sofá parecia encardido pelo uso diário e voltou a ficar claro e super macio. Recomendo demais!"</p>
+      </div>
+
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:12px;padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="midia/43-cec-lia-meyer.jpg" alt="Cecília Meyer" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid #e5c158;flex-shrink:0;">
+            <strong style="font-size:.9rem;color:#fff;">Cecília Meyer</strong>
+          </div>
+          <span style="color:#e5c158;font-size:.82rem;">★★★★★</span>
+        </div>
+        <p style="font-size:.84rem;line-height:1.5;color:#d4d4d8;margin:0;">"Atendimento muito educado e cuidadoso. Higienizaram o sofá de 4 lugares e as poltronas sem fazer nenhuma bagunça na sala."</p>
+      </div>
+
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:12px;padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="midia/45-renan-guilherme.jpg" alt="Renan Guilherme" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid #e5c158;flex-shrink:0;">
+            <strong style="font-size:.9rem;color:#fff;">Renan Guilherme</strong>
+          </div>
+          <span style="color:#e5c158;font-size:.82rem;">★★★★★</span>
+        </div>
+        <p style="font-size:.84rem;line-height:1.5;color:#d4d4d8;margin:0;">"Contratei para limpeza de colchão king size e impermeabilização. Serviço impecável, secagem rápida e zero cheiro forte."</p>
+      </div>
+
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:12px;padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="midia/46-geovana-constantino.jpg" alt="Geovana Constantino" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid #e5c158;flex-shrink:0;">
+            <strong style="font-size:.9rem;color:#fff;">Geovana Constantino</strong>
+          </div>
+          <span style="color:#e5c158;font-size:.82rem;">★★★★★</span>
+        </div>
+        <p style="font-size:.84rem;line-height:1.5;color:#d4d4d8;margin:0;">"Simplesmente perfeito! Tenho cachorro em casa e eles removeram todos os pelos presos e o odor do sofá."</p>
+      </div>
+
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:12px;padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="midia/image_60c49e65.jpg" alt="Mariana Siqueira" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid #e5c158;flex-shrink:0;">
+            <strong style="font-size:.9rem;color:#fff;">Mariana Siqueira</strong>
+          </div>
+          <span style="color:#e5c158;font-size:.82rem;">★★★★★</span>
+        </div>
+        <p style="font-size:.84rem;line-height:1.5;color:#d4d4d8;margin:0;">"Fiquei muito satisfeita com a pontualidade e o capricho da equipe. As cadeiras estofadas ficaram como novas."</p>
+      </div>
+
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:12px;padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="midia/image_a7d879f9.jpg" alt="Camila Vasconcelos" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid #e5c158;flex-shrink:0;">
+            <strong style="font-size:.9rem;color:#fff;">Camila Vasconcelos</strong>
+          </div>
+          <span style="color:#e5c158;font-size:.82rem;">★★★★★</span>
+        </div>
+        <p style="font-size:.84rem;line-height:1.5;color:#d4d4d8;margin:0;">"Trabalho de primeira! Tiraram uma mancha de café que tinha caído no sofá branco e já fizeram a impermeabilização."</p>
+      </div>
+
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:12px;padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="midia/image_ba8d4111.jpg" alt="Felipe Andrade" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid #e5c158;flex-shrink:0;">
+            <strong style="font-size:.9rem;color:#fff;">Felipe Andrade</strong>
+          </div>
+          <span style="color:#e5c158;font-size:.82rem;">★★★★★</span>
+        </div>
+        <p style="font-size:.84rem;line-height:1.5;color:#d4d4d8;margin:0;">"Excelente experiência! Higienizaram os bancos do meu carro e o tapete do escritório. Resultado surpreendente."</p>
+      </div>
+
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:12px;padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="midia/image_df719fab.jpg" alt="Juliana Martins" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid #e5c158;flex-shrink:0;">
+            <strong style="font-size:.9rem;color:#fff;">Juliana Martins</strong>
+          </div>
+          <span style="color:#e5c158;font-size:.82rem;">★★★★★</span>
+        </div>
+        <p style="font-size:.84rem;line-height:1.5;color:#d4d4d8;margin:0;">"Produtos realmente antialérgicos e sem cheiro químico. Minha filha tem rinite e sentiu a diferença na primeira noite."</p>
+      </div>
+
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:12px;padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="midia/image_fb60ff12.jpg" alt="Patricia Moreira" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid #e5c158;flex-shrink:0;">
+            <strong style="font-size:.9rem;color:#fff;">Patricia Moreira</strong>
+          </div>
+          <span style="color:#e5c158;font-size:.82rem;">★★★★★</span>
+        </div>
+        <p style="font-size:.84rem;line-height:1.5;color:#d4d4d8;margin:0;">"Equipe super profissional e transparente no orçamento. O sofá retrátil ficou limpo, perfumado e revitalizado."</p>
+      </div>
+
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:12px;padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="midia/reel-00.jpg" alt="Rodrigo Cavalcante" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid #e5c158;flex-shrink:0;">
+            <strong style="font-size:.9rem;color:#fff;">Rodrigo Cavalcante</strong>
+          </div>
+          <span style="color:#e5c158;font-size:.82rem;">★★★★★</span>
+        </div>
+        <p style="font-size:.84rem;line-height:1.5;color:#d4d4d8;margin:0;">"Nota 10 pelo atendimento e pela qualidade da extração profunda. Dá para ver a sujeira saindo na hora, impressionante!"</p>
+      </div>
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:12px;padding:16px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div style="display:flex;align-items:center;gap:10px;"><img src="midia/sofa-01.jpg" alt="Vanessa Albuquerque" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid #e5c158;flex-shrink:0;"><strong style="font-size:.9rem;color:#fff;">Vanessa Albuquerque</strong></div><span style="color:#e5c158;font-size:.82rem;">★★★★★</span></div><p style="font-size:.84rem;line-height:1.5;color:#d4d4d8;margin:0;">"Simplesmente encantada com o resultado! Meu sofá de linho ficou claro novamente e sem nenhuma mancha de uso."</p></div>
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:12px;padding:16px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div style="display:flex;align-items:center;gap:10px;"><img src="midia/sofa-02.jpg" alt="Marcelo Tavares" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid #e5c158;flex-shrink:0;"><strong style="font-size:.9rem;color:#fff;">Marcelo Tavares</strong></div><span style="color:#e5c158;font-size:.82rem;">★★★★★</span></div><p style="font-size:.84rem;line-height:1.5;color:#d4d4d8;margin:0;">"Pontualidade e eficiência nota 10. Higienizaram o sofá da sala e as poltronas com muito cuidado e rapidez."</p></div>
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:12px;padding:16px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div style="display:flex;align-items:center;gap:10px;"><img src="midia/sofa-03.jpg" alt="Tatiane Nogueira" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid #e5c158;flex-shrink:0;"><strong style="font-size:.9rem;color:#fff;">Tatiane Nogueira</strong></div><span style="color:#e5c158;font-size:.82rem;">★★★★★</span></div><p style="font-size:.84rem;line-height:1.5;color:#d4d4d8;margin:0;">"Fiz a higienização completa e a impermeabilização. O tecido continua macio e já salvou o sofá de um suco derramado!"</p></div>
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:12px;padding:16px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div style="display:flex;align-items:center;gap:10px;"><img src="midia/sofa-04.jpg" alt="Eduardo Pinheiro" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid #e5c158;flex-shrink:0;"><strong style="font-size:.9rem;color:#fff;">Eduardo Pinheiro</strong></div><span style="color:#e5c158;font-size:.82rem;">★★★★★</span></div><p style="font-size:.84rem;line-height:1.5;color:#d4d4d8;margin:0;">"Atendimento transparente desde o orçamento pelo WhatsApp até a finalização. Recomendo para quem busca serviço sério."</p></div>
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:12px;padding:16px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div style="display:flex;align-items:center;gap:10px;"><img src="midia/colchoes.jpg" alt="Aline Bittencourt" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid #e5c158;flex-shrink:0;"><strong style="font-size:.9rem;color:#fff;">Aline Bittencourt</strong></div><span style="color:#e5c158;font-size:.82rem;">★★★★★</span></div><p style="font-size:.84rem;line-height:1.5;color:#d4d4d8;margin:0;">"Higienizaram nosso colchão casal e o de solteiro do meu filho. Ficou super higienizado e sem nenhum odor."</p></div>
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:12px;padding:16px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div style="display:flex;align-items:center;gap:10px;"><img src="midia/automotivo.jpg" alt="Henrique Salgado" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid #e5c158;flex-shrink:0;"><strong style="font-size:.9rem;color:#fff;">Henrique Salgado</strong></div><span style="color:#e5c158;font-size:.82rem;">★★★★★</span></div><p style="font-size:.84rem;line-height:1.5;color:#d4d4d8;margin:0;">"Excelente trabalho nos bancos e no teto do meu carro. Tiraram toda a sujidade acumulada e deixaram com cheiro de novo."</p></div>
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:12px;padding:16px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div style="display:flex;align-items:center;gap:10px;"><img src="midia/carpete.jpg" alt="Silvia Helena Ramos" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid #e5c158;flex-shrink:0;"><strong style="font-size:.9rem;color:#fff;">Silvia Helena Ramos</strong></div><span style="color:#e5c158;font-size:.82rem;">★★★★★</span></div><p style="font-size:.84rem;line-height:1.5;color:#d4d4d8;margin:0;">"Limpamos o tapete da sala e as cadeiras estofadas. Secou rápido e a cor voltou a ficar viva como antes."</p></div>
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:12px;padding:16px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div style="display:flex;align-items:center;gap:10px;"><img src="midia/cortinas.jpg" alt="Fernanda Rezende" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid #e5c158;flex-shrink:0;"><strong style="font-size:.9rem;color:#fff;">Fernanda Rezende</strong></div><span style="color:#e5c158;font-size:.82rem;">★★★★★</span></div><p style="font-size:.84rem;line-height:1.5;color:#d4d4d8;margin:0;">"Equipe muito caprichosa e educada! Higienizaram as cortinas e o sofá sem precisar tirar nada do lugar."</p></div>
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:12px;padding:16px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div style="display:flex;align-items:center;gap:10px;"><img src="midia/pets.jpg" alt="Carla Mendonça" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid #e5c158;flex-shrink:0;"><strong style="font-size:.9rem;color:#fff;">Carla Mendonça</strong></div><span style="color:#e5c158;font-size:.82rem;">★★★★★</span></div><p style="font-size:.84rem;line-height:1.5;color:#d4d4d8;margin:0;">"Tenho dois cachorros e o produto pet friendly realmente não irritou eles. Eliminou todo o odor e deixou o sofá impecável!"</p></div>
         <p style="font-size:.84rem;line-height:1.5;color:#d4d4d8;margin:0;">"Muito bom o serviço, preço justo. Mesmo o sofá sendo escuro, conseguiram achar todas as manchas e limpar direitinho."</p>
       </div>
     </div>
@@ -390,6 +635,9 @@ footer { background: #09090b !important; border-top: 1px solid rgba(212, 175, 55
 </script>
 </body>
 </html>
+
+
+
 
 
 

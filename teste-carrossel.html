@@ -1,0 +1,91 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Carrossel de Avaliações</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f8fafc; margin: 0; padding: 40px 0; }
+    .marquee-box {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    }
+    .track { display: flex; gap: 16px; width: max-content; }
+    .track:hover { animation-play-state: paused; }
+    .go-left { animation: slideLeft 45s linear infinite; }
+    .go-right { animation: slideRight 45s linear infinite; }
+    .card {
+      width: 310px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      flex-shrink: 0;
+    }
+    .top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
+    .stars { color: #f59e0b; font-size: 14px; margin-bottom: 6px; }
+    .card p { font-size: 13px; color: #334155; margin: 0; line-height: 1.45; }
+    @keyframes slideLeft { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @keyframes slideRight { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+  </style>
+</head>
+<body>
+
+<div class="marquee-box">
+  <!-- BLOCO 1: Esquerda -->
+  <div class="track go-left" id="row1"></div>
+
+  <!-- BLOCO 2: Direita -->
+  <div class="track go-right" id="row2"></div>
+</div>
+
+<script>
+  const grupo1 = [
+    { nome: "Pedro Grobério", foto: "midia/00-pedro-grob-rio.jpg", texto: "Serviço impecável do começo ao fim, tudo ficou como novo!" },
+    { nome: "Patrick Garcia", foto: "midia/01-patrick-garcia.jpg", texto: "Excelente qualidade, sofá limpo e perfumado por vários dias." },
+    { nome: "Gabs", foto: "midia/02-gabs.jpg", texto: "Recomendo muito! Produtos ótimos e atendimento atencioso." },
+    { nome: "Bruno Nogueira", foto: "midia/04-bruno-nogueira.jpg", texto: "Preço justo e conseguiram remover todas as manchas do tecido." },
+    { nome: "Jc Nalin", foto: "midia/05-jc-nalin.jpg", texto: "Limpeza e impermeabilização feitas com muito capricho." },
+    { nome: "Gisele Vaz", foto: "midia/06-gisele-de-paula-vaz.jpg", texto: "Sofá e cadeiras ficaram perfeitos, trabalho nota dez." },
+    { nome: "Maria Rahman", foto: "midia/07-maria-rahman.jpg", texto: "Profissionais cuidadosos e pontuais, super satisfeita." },
+    { nome: "Rangel Holanda", foto: "midia/08-rangel-pacheco-holanda.jpg", texto: "Maquinário profissional e ótimo cuidado com os móveis." },
+    { nome: "Bianca Foganholi", foto: "midia/09-bianca-foganholi.jpg", texto: "Atendimento excelente desde o primeiro contato no WhatsApp." }
+  ];
+
+  const grupo2 = [
+    { nome: "Roberto Freitas", foto: "midia/13-roberto-freitas.jpg", texto: "Agilidade, qualidade e preço muito justo. Recomendo!" },
+    { nome: "Lua Holland", foto: "midia/15-lua-holland.jpg", texto: "Ficou ótimo no sofá, no colchão e no interior do carro." },
+    { nome: "Livia Costa", foto: "midia/16-livia-costa.jpg", texto: "Atendimento exemplar e resultado excelente no estofado." },
+    { nome: "Elita Almeida", foto: "midia/18-elita-rosa-almeida.jpg", texto: "Tenho gatos e tirou todo o odor e pelos. Muito satisfeita!" },
+    { nome: "Érica Leonardo", foto: "midia/19-rica-leonardo.jpg", texto: "Equipe educada e cuidadosa no pós-venda também." },
+    { nome: "Doriany Rosa", foto: "midia/20-doriany-rosa.jpg", texto: "Sofá ficou renovado, equipe muito prestativa." },
+    { nome: "Thiago Alves", foto: "midia/21-thiago-alves.jpg", texto: "Pontualidade e serviço realizado conforme combinado." },
+    { nome: "Izilda Fortes", foto: "midia/22-izilda-fortes.jpg", texto: "Higienização do colchão ficou impecável, recomendo." },
+    { nome: "Gabriela Luz", foto: "midia/23-gabriela-luz.jpg", texto: "Trabalho maravilhoso, chamarei novamente com certeza." }
+  ];
+
+  function montarFila(id, lista) {
+    const el = document.getElementById(id);
+    const duplicada = [...lista, ...lista];
+    el.innerHTML = duplicada.map(item => `
+      <div class="card">
+        <div class="top">
+          <img class="avatar" src="${item.foto}" alt="${item.nome}">
+          <strong>${item.nome}</strong>
+        </div>
+        <div class="stars">★★★★★</div>
+        <p>${item.texto}</p>
+      </div>
+    `).join("");
+  }
+
+  montarFila("row1", grupo1);
+  montarFila("row2", grupo2);
+</script>
+
+</body>
+</html>
