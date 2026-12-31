@@ -396,8 +396,38 @@ footer { background: #09090b !important; border-top: 1px solid rgba(212, 175, 55
   const rMd = (id, l) => document.getElementById(id).innerHTML = [...l,...l].map(x => `<div class="hc-mc hc-${x[0]}">${x[2]?`<video src="${x[2]}" poster="${x[1]}" autoplay loop muted playsinline onerror="this.outerHTML='<img src=\\'${x[1]}\\'>'"></video>`:`<img src="${x[1]}">`}<div class="hc-lbl">${x[3]}</div></div>`).join("");
   rMd("hcR1", m1); rMd("hcR2", m2);
 </script>
+<style>
+  .hc-cta-vid { position: relative; max-width: 1280px; margin: 40px auto; border-radius: 18px; overflow: hidden; border: 1px solid rgba(212,175,55,0.35); min-height: 360px; display: flex; align-items: center; justify-content: center; text-align: center; background: #0f0f0f; }
+  .hc-cta-vid video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+  .hc-cta-overlay { position: absolute; inset: 0; background: rgba(10, 10, 10, 0.72); z-index: 1; }
+  .hc-cta-body { position: relative; z-index: 2; padding: 48px 24px; max-width: 720px; }
+  .hc-cta-sub { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #d4af37; font-weight: 700; margin-bottom: 12px; display: block; }
+  .hc-cta-body h2 { font-family: Georgia, serif; font-size: clamp(28px, 4vw, 44px); font-weight: 400; color: #f3f4f6; line-height: 1.15; margin: 0 0 14px 0; }
+  .hc-cta-body h2 span { color: #d4af37; }
+  .hc-cta-body p { color: #d1d5db; font-size: 15px; line-height: 1.5; margin: 0 auto 26px auto; max-width: 520px; }
+  .hc-cta-btns { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+  .hc-btn-gold { background: #d4af37; color: #111; font-weight: 700; font-size: 14px; padding: 13px 24px; border-radius: 6px; text-decoration: none; }
+  .hc-btn-gold:hover { background: #e5c158; }
+  .hc-btn-outline { background: rgba(0,0,0,0.45); color: #f3f4f6; border: 1px solid rgba(255,255,255,0.35); font-weight: 600; font-size: 14px; padding: 13px 24px; border-radius: 6px; text-decoration: none; }
+  .hc-btn-outline:hover { border-color: #d4af37; color: #d4af37; }
+</style>
+
+<section class="hc-cta-vid">
+  <video src="midia/video-orcamento-bg.mp4" poster="midia/equipe-extracao.jpg" autoplay loop muted playsinline></video>
+  <div class="hc-cta-overlay"></div>
+  <div class="hc-cta-body">
+    <span class="hc-cta-sub">QUANDO QUISER</span>
+    <h2>Peça o orçamento do seu <span>estofado</span></h2>
+    <p>Avaliação da peça antes do orçamento, sem compromisso, com a mesma equipe que executa o serviço.</p>
+    <div class="hc-cta-btns">
+      <a class="hc-btn-gold" href="https://wa.me." target="_blank" rel="noopener">Falar no WhatsApp ↗</a>
+      <a class="hc-btn-outline" href="tel:+5511926126244">(11) 92612-6244</a>
+    </div>
+  </div>
+</section>
 </body>
 </html>
+
 
 
 
