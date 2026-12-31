@@ -425,6 +425,34 @@ footer { background: #09090b !important; border-top: 1px solid rgba(212, 175, 55
     </div>
   </div>
 </section>
+<style id="hc-hero-vid-css">
+  .hc-hero-vid-wrap {
+    width: 100%;
+    max-width: 240px;
+    margin: 0 auto;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    background: #0f0f0f;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  }
+  .hc-hero-vid-wrap video {
+    width: 100%;
+    height: auto;
+    max-height: 260px;
+    object-fit: cover;
+    display: block;
+  }
+  /* Tablets e Computadores */
+  @media (min-width: 768px) {
+    .hc-hero-vid-wrap {
+      max-width: 480px;
+    }
+    .hc-hero-vid-wrap video {
+      max-height: 480px;
+    }
+  }
+</style>
 <script id="hc-swap-hero-vid">
   (function() {
     function trocarGifPorVideo() {
@@ -433,13 +461,15 @@ footer { background: #09090b !important; border-top: 1px solid rgba(212, 175, 55
         el.textContent.includes('Extração Profunda') &&
         el.textContent.includes('ANVISA') &&
         el.offsetWidth > 180 &&
-        el.offsetWidth < 520
+        el.offsetWidth < 580
       );
       if (alvo && !alvo.dataset.vidTrocado) {
         alvo.dataset.vidTrocado = "1";
+        alvo.style.maxWidth = "none";
+        alvo.style.width = "auto";
         alvo.innerHTML = `
-          <div style="width:100%;max-width:340px;margin:0 auto;border-radius:16px;overflow:hidden;border:1px solid rgba(212,175,55,0.45);background:#0f0f0f;box-shadow:0 12px 30px rgba(0,0,0,0.45);">
-            <video src="midia/atendimento-hero.mp4" poster="midia/equipe-extracao.jpg" autoplay loop muted playsinline style="width:100%;height:auto;max-height:360px;object-fit:cover;display:block;"></video>
+          <div class="hc-hero-vid-wrap">
+            <video src="midia/atendimento-hero.mp4" poster="midia/equipe-extracao.jpg" autoplay loop muted playsinline></video>
           </div>`;
       }
     }
@@ -451,6 +481,7 @@ footer { background: #09090b !important; border-top: 1px solid rgba(212, 175, 55
 </script>
 </body>
 </html>
+
 
 
 
