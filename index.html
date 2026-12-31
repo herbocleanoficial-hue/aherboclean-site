@@ -365,6 +365,120 @@ footer { background: #09090b !important; border-top: 1px solid rgba(212, 175, 55
   </div>
   <div class="hc-wrap"><div class="hc-row hc-l" id="hcF1"></div><div class="hc-row hc-r" id="hcF2"></div></div>
 </section>
+<style id="hc-cert-css">
+  .hc-cert-sec {
+    max-width: 1280px;
+    margin: 36px auto;
+    padding: 32px 24px;
+    background: linear-gradient(145deg, #121212 0%, #0d0d0d 100%);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 18px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+  @media (min-width: 768px) {
+    .hc-cert-sec {
+      grid-template-columns: 1.3fr 0.7fr;
+      padding: 36px 40px;
+    }
+  }
+  .hc-cert-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .hc-cert-pill {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+  .hc-pill-eco {
+    background: rgba(16, 185, 129, 0.14);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+  }
+  .hc-pill-gold {
+    background: rgba(212, 175, 55, 0.14);
+    color: #d4af37;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+  }
+  .hc-cert-sec h2 {
+    margin: 0 0 12px 0;
+    font-size: 26px;
+    color: #f3f4f6;
+    line-height: 1.25;
+  }
+  .hc-cert-sec h2 span {
+    color: #d4af37;
+  }
+  .hc-cert-sec p {
+    margin: 0 0 18px 0;
+    color: #d1d5db;
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+  .hc-cert-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .hc-cert-list li {
+    background: #161616;
+    border: 1px solid rgba(212, 175, 55, 0.22);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #e5e7eb;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hc-cert-img-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #161616;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .hc-cert-img-box img {
+    width: 100%;
+    max-width: 280px;
+    border-radius: 10px;
+    display: block;
+    object-fit: contain;
+  }
+</style>
+
+<section class="hc-cert-sec" aria-label="Certificação Eco e Pet Friendly">
+  <div>
+    <div class="hc-cert-badges">
+      <span class="hc-cert-pill hc-pill-eco">100% Eco &amp; Pet Friendly</span>
+      <span class="hc-cert-pill hc-pill-gold">Registro ANVISA</span>
+    </div>
+    <h2>Produtos biodegradáveis, seguros para <span>crianças e pets.</span></h2>
+    <p>Utilizamos formulações profissionais com ação bactericida e fungicida certificada, livres de solventes agressivos e sem resíduos tóxicos após a secagem.</p>
+    <ul class="hc-cert-list">
+      <li>🐾 Seguro para cães e gatos</li>
+      <li>🌱 Fórmula biodegradável</li>
+      <li>🛡️ Hipoalergênico e antiácaro</li>
+      <li>✅ Homologado pela ANVISA</li>
+    </ul>
+  </div>
+  <div class="hc-cert-img-box">
+    <img src="midia/certificado-herboclean.jpg" alt="Certificado Herbo Clean Produtos Eco e Pet Friendly" onerror="this.src='midia/certificado.jpg'">
+  </div>
+</section>
 <section class="hc-redes-sec">
   <div class="hc-top">
     <h2>Nosso trabalho <span style="color:#d4af37;">no dia a dia.</span></h2>
@@ -481,6 +595,7 @@ footer { background: #09090b !important; border-top: 1px solid rgba(212, 175, 55
 </script>
 </body>
 </html>
+
 
 
 
